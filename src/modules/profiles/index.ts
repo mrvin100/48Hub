@@ -31,6 +31,7 @@ export { PROFILE_EVENTS } from './internal/domain/events'
 export {
   ensureOwnProfile,
   findEditableProfile,
+  findProfileOwnerId,
   findPublicProfileByUser,
   listProfileUserIds,
   findProfileHandle,

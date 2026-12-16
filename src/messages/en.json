@@ -81,7 +81,10 @@
     "profileReady": "Your public page already exists, with your name, cohort and 48ID badge. Complete it and choose block by block what visitors see.",
     "viewProfile": "View my public page",
     "completeProfile": "Complete my profile",
-    "notAlumni": "Your 48ID account is not an alumni account, so it has no public page."
+    "notAlumni": "Your 48ID account is not an alumni account, so it has no public page.",
+    "showcaseTitle": "My work",
+    "showcaseHint": "Link your public GitHub repositories to your profile.",
+    "manageShowcase": "Manage my work"
   },
   "Profile": {
     "title": "My profile",
@@ -177,7 +180,11 @@
       "website": "Website",
       "github": "GitHub",
       "linkedin": "LinkedIn"
-    }
+    },
+    "projects": "Work",
+    "stars": "{count, plural, one {# star} other {# stars}}",
+    "archived": "Archived",
+    "homepage": "Website"
   },
   "Discovery": {
     "metaTitle": "Alumni directory",
@@ -236,6 +243,42 @@
       "mentoring": "Mentoring",
       "open-source": "Open source",
       "volunteering": "Volunteering"
+    },
+    "projects": "Work"
+  },
+  "Showcase": {
+    "title": "My work",
+    "intro": "Link up to {max} public GitHub repositories. Their details (description, language, stars) are refreshed every night. You choose what shows and in which order.",
+    "addLabel": "GitHub repository address",
+    "addPlaceholder": "https://github.com/account/repo",
+    "add": "Link",
+    "adding": "Reading the repository…",
+    "added": "“{title}” is linked to your profile.",
+    "count": "{count} of {max}",
+    "empty": "No linked work yet.",
+    "shown": "Shown",
+    "hidden": "Hidden",
+    "showLabel": "Show “{title}” on my public page",
+    "moveUp": "Move “{title}” up",
+    "moveDown": "Move “{title}” down",
+    "remove": "Remove",
+    "removeLabel": "Remove “{title}”",
+    "confirmRemove": "Remove “{title}” from your profile?",
+    "unavailable": "GitHub no longer finds this repository: it no longer shows on your page.",
+    "archived": "Archived",
+    "stars": "{count, plural, one {# star} other {# stars}}",
+    "updated": "Updated on {date}",
+    "lp48Title": "Import from LP48",
+    "lp48Soon": "Coming soon: you will be able to import the work you published on LP48.",
+    "errors": {
+      "invalid_github_url": "Enter a repository address, such as https://github.com/account/repo.",
+      "limit_reached": "You reached the limit. Remove one piece of work to link another.",
+      "already_linked": "This repository is already linked to your profile.",
+      "repo_not_found": "GitHub cannot find this repository, or it is private.",
+      "GITHUB_UNAVAILABLE": "GitHub is not answering right now. Try again in a few minutes.",
+      "RATE_LIMITED": "Too many actions in a row. Try again in a minute.",
+      "UNAUTHENTICATED": "Your session expired. Sign in again.",
+      "INTERNAL_ERROR": "Something went wrong. Try again in a moment."
     }
   }
 }

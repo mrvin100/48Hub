@@ -62,6 +62,20 @@ export default async function MePage() {
         )}
       </section>
 
+      {handle && (
+        <section className="border-border/60 mt-4 rounded-lg border border-dashed p-6">
+          <h2 className="font-mono text-xs tracking-widest uppercase">
+            {t('showcaseTitle')}
+          </h2>
+          <p className="text-muted-foreground mt-2 text-sm">
+            {t('showcaseHint')}
+          </p>
+          <Button asChild variant="outline" className="mt-4">
+            <Link href="/me/showcase">{t('manageShowcase')}</Link>
+          </Button>
+        </section>
+      )}
+
       <div className="mt-8">
         <SignOutButton label={t('signOut')} signOut={signOut} />
       </div>

@@ -34,6 +34,7 @@ export interface StageStar {
   country: string | null
   skills: string[]
   openTo: string[]
+  projects: string[]
   available: boolean
   matches: boolean
   region: string
@@ -450,6 +451,27 @@ function ProfilePanel({
                       className="border-border border border-dashed px-2 py-0.5 font-mono text-[11px]"
                     >
                       {skill}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {star.projects.length > 0 && (
+              <section>
+                <h3 className="text-muted-foreground mb-2 font-mono text-[10px] tracking-[0.16em] uppercase">
+                  {t('projects')}
+                </h3>
+                <ul className="space-y-1.5">
+                  {star.projects.slice(0, 4).map(project => (
+                    <li
+                      key={project}
+                      className="flex items-center justify-between gap-2 font-mono text-[11px]"
+                    >
+                      <span className="truncate">{project}</span>
+                      <span className="text-muted-foreground border-border border px-1 text-[9px] uppercase">
+                        GitHub
+                      </span>
                     </li>
                   ))}
                 </ul>
