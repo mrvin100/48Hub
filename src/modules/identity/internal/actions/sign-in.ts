@@ -13,7 +13,11 @@ const signInInput = z.object({
 })
 
 export type SignInResult =
-  | { status: 'signed-in' }
+  | {
+      status: 'signed-in'
+      /** Who signed in, so the app can prepare their 48hub space. */
+      member: { userId: string; matricule: string; roles: string[] }
+    }
   | { status: 'password-change-required'; portalUrl: string | null }
 
 /**
@@ -34,6 +38,6 @@ export const signIn = publicAction({
       }
     }
     writeSessionCookies(await cookies(), outcome.tokens, config.secureCookies)
-    return { status: 'signed-in' }
+    return { status: 'signed-in', member: outcome.member }
   },
 })

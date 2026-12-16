@@ -65,7 +65,10 @@ describe('signInWithPassword', () => {
       { matricule: 'K48-B1-12', password: 'pw' }
     )
 
-    expect(outcome).toMatchObject({ kind: 'signed-in', userId: 'u-1' })
+    expect(outcome).toMatchObject({
+      kind: 'signed-in',
+      member: { userId: 'u-1' },
+    })
     expect(saveMember).toHaveBeenCalledWith(
       expect.objectContaining({ userId: 'u-1', roles: ['STUDENT'] })
     )

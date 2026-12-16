@@ -37,7 +37,11 @@ export function defaultDeps(): IdentityDeps {
 }
 
 export type SignInOutcome =
-  | { kind: 'signed-in'; tokens: TokenPair; userId: string }
+  | {
+      kind: 'signed-in'
+      tokens: TokenPair
+      member: { userId: string; matricule: string; roles: string[] }
+    }
   | { kind: 'password-change-required' }
 
 /**
@@ -80,7 +84,15 @@ export async function signInWithPassword(
     roles: check.claims.roles,
   })
 
-  return { kind: 'signed-in', tokens: result, userId: result.user.id }
+  return {
+    kind: 'signed-in',
+    tokens: result,
+    member: {
+      userId: result.user.id,
+      matricule: result.user.matricule,
+      roles: check.claims.roles,
+    },
+  }
 }
 
 /** Builds the actor from a verified token and the 48hub roles in the database. */
