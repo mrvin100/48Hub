@@ -1,6 +1,7 @@
 import 'server-only'
 import { AppError, ERROR_CODES } from '@/platform/actions'
 import { getMemberIdentity, type MemberIdentity } from '@/modules/identity'
+import { isProfileHidden } from '@/modules/moderation'
 import {
   defaultHandle,
   defaultVisibility,
@@ -26,6 +27,7 @@ export interface ProfileDeps {
   save: (userId: string, data: ProfileData) => Promise<void>
   create: (userId: string, handle: string) => Promise<boolean>
   identity: (userId: string) => Promise<MemberIdentity | null>
+  isHidden: (userId: string) => Promise<boolean>
 }
 
 export const defaultProfileDeps = (): ProfileDeps => ({
@@ -35,6 +37,7 @@ export const defaultProfileDeps = (): ProfileDeps => ({
   save: saveProfile,
   create: createProfileIfMissing,
   identity: getMemberIdentity,
+  isHidden: isProfileHidden,
 })
 
 /** The profile as the alumni edits it, and whether it was ever saved. */
@@ -146,19 +149,18 @@ export async function saveOwnProfile(
 
 /**
  * The public profile behind a handle, or null when there is none to show:
- * no such handle, or an alumni who is not active in 48ID (ADR-04).
+ * no such handle, an alumni who is not active in 48ID, or a profile the
+ * K48 team hid (ADR-04).
  */
 export async function getPublicProfile(
-  deps: Pick<ProfileDeps, 'findByHandle' | 'identity'>,
+  deps: Pick<ProfileDeps, 'findByHandle' | 'identity' | 'isHidden'>,
   handle: string
 ): Promise<PublicProfile | null> {
   const normalized = handle.toLowerCase()
   if (!isValidHandle(normalized)) return null
   const record = await deps.findByHandle(normalized)
   if (!record) return null
-  const identity = await deps.identity(record.userId)
-  if (!identity?.active) return null
-  return toPublicProfile(record, identity)
+  return visibleProfile(deps, record)
 }
 
 /** The handle of an alumni's profile, if they created one. */
@@ -176,12 +178,22 @@ export async function profileHandleOf(
  * this, so they only ever hold public data.
  */
 export async function getPublicProfileByUser(
-  deps: Pick<ProfileDeps, 'findByUser' | 'identity'>,
+  deps: Pick<ProfileDeps, 'findByUser' | 'identity' | 'isHidden'>,
   userId: string
 ): Promise<PublicProfile | null> {
   const record = await deps.findByUser(userId)
   if (!record) return null
-  const identity = await deps.identity(userId)
-  if (!identity?.active) return null
+  return visibleProfile(deps, record)
+}
+
+async function visibleProfile(
+  deps: Pick<ProfileDeps, 'identity' | 'isHidden'>,
+  record: ProfileRecord
+): Promise<PublicProfile | null> {
+  const [identity, hidden] = await Promise.all([
+    deps.identity(record.userId),
+    deps.isHidden(record.userId),
+  ])
+  if (!identity?.active || hidden) return null
   return toPublicProfile(record, identity)
 }

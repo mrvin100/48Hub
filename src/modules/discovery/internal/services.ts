@@ -7,6 +7,7 @@ import {
   type PublicProfile,
 } from '@/modules/profiles'
 import { IDENTITY_EVENTS } from '@/modules/identity'
+import { MODERATION_EVENTS } from '@/modules/moderation'
 import {
   SHOWCASE_EVENTS,
   findPublicShowcase,
@@ -66,6 +67,8 @@ export function discoveryEventHandlers(
     [PROFILE_EVENTS.PROFILE_CHANGED]: [reproject],
     [IDENTITY_EVENTS.MEMBER_CHANGED]: [reproject],
     [SHOWCASE_EVENTS.SHOWCASE_CHANGED]: [reproject],
+    [MODERATION_EVENTS.PROFILE_HIDDEN]: [reproject],
+    [MODERATION_EVENTS.PROFILE_RESTORED]: [reproject],
   }
 }
 
