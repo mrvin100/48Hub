@@ -26,6 +26,8 @@ export { discoveryEventHandlers } from './internal/services'
 export {
   getDiscoveryStats,
   getUniverse,
+  listFeaturedAlumni,
+  listPublicProfilesForSitemap,
   searchDirectory,
 } from './internal/queries'
 export { runDiscoveryRebuild } from './internal/cron-route'

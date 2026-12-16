@@ -1,5 +1,11 @@
+import { siteUrl } from '@/app/_seo/site'
+
+/** JSON for a script tag, with < escaped so no value can close it. */
+const jsonLd = (value: unknown) =>
+  JSON.stringify(value).replace(/</g, '\\u003c')
+
 export function StructuredData() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://48hub.vercel.app'
+  const baseUrl = siteUrl()
 
   const organization = {
     '@context': 'https://schema.org',
@@ -8,7 +14,7 @@ export function StructuredData() {
     name: '48hub',
     alternateName: ['48hub Alumni Network', 'KFOKAM48 Alumni Platform'],
     description:
-      'Official alumni verification platform for KFOKAM48 graduates. Search and discover verified student profiles, check matricule authenticity, explore tech projects, and access the student portal. Connected to PKFokam Institute of Excellence.',
+      'The showcase of KFOKAM48 alumni: profiles verified by 48ID, their skills and their projects, with contact through 48hub.',
     url: baseUrl,
     logo: `${baseUrl}/icon.svg`,
     foundingDate: '2024',
@@ -42,7 +48,7 @@ export function StructuredData() {
     alternateName: '48hub',
     url: baseUrl,
     description:
-      'Official alumni verification platform for KFOKAM48 graduates. Search and discover verified student profiles, check matricule authenticity, explore tech projects. Sign in to your 48hub student portal.',
+      'Find KFOKAM48 alumni verified by 48ID, explore their skills and projects, and contact them through 48hub.',
     publisher: {
       '@id': `${baseUrl}/#organization`,
     },
@@ -51,7 +57,7 @@ export function StructuredData() {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: `${baseUrl}/search?q={search_term_string}`,
+        urlTemplate: `${baseUrl}/alumni?q={search_term_string}`,
       },
       'query-input': 'required name=search_term_string',
     },
@@ -83,16 +89,16 @@ export function StructuredData() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(organization) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(website) }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(educationalOrganization),
+          __html: jsonLd(educationalOrganization),
         }}
       />
     </>

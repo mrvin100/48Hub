@@ -211,3 +211,21 @@ export async function indexStats() {
     .from(t)
   return row
 }
+
+/** Recently updated alumni, available first, for the home page. */
+export async function latestCards(limit: number) {
+  return db()
+    .select(cardColumns)
+    .from(t)
+    .orderBy(desc(t.available), desc(t.updatedAt), asc(t.handle))
+    .limit(limit)
+}
+
+/** Every public profile with its last change, for the sitemap. */
+export async function sitemapRows(limit = 5000) {
+  return db()
+    .select({ handle: t.handle, updatedAt: t.updatedAt })
+    .from(t)
+    .orderBy(asc(t.handle))
+    .limit(limit)
+}
