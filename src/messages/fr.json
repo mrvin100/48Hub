@@ -81,7 +81,10 @@
     "profileReady": "Ta page publique existe déjà, avec ton nom, ta promotion et ton badge 48ID. Complète-la et choisis bloc par bloc ce que les visiteurs voient.",
     "viewProfile": "Voir ma page publique",
     "completeProfile": "Compléter mon profil",
-    "notAlumni": "Ton compte 48ID n’est pas un compte alumni, il n’a donc pas de page publique."
+    "notAlumni": "Ton compte 48ID n’est pas un compte alumni, il n’a donc pas de page publique.",
+    "showcaseTitle": "Mes réalisations",
+    "showcaseHint": "Lie tes dépôts GitHub publics à ton profil.",
+    "manageShowcase": "Gérer mes réalisations"
   },
   "Profile": {
     "title": "Mon profil",
@@ -177,7 +180,11 @@
       "website": "Site web",
       "github": "GitHub",
       "linkedin": "LinkedIn"
-    }
+    },
+    "projects": "Réalisations",
+    "stars": "{count, plural, one {# étoile} other {# étoiles}}",
+    "archived": "Archivé",
+    "homepage": "Site"
   },
   "Discovery": {
     "metaTitle": "Annuaire des alumni",
@@ -236,6 +243,42 @@
       "mentoring": "Mentorat",
       "open-source": "Open source",
       "volunteering": "Bénévolat"
+    },
+    "projects": "Réalisations"
+  },
+  "Showcase": {
+    "title": "Mes réalisations",
+    "intro": "Lie jusqu’à {max} dépôts GitHub publics. Leurs infos (description, langage, étoiles) se mettent à jour chaque nuit. Tu choisis ce qui s’affiche et dans quel ordre.",
+    "addLabel": "Adresse d’un dépôt GitHub",
+    "addPlaceholder": "https://github.com/compte/depot",
+    "add": "Lier",
+    "adding": "Lecture du dépôt…",
+    "added": "« {title} » est lié à ton profil.",
+    "count": "{count} sur {max}",
+    "empty": "Aucune réalisation liée pour l’instant.",
+    "shown": "Affichée",
+    "hidden": "Masquée",
+    "showLabel": "Afficher « {title} » sur ma page publique",
+    "moveUp": "Monter « {title} »",
+    "moveDown": "Descendre « {title} »",
+    "remove": "Retirer",
+    "removeLabel": "Retirer « {title} »",
+    "confirmRemove": "Retirer « {title} » de ton profil ?",
+    "unavailable": "GitHub ne trouve plus ce dépôt : il n’apparaît plus sur ta page.",
+    "archived": "Archivé",
+    "stars": "{count, plural, one {# étoile} other {# étoiles}}",
+    "updated": "Mis à jour le {date}",
+    "lp48Title": "Import depuis LP48",
+    "lp48Soon": "Bientôt : tu pourras importer tes réalisations publiées sur LP48.",
+    "errors": {
+      "invalid_github_url": "Indique l’adresse d’un dépôt, comme https://github.com/compte/depot.",
+      "limit_reached": "Tu as atteint la limite de réalisations. Retires-en une pour en lier une autre.",
+      "already_linked": "Ce dépôt est déjà lié à ton profil.",
+      "repo_not_found": "GitHub ne trouve pas ce dépôt, ou il est privé.",
+      "GITHUB_UNAVAILABLE": "GitHub ne répond pas pour l’instant. Réessaie dans quelques minutes.",
+      "RATE_LIMITED": "Trop d’actions d’affilée. Réessaie dans une minute.",
+      "UNAUTHENTICATED": "Ta session a expiré. Reconnecte-toi.",
+      "INTERNAL_ERROR": "L’action a échoué. Réessaie dans un instant."
     }
   }
 }
