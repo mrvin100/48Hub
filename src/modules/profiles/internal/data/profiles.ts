@@ -111,6 +111,23 @@ export async function isHandleTaken(
 }
 
 /**
+ * Creates an empty profile with every block private, unless the alumni
+ * already has one. Returns false when nothing was created, for instance
+ * because the handle is taken.
+ */
+export async function createProfileIfMissing(
+  userId: string,
+  handle: string
+): Promise<boolean> {
+  const rows = await db()
+    .insert(alumniProfiles)
+    .values({ userId, handle })
+    .onConflictDoNothing()
+    .returning({ userId: alumniProfiles.userId })
+  return rows.length > 0
+}
+
+/**
  * Creates or replaces the profile, its visibility and its skills in one
  * transaction, so a visitor never sees half of a change.
  */

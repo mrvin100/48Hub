@@ -1,11 +1,16 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
-import { getMemberIdentity, requireActor } from '@/modules/identity'
+import {
+  getMemberIdentity,
+  identityPortalUrl,
+  requireActor,
+} from '@/modules/identity'
 import {
   AVAILABILITIES,
   LINK_KINDS,
   MAX_SKILLS,
   OPEN_TO,
+  ensureOwnProfile,
   findEditableProfile,
   saveProfile,
 } from '@/modules/profiles'
@@ -18,8 +23,23 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function EditProfilePage() {
   const actor = await requireActor('/me/profile')
-  const [t, editable, member] = await Promise.all([
+  const [t, handle] = await Promise.all([
     getTranslations('Profile'),
+    ensureOwnProfile(actor),
+  ])
+
+  if (!handle) {
+    return (
+      <main className="hub-dot-grid min-h-screen px-4 py-24">
+        <div className="mx-auto max-w-3xl">
+          <h1 className="text-3xl font-bold tracking-tight">{t('title')}</h1>
+          <p className="text-muted-foreground mt-4">{t('notAlumni')}</p>
+        </div>
+      </main>
+    )
+  }
+
+  const [editable, member] = await Promise.all([
     findEditableProfile(actor),
     getMemberIdentity(actor.userId),
   ])
@@ -32,7 +52,7 @@ export default async function EditProfilePage() {
 
         <ProfileForm
           initial={editable.profile}
-          exists={editable.exists}
+          portalUrl={identityPortalUrl()}
           identity={{
             name: actor.name || actor.matricule,
             matricule: actor.matricule,

@@ -26,8 +26,9 @@ export {
   type Visibility,
 } from './internal/domain/profile'
 export { summaryOf, type PublicProfile } from './internal/domain/public-view'
-export type { EditableProfile } from './internal/services'
+export type { EditableProfile, SignedInMember } from './internal/services'
 export {
+  ensureOwnProfile,
   findEditableProfile,
   findProfileHandle,
   findPublicProfile,

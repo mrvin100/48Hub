@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import { requireActor, signOut } from '@/modules/identity'
-import { findProfileHandle } from '@/modules/profiles'
+import { ensureOwnProfile } from '@/modules/profiles'
 import { Link } from '@/i18n/routing'
 import { Button } from '@/components/ui/button'
 import { SignOutButton } from './sign-out-button'
@@ -9,7 +9,7 @@ export default async function MePage() {
   const actor = await requireActor('/me')
   const [t, handle] = await Promise.all([
     getTranslations('Me'),
-    findProfileHandle(actor.userId),
+    ensureOwnProfile(actor),
   ])
 
   return (
@@ -45,23 +45,21 @@ export default async function MePage() {
           {t('profileTitle')}
         </h2>
         <p className="text-muted-foreground mt-2 text-sm">
-          {handle ? t('profileReady') : t('profileMissing')}
+          {handle ? t('profileReady') : t('notAlumni')}
         </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Button
-            asChild
-            className="bg-hub text-hub-foreground hover:bg-hub/90"
-          >
-            <Link href="/me/profile">
-              {handle ? t('editProfile') : t('createProfile')}
-            </Link>
-          </Button>
-          {handle && (
+        {handle && (
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button
+              asChild
+              className="bg-hub text-hub-foreground hover:bg-hub/90"
+            >
+              <Link href="/me/profile">{t('completeProfile')}</Link>
+            </Button>
             <Button asChild variant="outline">
               <Link href={`/alumni/${handle}`}>{t('viewProfile')}</Link>
             </Button>
-          )}
-        </div>
+          </div>
+        )}
       </section>
 
       <div className="mt-8">

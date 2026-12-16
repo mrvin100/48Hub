@@ -4,12 +4,15 @@ import { getMemberIdentity, type MemberIdentity } from '@/modules/identity'
 import {
   defaultHandle,
   defaultVisibility,
+  isAlumni,
   isValidHandle,
+  looksLikeMatricule,
   type ProfileData,
   type ProfileRecord,
 } from './domain/profile'
 import { toPublicProfile, type PublicProfile } from './domain/public-view'
 import {
+  createProfileIfMissing,
   findProfileByHandle,
   findProfileByUser,
   isHandleTaken,
@@ -21,6 +24,7 @@ export interface ProfileDeps {
   findByHandle: (handle: string) => Promise<ProfileRecord | null>
   isHandleTaken: (handle: string, userId: string) => Promise<boolean>
   save: (userId: string, data: ProfileData) => Promise<void>
+  create: (userId: string, handle: string) => Promise<boolean>
   identity: (userId: string) => Promise<MemberIdentity | null>
 }
 
@@ -29,6 +33,7 @@ export const defaultProfileDeps = (): ProfileDeps => ({
   findByHandle: findProfileByHandle,
   isHandleTaken,
   save: saveProfile,
+  create: createProfileIfMissing,
   identity: getMemberIdentity,
 })
 
@@ -82,12 +87,54 @@ export async function getEditableProfile(
   }
 }
 
+/** Who signs in, as the identity module reports it. */
+export interface SignedInMember {
+  userId: string
+  matricule: string
+  roles: readonly string[]
+}
+
+/**
+ * Gives an alumni a profile the first time they sign in: empty, every block
+ * private, with the matricule as handle. Accounts that are not alumni get
+ * none. Returns the handle, or null when there is no profile.
+ */
+export async function ensureAlumniProfile(
+  deps: Pick<ProfileDeps, 'findByUser' | 'create'>,
+  member: SignedInMember
+): Promise<string | null> {
+  const existing = await deps.findByUser(member.userId)
+  if (existing) return existing.handle
+  if (!isAlumni(member.roles)) return null
+
+  const base = defaultHandle(member.matricule)
+  const handle = isValidHandle(base)
+    ? base
+    : `alumni-${member.userId.slice(0, 8)}`
+  if (await deps.create(member.userId, handle)) return handle
+
+  // The handle is taken: keep the profile, with a suffix the alumni can change.
+  const fallback = `${handle.slice(0, 31)}-${member.userId.slice(0, 8)}`
+  if (await deps.create(member.userId, fallback)) return fallback
+  return (await deps.findByUser(member.userId))?.handle ?? null
+}
+
 /** Saves the alumni's profile. The handle must be free. */
 export async function saveOwnProfile(
   deps: Pick<ProfileDeps, 'isHandleTaken' | 'save'>,
-  actor: { userId: string },
+  actor: { userId: string; matricule: string },
   data: ProfileData
 ): Promise<{ handle: string }> {
+  if (
+    looksLikeMatricule(data.handle) &&
+    data.handle !== defaultHandle(actor.matricule)
+  ) {
+    throw new AppError(
+      ERROR_CODES.VALIDATION_ERROR,
+      'This address belongs to another alumni',
+      { handle: ['handle_taken'] }
+    )
+  }
   if (await deps.isHandleTaken(data.handle, actor.userId)) {
     throw new AppError(ERROR_CODES.CONFLICT, 'This address is already used', {
       handle: ['handle_taken'],

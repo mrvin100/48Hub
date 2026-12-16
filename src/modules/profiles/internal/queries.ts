@@ -2,6 +2,8 @@ import 'server-only'
 import { cache } from 'react'
 import {
   defaultProfileDeps,
+  ensureAlumniProfile,
+  type SignedInMember,
   getEditableProfile,
   getPublicProfile,
   profileHandleOf,
@@ -21,3 +23,11 @@ export const findEditableProfile = (actor: {
 /** The handle of an alumni's profile, if they created one. */
 export const findProfileHandle = (userId: string) =>
   profileHandleOf(defaultProfileDeps(), userId)
+
+/**
+ * Creates the profile of an alumni who has none yet. Called right after
+ * sign-in, and again by the alumni pages for accounts that signed in before
+ * profiles existed.
+ */
+export const ensureOwnProfile = (member: SignedInMember) =>
+  ensureAlumniProfile(defaultProfileDeps(), member)

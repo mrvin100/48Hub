@@ -74,7 +74,23 @@ export function isValidHandle(handle: string): boolean {
   )
 }
 
-/** The handle proposed before the alumni chooses one: the 48ID matricule. */
+/** Only 48ID accounts with the STUDENT role (K48 alumni) get a profile. */
+export function isAlumni(roles: readonly string[]): boolean {
+  return roles.includes('STUDENT')
+}
+
+const MATRICULE_HANDLE = /^k48-b\d+-\d+$/
+
+/**
+ * True when a handle has the shape of a matricule, such as k48-b1-1. Such a
+ * handle belongs to the alumni with that matricule, so nobody else can take
+ * it.
+ */
+export function looksLikeMatricule(handle: string): boolean {
+  return MATRICULE_HANDLE.test(handle)
+}
+
+/** The handle given at the first sign-in: the 48ID matricule. */
 export function defaultHandle(matricule: string): string {
   return matricule
     .toLowerCase()

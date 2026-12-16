@@ -62,13 +62,14 @@ const asFormError = (code: string): FormError =>
 
 export function ProfileForm({
   initial,
-  exists,
+  portalUrl,
   identity,
   options,
   save,
 }: {
   initial: FormProfile
-  exists: boolean
+  /** Where the alumni corrects their 48ID identity, when configured. */
+  portalUrl: string | null
   identity: {
     name: string
     matricule: string
@@ -87,7 +88,7 @@ export function ProfileForm({
   const t = useTranslations('Profile')
   const [profile, setProfile] = useState(initial)
   const [skillDraft, setSkillDraft] = useState('')
-  const [savedHandle, setSavedHandle] = useState(exists ? initial.handle : null)
+  const [savedHandle, setSavedHandle] = useState(initial.handle)
   const [justSaved, setJustSaved] = useState(false)
   const [formError, setFormError] = useState<FormError | null>(null)
   const [fieldErrors, setFieldErrors] = useState<
@@ -177,6 +178,17 @@ export function ProfileForm({
             <p className="text-muted-foreground mt-2 text-xs">
               {t('identityNote')}
             </p>
+            {portalUrl && (
+              <a
+                href={portalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1 text-xs font-medium underline-offset-4 hover:underline"
+              >
+                {t('openPortal')}
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            )}
           </div>
         </div>
       </Section>
