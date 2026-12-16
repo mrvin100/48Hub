@@ -1,224 +1,49 @@
-# 48hub Quick Start Guide
+# 48hub quick start
 
-Get started with 48hub development in minutes.
-
-## Prerequisites
-
-- Node.js 18+
-- pnpm (package manager)
-- PostgreSQL database (via Neon)
-
-## 1. Installation
+## 1. Install
 
 ```bash
-# Install dependencies
 pnpm install
 ```
 
-## 2. Environment Setup
-
-Create `.env.local` in the root directory:
-
-```env
-# Database
-DATABASE_URL=postgresql://user:password@host/database
-
-# Site Configuration
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-```
-
-Get your Neon database URL:
-
-1. Go to https://console.neon.tech
-2. Create or select a project
-3. Copy the connection string
-4. Paste into DATABASE_URL
-
-## 3. Database Setup
-
-Initialize the database schema:
+## 2. Configure
 
 ```bash
-# Tables of the first version, needed by the local login until sprint S1
-pnpm db:legacy-schema
-# Drizzle migrations of the modules
+cp .env.template .env.local
+```
+
+- `DATABASE_URL`: your Neon (or any Postgres) connection string.
+- `FORTYEIGHT_ID_URL`: base URL of 48ID, such as `http://localhost:8080`.
+- `FORTYEIGHT_ID_PORTAL_URL`: URL of the 48ID portal (48id-web), where
+  alumni change or reset their password.
+- `FORTYEIGHT_ID_API_KEY` and `CRON_SECRET`: only needed for the daily
+  identity sync.
+
+## 3. Create the tables
+
+```bash
 pnpm db:migrate
 ```
 
-Or manually:
+## 4. Run
 
 ```bash
-# Copy the SQL from scripts/001-init-schema.sql
-# And execute it in your database
-```
-
-## 4. Start Development
-
-```bash
-# Run development server
 pnpm dev
 ```
 
-Visit http://localhost:3000 to see the landing page.
+| Path     | What it shows                                   |
+| -------- | ----------------------------------------------- |
+| `/`      | Landing page                                    |
+| `/login` | Sign-in with a 48ID matricule and password      |
+| `/me`    | The signed-in alumni's space (sign-in required) |
 
-## 5. Test the Application
+French pages live under `/fr`.
 
-### Landing Page
-
-- URL: http://localhost:3000
-- Shows features, how it works, and call-to-actions
-
-### Login Page
-
-- URL: http://localhost:3000/login
-- For testing authentication flow
-
-### Admin Dashboard
-
-- URL: http://localhost:3000/admin/dashboard
-- Manage students and view enrollment
-
-### Add Student
-
-- URL: http://localhost:3000/admin/students/new
-- Create new student accounts
-
-## Pages & Routes
-
-| Route                    | Type    | Purpose           |
-| ------------------------ | ------- | ----------------- |
-| `/`                      | Public  | Landing page      |
-| `/login`                 | Public  | User login        |
-| `/admin/dashboard`       | Admin   | Admin dashboard   |
-| `/admin/students/new`    | Admin   | Add student form  |
-| `/student/dashboard`     | Student | Student dashboard |
-| `/student/profile`       | Student | Student profile   |
-| `/student/projects`      | Student | Student projects  |
-| `/student/projects/[id]` | Student | Project details   |
-
-## API Endpoints
-
-### Authentication
+## 5. Check before you push
 
 ```bash
-POST /api/auth/login
-Content-Type: application/json
-
-{
-  "matricule": "K48B1144",
-  "password": "password123"
-}
+pnpm lint:check && pnpm format:check && pnpm type-check && pnpm test
 ```
 
-### Student Management
-
-```bash
-POST /api/admin/students
-Content-Type: application/json
-
-{
-  "firstName": "John",
-  "lastName": "Doe",
-  "email": "john@example.com",
-  "batch": "B1"
-}
-```
-
-## Useful Commands
-
-```bash
-# Development
-pnpm dev          # Start dev server
-pnpm lint         # Run linter
-pnpm type-check   # TypeScript checks
-pnpm test         # Unit tests
-
-# Production
-pnpm build        # Build for production
-pnpm start        # Run production server
-
-# Database
-pnpm db:migrate   # Apply Drizzle migrations
-```
-
-## Project Structure
-
-Code lives under `src/`: `app` (pages), `modules` (business modules),
-`platform` (env, database, Server Actions) and shared `components`, `lib`
-and `i18n`. See [DEVELOPMENT.md](DEVELOPMENT.md).
-
-## Key Features
-
-### Matricule System
-
-Student ID format: `K48B1144`
-
-- K48 = KFOKAM 48
-- B1 = Batch 1
-- 144 = Student number
-
-### Authentication
-
-- Username: matricule (e.g., K48B1144)
-- Password: set during creation
-- Uses JWT tokens with HTTP-only cookies
-
-### Database
-
-- PostgreSQL via Neon
-- 8 tables for full application
-- Automatic schema on initialization
-
-## Troubleshooting
-
-### Port Already in Use
-
-```bash
-# Use a different port
-pnpm dev -- -p 3001
-```
-
-### Database Connection Error
-
-```
-Error: connect ECONNREFUSED
-```
-
-- Verify DATABASE_URL is correct
-- Check Neon connection status
-- Ensure database is running
-
-### Build Errors
-
-```bash
-# Clear Next.js cache
-rm -rf .next
-
-# Reinstall dependencies
-rm -rf node_modules
-pnpm install
-```
-
-## Documentation
-
-- [README.md](./README.md) - Full project documentation
-- [DEVELOPMENT.md](./DEVELOPMENT.md) - Development guidelines
-
-## Support
-
-For questions or issues:
-
-- Check the documentation files
-- Review the code comments
-- Check the database schema in `scripts/001-init-schema.sql`
-- Contact: contact@48hub.com
-
-## Next Steps
-
-1. Explore the landing page
-2. Test the login flow
-3. Create a test student
-4. Review the admin dashboard
-5. Start building features!
-
-Happy coding! 🚀
+The pre-commit hook runs the same checks. See
+[DEVELOPMENT.md](DEVELOPMENT.md) for the architecture and conventions.

@@ -14,18 +14,17 @@ pnpm dev                         # http://localhost:3000
 
 ## Commands
 
-| Command                 | What it does                                           |
-| ----------------------- | ------------------------------------------------------ |
-| `pnpm dev`              | Start the dev server                                   |
-| `pnpm build`            | Production build                                       |
-| `pnpm lint`             | ESLint with fixes (`lint:check` without)               |
-| `pnpm format`           | Prettier on every file (`format:check` without)        |
-| `pnpm type-check`       | TypeScript, no emit                                    |
-| `pnpm test`             | Unit tests with Vitest (`test:watch`, `test:coverage`) |
-| `pnpm db:generate`      | Generate a Drizzle migration from the schemas          |
-| `pnpm db:migrate`       | Apply Drizzle migrations to `DATABASE_URL`             |
-| `pnpm db:studio`        | Open Drizzle Studio                                    |
-| `pnpm db:legacy-schema` | Create the tables of the first version (until S1)      |
+| Command            | What it does                                           |
+| ------------------ | ------------------------------------------------------ |
+| `pnpm dev`         | Start the dev server                                   |
+| `pnpm build`       | Production build                                       |
+| `pnpm lint`        | ESLint with fixes (`lint:check` without)               |
+| `pnpm format`      | Prettier on every file (`format:check` without)        |
+| `pnpm type-check`  | TypeScript, no emit                                    |
+| `pnpm test`        | Unit tests with Vitest (`test:watch`, `test:coverage`) |
+| `pnpm db:generate` | Generate a Drizzle migration from the schemas          |
+| `pnpm db:migrate`  | Apply Drizzle migrations to `DATABASE_URL`             |
+| `pnpm db:studio`   | Open Drizzle Studio                                    |
 
 The pre-commit hook runs lint, format check, type check and tests. CI runs
 the same checks, plus the build and a dependency audit, on every pull request.
@@ -99,10 +98,25 @@ failures. Any other error is logged and returned as `INTERNAL_ERROR`.
   `Refs: 48HUB-...` trailer on every commit.
 - Pull requests: draft first, against `main`.
 
-## Legacy code
+## Identity and sessions
 
-The local login, the admin and student dashboards, their API routes,
-`lib/auth.ts`, `lib/db.ts`, `lib/matricule-generator.ts` and
-`scripts/001-init-schema.sql` come from the first version of 48hub. Sprint
-S1 replaces them with sign-in through 48ID and removes them. Until then they
-are left out of lint (see `eslint.config.mjs`).
+48ID is the only source of identity. 48hub stores no passwords.
+
+- Sign-in posts the matricule and password to 48ID through a Server Action
+  (`signIn` from `@/modules/identity`). The access and refresh tokens go into
+  httpOnly cookies (`__Host-` prefixed in production); the browser never sees
+  them.
+- Every request verifies the access token locally: RS256 signature against
+  the 48ID public keys (`/.well-known/jwks.json`), issuer and expiry.
+- When the access token has expired, `src/proxy.ts` asks 48ID for a new pair
+  with the refresh token before the page renders.
+- `getCurrentActor()` returns the signed-in alumni; `requireActor(next)`
+  sends visitors to the sign-in page; `userAction` builds Server Actions for
+  signed-in alumni.
+- `identity_members` keeps a copy of each member's 48ID identity, updated at
+  each sign-in and every night by `/api/cron/identity-sync` (48ID API key,
+  `CRON_SECRET`). Members suspended in 48ID are marked `SUSPENDED`.
+- `identity_hub_roles` holds roles that only exist in 48hub, such as
+  `MODERATOR`. A 48ID `ADMIN` can moderate without a grant.
+- When 48ID asks for a first password change, 48hub opens no session and
+  points the alumni to the 48ID portal.
