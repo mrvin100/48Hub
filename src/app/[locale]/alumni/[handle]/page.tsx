@@ -100,7 +100,7 @@ export default async function PublicProfilePage({
     .join('')
 
   return (
-    <main className="hub-dot-grid min-h-screen px-4 py-24">
+    <main id="main" className="hub-dot-grid min-h-screen px-4 py-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -138,7 +138,10 @@ export default async function PublicProfilePage({
                   {profile.name}
                 </h1>
                 <span className="text-muted-foreground flex items-center gap-1 font-mono text-xs">
-                  <BadgeCheck className="text-hub h-4 w-4" aria-hidden="true" />
+                  <BadgeCheck
+                    className="text-hub-ink h-4 w-4"
+                    aria-hidden="true"
+                  />
                   {t('verified')}
                 </span>
               </div>

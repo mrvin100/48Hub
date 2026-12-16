@@ -25,7 +25,7 @@ export default async function ShowcasePage() {
   ])
 
   return (
-    <main className="hub-dot-grid min-h-screen px-4 py-24">
+    <main id="main" className="hub-dot-grid min-h-screen px-4 py-24">
       <div className="mx-auto max-w-3xl">
         <h1 className="text-3xl font-bold tracking-tight">{t('title')}</h1>
         {handle ? (

@@ -33,7 +33,7 @@ export default async function ContactPage({ params }: { params: Params }) {
   const t = await getTranslations('Contact')
 
   return (
-    <main className="hub-dot-grid min-h-screen px-4 py-24">
+    <main id="main" className="hub-dot-grid min-h-screen px-4 py-24">
       <div className="mx-auto max-w-2xl">
         <Link
           href={`/alumni/${profile.handle}`}

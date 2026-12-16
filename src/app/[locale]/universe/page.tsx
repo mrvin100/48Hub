@@ -51,7 +51,7 @@ export default async function UniversePage({
       : null
 
   return (
-    <main className="hub-dot-grid min-h-screen">
+    <main id="main" className="hub-dot-grid min-h-screen">
       <section className="mx-auto max-w-[1280px] px-6 pt-24 pb-8">
         <DiscoveryHero stats={stats}>
           <ViewSwitch view="universe" filters={filters} />

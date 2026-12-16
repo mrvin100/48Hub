@@ -53,7 +53,7 @@ export default async function ModerationPage() {
     members.get(userId) ?? { name: null, handle: null }
 
   return (
-    <main className="hub-dot-grid min-h-screen px-4 py-24">
+    <main id="main" className="hub-dot-grid min-h-screen px-4 py-24">
       <div className="mx-auto max-w-4xl">
         <h1 className="text-3xl font-bold tracking-tight">{t('title')}</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl">{t('intro')}</p>

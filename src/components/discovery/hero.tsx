@@ -19,7 +19,7 @@ export async function DiscoveryHero({
   return (
     <div className="flex flex-wrap items-end justify-between gap-8">
       <div className="max-w-[640px]">
-        <p className="text-hub font-mono text-[11px] tracking-[0.2em] uppercase">
+        <p className="text-hub-ink font-mono text-[11px] tracking-[0.2em] uppercase">
           {t('eyebrow')}
         </p>
         <h1 className="mt-4 text-[clamp(34px,5vw,56px)] leading-[1.02] font-semibold tracking-[-0.035em]">

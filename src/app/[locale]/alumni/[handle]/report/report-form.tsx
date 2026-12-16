@@ -45,7 +45,7 @@ export function ReportForm({
     return (
       <div role="status" className="mt-6 space-y-3">
         <p className="flex items-center gap-2 font-medium">
-          <Check className="text-hub h-5 w-5" aria-hidden="true" />
+          <Check className="text-hub-ink h-5 w-5" aria-hidden="true" />
           {t('doneTitle')}
         </p>
         <p className="text-muted-foreground text-sm">{t('doneBody')}</p>
