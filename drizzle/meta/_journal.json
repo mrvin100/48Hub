@@ -8,6 +8,13 @@
       "when": 1797452318714,
       "tag": "0000_identity_members",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797458481791,
+      "tag": "0001_alumni_profiles",
+      "breakpoints": true
     }
   ]
 }
