@@ -75,10 +75,10 @@ export default function AddStudentPage() {
 
   if (success && newStudent) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-background to-background/95">
+      <div className="from-background to-background/95 min-h-screen bg-gradient-to-br">
         {/* Header */}
-        <header className="border-b border-border/50 bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4">
+        <header className="border-border/50 bg-card/50 sticky top-0 z-40 border-b backdrop-blur-sm">
+          <div className="mx-auto max-w-3xl px-4 py-4 sm:px-6">
             <Link href="/admin/dashboard">
               <Button variant="ghost" size="sm" className="gap-2">
                 <ArrowLeft className="h-4 w-4" />
@@ -88,30 +88,36 @@ export default function AddStudentPage() {
           </div>
         </header>
 
-        <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
-          <div className="rounded-xl border border-border/50 bg-card/30 p-8 backdrop-blur-sm">
+        <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+          <div className="border-border/50 bg-card/30 rounded-xl border p-8 backdrop-blur-sm">
             <div className="space-y-6">
-              <div className="text-center space-y-2">
-                <div className="flex items-center justify-center h-12 w-12 rounded-full bg-green-500/10 mx-auto">
+              <div className="space-y-2 text-center">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-500/10">
                   <Check className="h-6 w-6 text-green-500" />
                 </div>
-                <h1 className="text-2xl font-bold">Student Created Successfully</h1>
+                <h1 className="text-2xl font-bold">
+                  Student Created Successfully
+                </h1>
                 <p className="text-muted-foreground">
                   Share the credentials below with the student
                 </p>
               </div>
 
-              <div className="space-y-4 bg-card/50 rounded-lg p-6 border border-border/50">
+              <div className="bg-card/50 border-border/50 space-y-4 rounded-lg border p-6">
                 <div>
-                  <label className="text-sm font-medium text-muted-foreground">Matricule</label>
-                  <div className="flex items-center gap-2 mt-2">
-                    <div className="flex-1 px-4 py-3 rounded-lg bg-background border border-border/50 font-mono font-semibold">
+                  <label className="text-muted-foreground text-sm font-medium">
+                    Matricule
+                  </label>
+                  <div className="mt-2 flex items-center gap-2">
+                    <div className="bg-background border-border/50 flex-1 rounded-lg border px-4 py-3 font-mono font-semibold">
                       {newStudent.matricule}
                     </div>
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() => copyToClipboard(newStudent.matricule, 'matricule')}
+                      onClick={() =>
+                        copyToClipboard(newStudent.matricule, 'matricule')
+                      }
                     >
                       {copiedField === 'matricule' ? (
                         <Check className="h-4 w-4 text-green-500" />
@@ -123,15 +129,19 @@ export default function AddStudentPage() {
                 </div>
 
                 <div>
-                  <label className="text-sm font-medium text-muted-foreground">Initial Password</label>
-                  <div className="flex items-center gap-2 mt-2">
-                    <div className="flex-1 px-4 py-3 rounded-lg bg-background border border-border/50 font-mono font-semibold select-all">
+                  <label className="text-muted-foreground text-sm font-medium">
+                    Initial Password
+                  </label>
+                  <div className="mt-2 flex items-center gap-2">
+                    <div className="bg-background border-border/50 flex-1 rounded-lg border px-4 py-3 font-mono font-semibold select-all">
                       {newStudent.password}
                     </div>
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() => copyToClipboard(newStudent.password, 'password')}
+                      onClick={() =>
+                        copyToClipboard(newStudent.password, 'password')
+                      }
                     >
                       {copiedField === 'password' ? (
                         <Check className="h-4 w-4 text-green-500" />
@@ -140,19 +150,20 @@ export default function AddStudentPage() {
                       )}
                     </Button>
                   </div>
-                  <p className="text-xs text-muted-foreground mt-2">
+                  <p className="text-muted-foreground mt-2 text-xs">
                     Student must change this password on first login
                   </p>
                 </div>
               </div>
 
-              <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4">
+              <div className="rounded-lg border border-blue-500/30 bg-blue-500/10 p-4">
                 <p className="text-sm text-blue-700 dark:text-blue-400">
-                  Securely share these credentials with the student. They will need to change their password when they first log in.
+                  Securely share these credentials with the student. They will
+                  need to change their password when they first log in.
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <Button
                   onClick={() => {
                     setSuccess(false)
@@ -178,10 +189,10 @@ export default function AddStudentPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-background/95">
+    <div className="from-background to-background/95 min-h-screen bg-gradient-to-br">
       {/* Header */}
-      <header className="border-b border-border/50 bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4">
+      <header className="border-border/50 bg-card/50 sticky top-0 z-40 border-b backdrop-blur-sm">
+        <div className="mx-auto max-w-3xl px-4 py-4 sm:px-6">
           <Link href="/admin/dashboard">
             <Button variant="ghost" size="sm" className="gap-2">
               <ArrowLeft className="h-4 w-4" />
@@ -191,8 +202,8 @@ export default function AddStudentPage() {
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
-        <div className="rounded-xl border border-border/50 bg-card/30 p-8 backdrop-blur-sm">
+      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+        <div className="border-border/50 bg-card/30 rounded-xl border p-8 backdrop-blur-sm">
           <div className="space-y-8">
             <div>
               <h1 className="text-3xl font-bold">Add New Student</h1>
@@ -202,16 +213,19 @@ export default function AddStudentPage() {
             </div>
 
             {error && (
-              <div className="flex items-center gap-3 rounded-lg border border-destructive/50 bg-destructive/10 p-4">
-                <AlertCircle className="h-5 w-5 text-destructive flex-shrink-0" />
-                <p className="text-sm text-destructive">{error}</p>
+              <div className="border-destructive/50 bg-destructive/10 flex items-center gap-3 rounded-lg border p-4">
+                <AlertCircle className="text-destructive h-5 w-5 flex-shrink-0" />
+                <p className="text-destructive text-sm">{error}</p>
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label htmlFor="firstName" className="block text-sm font-medium">
+                  <label
+                    htmlFor="firstName"
+                    className="block text-sm font-medium"
+                  >
                     First Name *
                   </label>
                   <Input
@@ -219,14 +233,17 @@ export default function AddStudentPage() {
                     type="text"
                     placeholder="John"
                     value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
+                    onChange={e => setFirstName(e.target.value)}
                     disabled={isLoading}
                     required
                     className="h-11"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="lastName" className="block text-sm font-medium">
+                  <label
+                    htmlFor="lastName"
+                    className="block text-sm font-medium"
+                  >
                     Last Name *
                   </label>
                   <Input
@@ -234,7 +251,7 @@ export default function AddStudentPage() {
                     type="text"
                     placeholder="Doe"
                     value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
+                    onChange={e => setLastName(e.target.value)}
                     disabled={isLoading}
                     required
                     className="h-11"
@@ -249,9 +266,9 @@ export default function AddStudentPage() {
                 <select
                   id="batch"
                   value={batch}
-                  onChange={(e) => setBatch(e.target.value)}
+                  onChange={e => setBatch(e.target.value)}
                   disabled={isLoading}
-                  className="w-full h-11 px-3 rounded-lg border border-border/50 bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="border-border/50 bg-background text-foreground focus:ring-primary h-11 w-full rounded-lg border px-3 focus:ring-2 focus:outline-none"
                 >
                   <option value="B1">Batch 1</option>
                   <option value="B2">Batch 2</option>
@@ -268,7 +285,7 @@ export default function AddStudentPage() {
                   type="email"
                   placeholder="student@48hub.com"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={e => setEmail(e.target.value)}
                   disabled={isLoading}
                   className="h-11"
                 />

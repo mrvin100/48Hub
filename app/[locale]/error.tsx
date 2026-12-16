@@ -18,12 +18,12 @@ export default function Error({
   return (
     <html lang="en">
       <body>
-        <div className="min-h-screen flex items-center justify-center px-4">
+        <div className="flex min-h-screen items-center justify-center px-4">
           <div className="max-w-2xl text-center">
             <div className="mb-8">
-              <div className="mx-auto h-24 w-24 rounded-full bg-destructive/10 flex items-center justify-center mb-6">
+              <div className="bg-destructive/10 mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full">
                 <svg
-                  className="h-12 w-12 text-destructive"
+                  className="text-destructive h-12 w-12"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -36,27 +36,27 @@ export default function Error({
                   />
                 </svg>
               </div>
-              <h2 className="text-3xl font-bold mb-4">Application Error</h2>
-              <p className="text-muted-foreground text-lg mb-2">
+              <h2 className="mb-4 text-3xl font-bold">Application Error</h2>
+              <p className="text-muted-foreground mb-2 text-lg">
                 A critical error occurred. We apologize for the inconvenience.
               </p>
               {error.message && (
-                <p className="text-sm text-muted-foreground font-mono bg-muted px-4 py-2 rounded mt-4">
+                <p className="text-muted-foreground bg-muted mt-4 rounded px-4 py-2 font-mono text-sm">
                   {error.message}
                 </p>
               )}
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col justify-center gap-4 sm:flex-row">
               <button
                 onClick={reset}
-                className="px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg px-6 py-3 font-medium transition-colors"
               >
                 Try again
               </button>
               <Link
                 href="/"
-                className="px-6 py-3 bg-secondary text-secondary-foreground rounded-lg font-medium hover:bg-secondary/80 transition-colors"
+                className="bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-lg px-6 py-3 font-medium transition-colors"
               >
                 Go home
               </Link>

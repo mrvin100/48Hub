@@ -41,10 +41,9 @@ export async function POST(request: NextRequest) {
     }
 
     // Update last login
-    await query(
-      'UPDATE users SET last_login_at = NOW() WHERE id = $1',
-      [user.id]
-    )
+    await query('UPDATE users SET last_login_at = NOW() WHERE id = $1', [
+      user.id,
+    ])
 
     // Return user data (without password)
     return NextResponse.json({

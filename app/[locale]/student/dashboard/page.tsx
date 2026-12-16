@@ -37,9 +37,9 @@ export default function StudentDashboard() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <div className="h-8 w-8 rounded-full border-2 border-primary border-t-transparent animate-spin mx-auto mb-4" />
+          <div className="border-primary mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-t-transparent" />
           <p className="text-muted-foreground">Loading...</p>
         </div>
       </div>
@@ -51,25 +51,32 @@ export default function StudentDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-background/95">
+    <div className="from-background to-background/95 min-h-screen bg-gradient-to-br">
       {/* Header */}
-      <header className="border-b border-border/50 bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+      <header className="border-border/50 bg-card/50 sticky top-0 z-40 border-b backdrop-blur-sm">
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <Link href="/" className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-mono font-bold">
+                <div className="bg-primary/10 text-primary flex h-8 w-8 items-center justify-center rounded-lg font-mono font-bold">
                   48
                 </div>
-                <span className="font-mono font-semibold hidden sm:inline">48hub</span>
+                <span className="hidden font-mono font-semibold sm:inline">
+                  48hub
+                </span>
               </Link>
             </div>
             <div className="flex items-center gap-4">
-              <span className="hidden sm:inline text-sm">
+              <span className="hidden text-sm sm:inline">
                 <span className="text-muted-foreground">Welcome,</span>{' '}
                 <span className="font-medium">{user.firstName}</span>
               </span>
-              <Button variant="ghost" size="icon" onClick={handleLogout} title="Logout">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleLogout}
+                title="Logout"
+              >
                 <LogOut className="h-4 w-4" />
               </Button>
             </div>
@@ -77,13 +84,16 @@ export default function StudentDashboard() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         {/* First Login Banner */}
         {user.isFirstLogin && (
           <div className="mb-8 rounded-xl border border-blue-500/30 bg-blue-500/10 p-4 sm:p-6">
-            <h3 className="font-semibold text-blue-700 dark:text-blue-400 mb-2">Welcome to 48hub!</h3>
-            <p className="text-sm text-blue-700 dark:text-blue-400 mb-4">
-              This is your first login. Please complete your profile to get started.
+            <h3 className="mb-2 font-semibold text-blue-700 dark:text-blue-400">
+              Welcome to 48hub!
+            </h3>
+            <p className="mb-4 text-sm text-blue-700 dark:text-blue-400">
+              This is your first login. Please complete your profile to get
+              started.
             </p>
             <Link href="/student/profile">
               <Button size="sm">Complete Your Profile</Button>
@@ -92,15 +102,17 @@ export default function StudentDashboard() {
         )}
 
         {/* Student Info Card */}
-        <div className="mb-8 rounded-xl border border-border/50 bg-card/30 p-6 backdrop-blur-sm">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="border-border/50 bg-card/30 mb-8 rounded-xl border p-6 backdrop-blur-sm">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             <div>
-              <p className="text-sm text-muted-foreground">Matricule</p>
-              <p className="text-2xl font-bold font-mono text-primary mt-1">{user.matricule}</p>
+              <p className="text-muted-foreground text-sm">Matricule</p>
+              <p className="text-primary mt-1 font-mono text-2xl font-bold">
+                {user.matricule}
+              </p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Name</p>
-              <p className="text-2xl font-bold mt-1">
+              <p className="text-muted-foreground text-sm">Name</p>
+              <p className="mt-1 text-2xl font-bold">
                 {user.firstName} {user.lastName}
               </p>
             </div>
@@ -113,15 +125,15 @@ export default function StudentDashboard() {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Link href="/student/projects">
-            <div className="rounded-xl border border-border/50 bg-card/30 p-6 backdrop-blur-sm hover:border-primary/50 hover:bg-card/50 transition-all cursor-pointer h-full">
+            <div className="border-border/50 bg-card/30 hover:border-primary/50 hover:bg-card/50 h-full cursor-pointer rounded-xl border p-6 backdrop-blur-sm transition-all">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                <div className="bg-primary/10 text-primary flex h-10 w-10 items-center justify-center rounded-lg">
                   <BookOpen className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Projects</p>
+                  <p className="text-muted-foreground text-sm">Projects</p>
                   <p className="font-semibold">View All</p>
                 </div>
               </div>
@@ -129,13 +141,13 @@ export default function StudentDashboard() {
           </Link>
 
           <Link href="/student/submissions">
-            <div className="rounded-xl border border-border/50 bg-card/30 p-6 backdrop-blur-sm hover:border-primary/50 hover:bg-card/50 transition-all cursor-pointer h-full">
+            <div className="border-border/50 bg-card/30 hover:border-primary/50 hover:bg-card/50 h-full cursor-pointer rounded-xl border p-6 backdrop-blur-sm transition-all">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
+                <div className="bg-accent/10 text-accent flex h-10 w-10 items-center justify-center rounded-lg">
                   <FileText className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Submissions</p>
+                  <p className="text-muted-foreground text-sm">Submissions</p>
                   <p className="font-semibold">0 Active</p>
                 </div>
               </div>
@@ -143,13 +155,13 @@ export default function StudentDashboard() {
           </Link>
 
           <Link href="/student/analytics">
-            <div className="rounded-xl border border-border/50 bg-card/30 p-6 backdrop-blur-sm hover:border-primary/50 hover:bg-card/50 transition-all cursor-pointer h-full">
+            <div className="border-border/50 bg-card/30 hover:border-primary/50 hover:bg-card/50 h-full cursor-pointer rounded-xl border p-6 backdrop-blur-sm transition-all">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-lg bg-green-500/10 flex items-center justify-center text-green-500">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-500/10 text-green-500">
                   <BarChart3 className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Analytics</p>
+                  <p className="text-muted-foreground text-sm">Analytics</p>
                   <p className="font-semibold">Progress</p>
                 </div>
               </div>
@@ -157,13 +169,13 @@ export default function StudentDashboard() {
           </Link>
 
           <Link href="/student/settings">
-            <div className="rounded-xl border border-border/50 bg-card/30 p-6 backdrop-blur-sm hover:border-primary/50 hover:bg-card/50 transition-all cursor-pointer h-full">
+            <div className="border-border/50 bg-card/30 hover:border-primary/50 hover:bg-card/50 h-full cursor-pointer rounded-xl border p-6 backdrop-blur-sm transition-all">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-500">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-500/10 text-orange-500">
                   <Settings className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Settings</p>
+                  <p className="text-muted-foreground text-sm">Settings</p>
                   <p className="font-semibold">Preferences</p>
                 </div>
               </div>
@@ -172,9 +184,9 @@ export default function StudentDashboard() {
         </div>
 
         {/* Recent Activity */}
-        <div className="rounded-xl border border-border/50 bg-card/30 p-6 backdrop-blur-sm">
-          <h2 className="text-xl font-bold mb-6">Recent Activity</h2>
-          <div className="text-center py-12">
+        <div className="border-border/50 bg-card/30 rounded-xl border p-6 backdrop-blur-sm">
+          <h2 className="mb-6 text-xl font-bold">Recent Activity</h2>
+          <div className="py-12 text-center">
             <p className="text-muted-foreground">No recent activity yet</p>
             <Link href="/student/projects">
               <Button variant="outline" size="sm" className="mt-4">

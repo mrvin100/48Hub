@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily',
       priority: 1.0,
     },
-    
+
     // TIER 2: High Priority - Main Features & About Section
     {
       url: `${baseUrl}#about`,
@@ -44,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
-    
+
     // TIER 3: Public Access Pages - Login/Portal Entry
     {
       url: `${baseUrl}/login`,

@@ -38,7 +38,7 @@ export default function LoginPage() {
       const data = await response.json()
       // Store user session/token (this will be enhanced with proper session management)
       localStorage.setItem('user', JSON.stringify(data.user))
-      
+
       // Redirect based on role
       if (data.user.role === 'admin') {
         router.push('/admin/dashboard')
@@ -56,19 +56,21 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background to-background/95 px-4">
+    <div className="from-background to-background/95 flex min-h-screen items-center justify-center bg-gradient-to-br px-4">
       <div className="w-full max-w-md">
         {/* Login Form */}
         <div className="space-y-8">
           <div className="space-y-2">
             <h1 className="text-3xl font-bold">Connexion</h1>
-            <p className="text-muted-foreground">Accédez à votre espace alumni KFOKAM48</p>
+            <p className="text-muted-foreground">
+              Accédez à votre espace alumni KFOKAM48
+            </p>
           </div>
 
           {error && (
-            <div className="flex items-center gap-3 rounded-lg border border-destructive/50 bg-destructive/10 p-4">
-              <AlertCircle className="h-5 w-5 text-destructive flex-shrink-0" />
-              <p className="text-sm text-destructive">{error}</p>
+            <div className="border-destructive/50 bg-destructive/10 flex items-center gap-3 rounded-lg border p-4">
+              <AlertCircle className="text-destructive h-5 w-5 flex-shrink-0" />
+              <p className="text-destructive text-sm">{error}</p>
             </div>
           )}
 
@@ -82,11 +84,11 @@ export default function LoginPage() {
                 type="text"
                 placeholder="K48B1144"
                 value={matricule}
-                onChange={(e) => setMatricule(e.target.value)}
+                onChange={e => setMatricule(e.target.value)}
                 disabled={isLoading}
                 className="h-11"
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-muted-foreground text-xs">
                 Votre identifiant unique KFOKAM48 (ex: K48B1144)
               </p>
             </div>
@@ -99,7 +101,7 @@ export default function LoginPage() {
                 id="password"
                 placeholder="••••••••"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={e => setPassword(e.target.value)}
                 disabled={isLoading}
                 className="h-11"
               />
@@ -118,22 +120,30 @@ export default function LoginPage() {
 
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-border/50" />
+              <div className="border-border/50 w-full border-t" />
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="bg-background px-2 text-muted-foreground">Or</span>
+              <span className="bg-background text-muted-foreground px-2">
+                Or
+              </span>
             </div>
           </div>
 
           <div className="space-y-3">
-            <p className="text-center text-sm text-muted-foreground">
+            <p className="text-muted-foreground text-center text-sm">
               Mot de passe oublié?{' '}
-              <Link href="/reset-password" className="text-primary hover:underline font-medium">
+              <Link
+                href="/reset-password"
+                className="text-primary font-medium hover:underline"
+              >
                 Réinitialiser
               </Link>
             </p>
-            <p className="text-center text-sm text-muted-foreground">
-              <Link href="/" className="text-primary hover:underline font-medium">
+            <p className="text-muted-foreground text-center text-sm">
+              <Link
+                href="/"
+                className="text-primary font-medium hover:underline"
+              >
                 ← Retour à l'accueil
               </Link>
             </p>
@@ -141,8 +151,8 @@ export default function LoginPage() {
         </div>
 
         {/* Footer */}
-        <div className="mt-12 pt-6 border-t border-border/50">
-          <p className="text-center text-xs text-muted-foreground">
+        <div className="border-border/50 mt-12 border-t pt-6">
+          <p className="text-muted-foreground text-center text-xs">
             Alumni Identity Network
           </p>
         </div>

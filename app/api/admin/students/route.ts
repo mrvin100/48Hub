@@ -77,16 +77,19 @@ export async function POST(request: NextRequest) {
       [userId, firstName, lastName, batch]
     )
 
-    return NextResponse.json({
-      student: {
-        id: userId,
-        matricule,
-        firstName,
-        lastName,
-        batch,
-        password: initialPassword,
+    return NextResponse.json(
+      {
+        student: {
+          id: userId,
+          matricule,
+          firstName,
+          lastName,
+          batch,
+          password: initialPassword,
+        },
       },
-    }, { status: 201 })
+      { status: 201 }
+    )
   } catch (error) {
     console.error('[admin/students] POST Error:', error)
     return NextResponse.json(

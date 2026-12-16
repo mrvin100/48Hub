@@ -8,7 +8,10 @@ const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
 })
 
-export async function query(text: string, params?: (string | number | boolean | null)[]) {
+export async function query(
+  text: string,
+  params?: (string | number | boolean | null)[]
+) {
   const start = Date.now()
   try {
     const result = await pool.query(text, params)

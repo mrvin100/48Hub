@@ -54,9 +54,9 @@ export default function StudentProfile() {
 
   if (isLoading || !user) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <div className="h-8 w-8 rounded-full border-2 border-primary border-t-transparent animate-spin mx-auto mb-4" />
+          <div className="border-primary mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-t-transparent" />
           <p className="text-muted-foreground">Loading...</p>
         </div>
       </div>
@@ -64,10 +64,10 @@ export default function StudentProfile() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-background/95">
+    <div className="from-background to-background/95 min-h-screen bg-gradient-to-br">
       {/* Header */}
-      <header className="border-b border-border/50 bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4">
+      <header className="border-border/50 bg-card/50 sticky top-0 z-40 border-b backdrop-blur-sm">
+        <div className="mx-auto max-w-3xl px-4 py-4 sm:px-6">
           <Link href="/student/dashboard">
             <Button variant="ghost" size="sm" className="gap-2">
               <ArrowLeft className="h-4 w-4" />
@@ -77,8 +77,8 @@ export default function StudentProfile() {
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
-        <div className="rounded-xl border border-border/50 bg-card/30 p-8 backdrop-blur-sm">
+      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+        <div className="border-border/50 bg-card/30 rounded-xl border p-8 backdrop-blur-sm">
           <div className="space-y-8">
             <div>
               <h1 className="text-3xl font-bold">Profile Settings</h1>
@@ -99,7 +99,7 @@ export default function StudentProfile() {
                       type="text"
                       value={user.firstName}
                       disabled
-                      className="h-11 bg-muted"
+                      className="bg-muted h-11"
                     />
                   </div>
                   <div className="space-y-2">
@@ -108,7 +108,7 @@ export default function StudentProfile() {
                       type="text"
                       value={user.lastName}
                       disabled
-                      className="h-11 bg-muted"
+                      className="bg-muted h-11"
                     />
                   </div>
                 </div>
@@ -119,13 +119,13 @@ export default function StudentProfile() {
                     type="text"
                     value={user.matricule}
                     disabled
-                    className="h-11 bg-muted font-mono font-semibold"
+                    className="bg-muted h-11 font-mono font-semibold"
                   />
                 </div>
               </div>
 
               {/* Profile Details */}
-              <div className="space-y-4 border-t border-border/50 pt-6">
+              <div className="border-border/50 space-y-4 border-t pt-6">
                 <h2 className="text-lg font-semibold">Profile Details</h2>
 
                 <div className="space-y-2">
@@ -134,7 +134,7 @@ export default function StudentProfile() {
                     type="text"
                     placeholder="e.g., Full Stack Development, Data Science"
                     value={profile.specialization}
-                    onChange={(e) =>
+                    onChange={e =>
                       setProfile({ ...profile, specialization: e.target.value })
                     }
                     className="h-11"
@@ -146,42 +146,42 @@ export default function StudentProfile() {
                   <textarea
                     placeholder="Tell us about yourself..."
                     value={profile.bio}
-                    onChange={(e) => setProfile({ ...profile, bio: e.target.value })}
+                    onChange={e =>
+                      setProfile({ ...profile, bio: e.target.value })
+                    }
                     rows={4}
-                    className="w-full px-3 py-2 rounded-lg border border-border/50 bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="border-border/50 bg-background text-foreground placeholder-muted-foreground focus:ring-primary w-full rounded-lg border px-3 py-2 focus:ring-2 focus:outline-none"
                   />
-                  <p className="text-xs text-muted-foreground">Max 500 characters</p>
+                  <p className="text-muted-foreground text-xs">
+                    Max 500 characters
+                  </p>
                 </div>
               </div>
 
               {/* Profile Picture */}
-              <div className="space-y-4 border-t border-border/50 pt-6">
+              <div className="border-border/50 space-y-4 border-t pt-6">
                 <h2 className="text-lg font-semibold">Profile Picture</h2>
 
                 <div className="space-y-3">
-                  <div className="h-32 w-32 rounded-lg border border-border/50 bg-muted flex items-center justify-center">
+                  <div className="border-border/50 bg-muted flex h-32 w-32 items-center justify-center rounded-lg border">
                     <div className="text-center">
-                      <p className="text-xs text-muted-foreground">No image</p>
-                      <p className="text-xs text-muted-foreground">256x256</p>
+                      <p className="text-muted-foreground text-xs">No image</p>
+                      <p className="text-muted-foreground text-xs">256x256</p>
                     </div>
                   </div>
-                  <Input
-                    type="file"
-                    accept="image/*"
-                    className="h-11"
-                  />
-                  <p className="text-xs text-muted-foreground">
+                  <Input type="file" accept="image/*" className="h-11" />
+                  <p className="text-muted-foreground text-xs">
                     PNG, JPG or GIF (max 5MB)
                   </p>
                 </div>
               </div>
 
               {/* Actions */}
-              <div className="flex gap-3 border-t border-border/50 pt-6">
+              <div className="border-border/50 flex gap-3 border-t pt-6">
                 <Button
                   type="submit"
                   disabled={isSaving}
-                  className="gap-2 flex-1"
+                  className="flex-1 gap-2"
                 >
                   <Save className="h-4 w-4" />
                   {isSaving ? 'Saving...' : 'Save Changes'}

@@ -1,6 +1,6 @@
 export interface MatriculeMeta {
-  batch: string;         // Batch identifier (e.g., "B1", "B2", "A1")
-  studentId: number;     // Sequential student number within batch
+  batch: string // Batch identifier (e.g., "B1", "B2", "A1")
+  studentId: number // Sequential student number within batch
 }
 
 /**
@@ -11,8 +11,8 @@ export interface MatriculeMeta {
  * - 144 = Sequential student ID within batch
  */
 export function generateMatricule(meta: MatriculeMeta): string {
-  const { batch, studentId } = meta;
-  return `K48${batch}${studentId}`;
+  const { batch, studentId } = meta
+  return `K48${batch}${studentId}`
 }
 
 /**
@@ -20,8 +20,8 @@ export function generateMatricule(meta: MatriculeMeta): string {
  * Examples: K48B1144, K48B2500, K48A1100
  */
 export function isValidMatricule(matricule: string): boolean {
-  const regex = /^K48[A-Z0-9]+\d+$/;
-  return regex.test(matricule);
+  const regex = /^K48[A-Z0-9]+\d+$/
+  return regex.test(matricule)
 }
 
 /**
@@ -29,13 +29,13 @@ export function isValidMatricule(matricule: string): boolean {
  * Returns { prefix, batch, studentId } or null if invalid
  */
 export function parseMatricule(matricule: string) {
-  const match = matricule.match(/^K48([A-Z0-9]+?)(\d+)$/);
-  if (!match) return null;
+  const match = matricule.match(/^K48([A-Z0-9]+?)(\d+)$/)
+  if (!match) return null
   return {
-    prefix: "K48",
+    prefix: 'K48',
     batch: match[1],
     studentId: parseInt(match[2], 10),
-  };
+  }
 }
 
 /**
@@ -43,5 +43,5 @@ export function parseMatricule(matricule: string) {
  * This should be called after checking the database for existing students in batch
  */
 export function getNextStudentId(lastStudentId?: number): number {
-  return (lastStudentId || 0) + 1;
+  return (lastStudentId || 0) + 1
 }

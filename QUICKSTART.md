@@ -28,6 +28,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
 Get your Neon database URL:
+
 1. Go to https://console.neon.tech
 2. Create or select a project
 3. Copy the connection string
@@ -43,6 +44,7 @@ pnpm run db:migrate
 ```
 
 Or manually:
+
 ```bash
 # Copy the SQL from scripts/001-init-schema.sql
 # And execute it in your database
@@ -60,37 +62,42 @@ Visit http://localhost:3000 to see the landing page.
 ## 5. Test the Application
 
 ### Landing Page
+
 - URL: http://localhost:3000
 - Shows features, how it works, and call-to-actions
 
 ### Login Page
+
 - URL: http://localhost:3000/login
 - For testing authentication flow
 
 ### Admin Dashboard
+
 - URL: http://localhost:3000/admin/dashboard
 - Manage students and view enrollment
 
 ### Add Student
+
 - URL: http://localhost:3000/admin/students/new
 - Create new student accounts
 
 ## Pages & Routes
 
-| Route | Type | Purpose |
-|-------|------|---------|
-| `/` | Public | Landing page |
-| `/login` | Public | User login |
-| `/admin/dashboard` | Admin | Admin dashboard |
-| `/admin/students/new` | Admin | Add student form |
-| `/student/dashboard` | Student | Student dashboard |
-| `/student/profile` | Student | Student profile |
-| `/student/projects` | Student | Student projects |
-| `/student/projects/[id]` | Student | Project details |
+| Route                    | Type    | Purpose           |
+| ------------------------ | ------- | ----------------- |
+| `/`                      | Public  | Landing page      |
+| `/login`                 | Public  | User login        |
+| `/admin/dashboard`       | Admin   | Admin dashboard   |
+| `/admin/students/new`    | Admin   | Add student form  |
+| `/student/dashboard`     | Student | Student dashboard |
+| `/student/profile`       | Student | Student profile   |
+| `/student/projects`      | Student | Student projects  |
+| `/student/projects/[id]` | Student | Project details   |
 
 ## API Endpoints
 
 ### Authentication
+
 ```bash
 POST /api/auth/login
 Content-Type: application/json
@@ -102,6 +109,7 @@ Content-Type: application/json
 ```
 
 ### Student Management
+
 ```bash
 POST /api/admin/students
 Content-Type: application/json
@@ -158,17 +166,21 @@ types/
 ## Key Features
 
 ### Matricule System
+
 Student ID format: `K48B1144`
+
 - K48 = KFOKAM 48
 - B1 = Batch 1
 - 144 = Student number
 
 ### Authentication
+
 - Username: matricule (e.g., K48B1144)
 - Password: set during creation
 - Uses JWT tokens with HTTP-only cookies
 
 ### Database
+
 - PostgreSQL via Neon
 - 8 tables for full application
 - Automatic schema on initialization
@@ -176,20 +188,24 @@ Student ID format: `K48B1144`
 ## Troubleshooting
 
 ### Port Already in Use
+
 ```bash
 # Use a different port
 pnpm dev -- -p 3001
 ```
 
 ### Database Connection Error
+
 ```
 Error: connect ECONNREFUSED
 ```
+
 - Verify DATABASE_URL is correct
 - Check Neon connection status
 - Ensure database is running
 
 ### Build Errors
+
 ```bash
 # Clear Next.js cache
 rm -rf .next
@@ -203,9 +219,11 @@ pnpm install
 
 - [README.md](./README.md) - Full project documentation
 - [DEVELOPMENT.md](./DEVELOPMENT.md) - Development guidelines
+
 ## Support
 
 For questions or issues:
+
 - Check the documentation files
 - Review the code comments
 - Check the database schema in `scripts/001-init-schema.sql`

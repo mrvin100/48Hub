@@ -22,20 +22,23 @@ export default function StudentProjects() {
     {
       id: '1',
       title: 'E-Commerce Platform',
-      description: 'Build a full-stack e-commerce platform with cart, checkout, and payment integration.',
+      description:
+        'Build a full-stack e-commerce platform with cart, checkout, and payment integration.',
       status: 'in_progress',
       daysLeft: 2,
     },
     {
       id: '2',
       title: 'Weather App',
-      description: 'Create a real-time weather application using external APIs.',
+      description:
+        'Create a real-time weather application using external APIs.',
       status: 'not_started',
     },
     {
       id: '3',
       title: 'Task Management System',
-      description: 'Develop a collaborative task management system with real-time updates.',
+      description:
+        'Develop a collaborative task management system with real-time updates.',
       status: 'completed',
     },
   ])
@@ -51,9 +54,12 @@ export default function StudentProjects() {
     setUser(JSON.parse(storedUser))
   }, [router])
 
-  const filteredProjects = projects.filter((project) => {
-    const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase())
-    const matchesFilter = filterStatus === 'all' || project.status === filterStatus
+  const filteredProjects = projects.filter(project => {
+    const matchesSearch = project.title
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase())
+    const matchesFilter =
+      filterStatus === 'all' || project.status === filterStatus
     return matchesSearch && matchesFilter
   })
 
@@ -87,10 +93,10 @@ export default function StudentProjects() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-background/95">
+    <div className="from-background to-background/95 min-h-screen bg-gradient-to-br">
       {/* Header */}
-      <header className="border-b border-border/50 bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+      <header className="border-border/50 bg-card/50 sticky top-0 z-40 border-b backdrop-blur-sm">
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
           <Link href="/student/dashboard">
             <Button variant="ghost" size="sm" className="gap-2">
               <ArrowLeft className="h-4 w-4" />
@@ -100,13 +106,14 @@ export default function StudentProjects() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         {/* Title and Actions */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+        <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h1 className="text-3xl font-bold">Your Projects</h1>
             <p className="text-muted-foreground mt-2">
-              {projects.length} project{projects.length !== 1 ? 's' : ''} available
+              {projects.length} project{projects.length !== 1 ? 's' : ''}{' '}
+              available
             </p>
           </div>
           <Button className="gap-2">
@@ -116,56 +123,64 @@ export default function StudentProjects() {
         </div>
 
         {/* Filters */}
-        <div className="mb-8 flex flex-col sm:flex-row gap-4">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row">
           <Input
             placeholder="Search projects..."
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={e => setSearchTerm(e.target.value)}
             className="flex-1"
           />
           <div className="flex gap-2">
-            {['all', 'not_started', 'in_progress', 'completed', 'submitted'].map(
-              (status) => (
-                <Button
-                  key={status}
-                  variant={filterStatus === status ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setFilterStatus(status)}
-                  className="capitalize"
-                >
-                  {status === 'all' ? 'All' : status.replace('_', ' ')}
-                </Button>
-              )
-            )}
+            {[
+              'all',
+              'not_started',
+              'in_progress',
+              'completed',
+              'submitted',
+            ].map(status => (
+              <Button
+                key={status}
+                variant={filterStatus === status ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => setFilterStatus(status)}
+                className="capitalize"
+              >
+                {status === 'all' ? 'All' : status.replace('_', ' ')}
+              </Button>
+            ))}
           </div>
         </div>
 
         {/* Projects Grid */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project) => (
+          {filteredProjects.map(project => (
             <Link key={project.id} href={`/student/projects/${project.id}`}>
-              <div className="rounded-xl border border-border/50 bg-card/30 p-6 backdrop-blur-sm hover:border-primary/50 hover:bg-card/50 transition-all h-full cursor-pointer group">
+              <div className="border-border/50 bg-card/30 hover:border-primary/50 hover:bg-card/50 group h-full cursor-pointer rounded-xl border p-6 backdrop-blur-sm transition-all">
                 <div className="space-y-4">
                   {/* Header */}
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className="font-semibold text-lg group-hover:text-primary transition-colors flex-1">
+                    <h3 className="group-hover:text-primary flex-1 text-lg font-semibold transition-colors">
                       {project.title}
                     </h3>
-                    <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(project.status)}`}>
+                    <div
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${getStatusColor(project.status)}`}
+                    >
                       {getStatusIcon(project.status)}
-                      <span className="capitalize">{project.status.replace('_', ' ')}</span>
+                      <span className="capitalize">
+                        {project.status.replace('_', ' ')}
+                      </span>
                     </div>
                   </div>
 
                   {/* Description */}
-                  <p className="text-sm text-muted-foreground line-clamp-2">
+                  <p className="text-muted-foreground line-clamp-2 text-sm">
                     {project.description}
                   </p>
 
                   {/* Footer */}
-                  <div className="flex items-center justify-between pt-4 border-t border-border/50">
+                  <div className="border-border/50 flex items-center justify-between border-t pt-4">
                     {project.daysLeft && (
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <div className="text-muted-foreground flex items-center gap-2 text-xs">
                         <Clock className="h-3.5 w-3.5" />
                         <span>{project.daysLeft} days left</span>
                       </div>
@@ -185,8 +200,8 @@ export default function StudentProjects() {
         </div>
 
         {filteredProjects.length === 0 && (
-          <div className="text-center py-12">
-            <AlertCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4 opacity-50" />
+          <div className="py-12 text-center">
+            <AlertCircle className="text-muted-foreground mx-auto mb-4 h-12 w-12 opacity-50" />
             <p className="text-muted-foreground mb-4">No projects found</p>
             <Button asChild>
               <Link href="/student/projects">View All Projects</Link>
