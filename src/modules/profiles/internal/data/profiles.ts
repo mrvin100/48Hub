@@ -1,6 +1,8 @@
 import 'server-only'
-import { and, asc, eq, inArray, ne, sql } from 'drizzle-orm'
+import { and, asc, eq, gt, inArray, ne, sql } from 'drizzle-orm'
 import { db } from '@/platform/db'
+import { appendEvent } from '@/platform/events'
+import { PROFILE_EVENTS } from '../domain/events'
 import {
   AVAILABILITIES,
   OPEN_TO,
@@ -119,12 +121,35 @@ export async function createProfileIfMissing(
   userId: string,
   handle: string
 ): Promise<boolean> {
+  return db().transaction(async tx => {
+    const rows = await tx
+      .insert(alumniProfiles)
+      .values({ userId, handle })
+      .onConflictDoNothing()
+      .returning({ userId: alumniProfiles.userId })
+    if (rows.length === 0) return false
+    await appendEvent(tx, profileChanged(userId))
+    return true
+  })
+}
+
+const profileChanged = (userId: string) => ({
+  type: PROFILE_EVENTS.PROFILE_CHANGED,
+  payload: { userId },
+})
+
+/** User ids of all profiles, in pages, for rebuilding read models. */
+export async function profileUserIds(
+  afterUserId: string | null,
+  limit: number
+): Promise<string[]> {
   const rows = await db()
-    .insert(alumniProfiles)
-    .values({ userId, handle })
-    .onConflictDoNothing()
-    .returning({ userId: alumniProfiles.userId })
-  return rows.length > 0
+    .select({ userId: alumniProfiles.userId })
+    .from(alumniProfiles)
+    .where(afterUserId ? gt(alumniProfiles.userId, afterUserId) : undefined)
+    .orderBy(asc(alumniProfiles.userId))
+    .limit(limit)
+  return rows.map(row => row.userId)
 }
 
 /**
@@ -164,6 +189,8 @@ export async function saveProfile(userId: string, data: ProfileData) {
         target: [profileVisibility.userId, profileVisibility.block],
         set: { visibility: sql`excluded.visibility` },
       })
+
+    await appendEvent(tx, profileChanged(userId))
 
     await tx.delete(profileSkills).where(eq(profileSkills.userId, userId))
     if (data.skills.length === 0) return

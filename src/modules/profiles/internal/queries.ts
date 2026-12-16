@@ -1,4 +1,5 @@
 import 'server-only'
+import { profileUserIds } from './data/profiles'
 import { cache } from 'react'
 import {
   defaultProfileDeps,
@@ -6,6 +7,7 @@ import {
   type SignedInMember,
   getEditableProfile,
   getPublicProfile,
+  getPublicProfileByUser,
   profileHandleOf,
 } from './services'
 
@@ -31,3 +33,11 @@ export const findProfileHandle = (userId: string) =>
  */
 export const ensureOwnProfile = (member: SignedInMember) =>
   ensureAlumniProfile(defaultProfileDeps(), member)
+
+/** The public view of an alumni's profile, by user id, or null. */
+export const findPublicProfileByUser = (userId: string) =>
+  getPublicProfileByUser(defaultProfileDeps(), userId)
+
+/** User ids of all profiles, 500 at a time, for rebuilding read models. */
+export const listProfileUserIds = (afterUserId: string | null) =>
+  profileUserIds(afterUserId, 500)

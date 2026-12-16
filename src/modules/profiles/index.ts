@@ -27,9 +27,12 @@ export {
 } from './internal/domain/profile'
 export { summaryOf, type PublicProfile } from './internal/domain/public-view'
 export type { EditableProfile, SignedInMember } from './internal/services'
+export { PROFILE_EVENTS } from './internal/domain/events'
 export {
   ensureOwnProfile,
   findEditableProfile,
+  findPublicProfileByUser,
+  listProfileUserIds,
   findProfileHandle,
   findPublicProfile,
 } from './internal/queries'
