@@ -29,7 +29,9 @@ export const discoveryEntries = pgTable(
     openTo: text().array().notNull().default([]),
     skills: text().array().notNull().default([]),
     skillSlugs: text().array().notNull().default([]),
-    /** Name, headline, place, specialization, cohort and skills, folded. */
+    /** Titles of the public work linked to the profile. */
+    projects: text().array().notNull().default([]),
+    /** Name, headline, place, specialization, cohort, skills and work, folded. */
     searchText: text().notNull(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },

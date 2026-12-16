@@ -24,6 +24,7 @@ const alumni = (
   country: null,
   skills: [],
   openTo: [],
+  projects: [],
 })
 
 describe('layoutUniverse', () => {

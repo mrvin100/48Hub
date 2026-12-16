@@ -7,17 +7,24 @@ import {
   type PublicProfile,
 } from '@/modules/profiles'
 import { IDENTITY_EVENTS } from '@/modules/identity'
+import {
+  SHOWCASE_EVENTS,
+  findPublicShowcase,
+  type PublicShowcaseItem,
+} from '@/modules/showcase'
 import { toEntry, type DiscoveryEntry } from './domain/entry'
 import { deleteEntriesExcept, deleteEntry, upsertEntry } from './data/entries'
 
 export interface ProjectionDeps {
   findProfile: (userId: string) => Promise<PublicProfile | null>
+  findShowcase: (userId: string) => Promise<PublicShowcaseItem[]>
   upsert: (entry: DiscoveryEntry) => Promise<unknown>
   remove: (userId: string) => Promise<void>
 }
 
 export const defaultProjectionDeps = (): ProjectionDeps => ({
   findProfile: findPublicProfileByUser,
+  findShowcase: findPublicShowcase,
   upsert: upsertEntry,
   remove: deleteEntry,
 })
@@ -36,7 +43,7 @@ export async function reprojectMember(
     await deps.remove(userId)
     return 'removed'
   }
-  await deps.upsert(toEntry(userId, profile))
+  await deps.upsert(toEntry(userId, profile, await deps.findShowcase(userId)))
   return 'indexed'
 }
 
@@ -58,6 +65,7 @@ export function discoveryEventHandlers(
   return {
     [PROFILE_EVENTS.PROFILE_CHANGED]: [reproject],
     [IDENTITY_EVENTS.MEMBER_CHANGED]: [reproject],
+    [SHOWCASE_EVENTS.SHOWCASE_CHANGED]: [reproject],
   }
 }
 

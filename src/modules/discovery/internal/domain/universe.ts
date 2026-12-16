@@ -18,6 +18,7 @@ export interface UniverseInput {
   country: string | null
   skills: string[]
   openTo: string[]
+  projects: string[]
 }
 
 export interface UniverseRegion {
@@ -42,6 +43,7 @@ export interface UniverseStar {
   country: string | null
   skills: string[]
   openTo: string[]
+  projects: string[]
   available: boolean
   matches: boolean
   region: string
@@ -157,6 +159,7 @@ export function layoutUniverse(entries: UniverseInput[]): UniverseLayout {
         country: member.country,
         skills: member.skills,
         openTo: member.openTo,
+        projects: member.projects,
         available: member.available,
         matches: member.matches,
         region: id,

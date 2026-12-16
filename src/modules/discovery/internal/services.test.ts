@@ -15,6 +15,10 @@ vi.mock('@/modules/profiles', () => ({
 vi.mock('@/modules/identity', () => ({
   IDENTITY_EVENTS: { MEMBER_CHANGED: 'member.changed' },
 }))
+vi.mock('@/modules/showcase', () => ({
+  SHOWCASE_EVENTS: { SHOWCASE_CHANGED: 'showcase.changed' },
+  findPublicShowcase: vi.fn(),
+}))
 vi.mock('./data/entries', () => ({}))
 
 const USER = '00000000-0000-4000-8000-000000000001'
@@ -47,6 +51,25 @@ describe('toEntry', () => {
     expect(entry.searchText).toContain('yaounde')
   })
 
+  it('adds the titles and languages of public work', () => {
+    const entry = toEntry(USER, profile, [
+      {
+        source: 'github',
+        url: 'https://github.com/k48/site',
+        title: 'k48/site',
+        description: null,
+        language: 'Rust',
+        stars: 0,
+        topics: [],
+        homepage: null,
+        pushedAt: null,
+        archived: false,
+      },
+    ])
+    expect(entry.projects).toEqual(['k48/site'])
+    expect(entry.searchText).toContain('rust')
+  })
+
   it('leaves out blocks that are not public', () => {
     const entry = toEntry(USER, {
       ...profile,
@@ -71,7 +94,12 @@ describe('reprojectMember', () => {
     const upsert = vi.fn(async () => {})
     const remove = vi.fn(async () => {})
     const outcome = await reprojectMember(
-      { findProfile: async () => profile, upsert, remove },
+      {
+        findProfile: async () => profile,
+        findShowcase: async () => [],
+        upsert,
+        remove,
+      },
       USER
     )
     expect(outcome).toBe('indexed')
@@ -84,7 +112,12 @@ describe('reprojectMember', () => {
   it('removes an alumni with nothing to show', async () => {
     const remove = vi.fn(async () => {})
     const outcome = await reprojectMember(
-      { findProfile: async () => null, upsert: vi.fn(), remove },
+      {
+        findProfile: async () => null,
+        findShowcase: async () => [],
+        upsert: vi.fn(),
+        remove,
+      },
       USER
     )
     expect(outcome).toBe('removed')
@@ -97,6 +130,7 @@ describe('discoveryEventHandlers', () => {
     const findProfile = vi.fn(async () => null)
     const handlers = discoveryEventHandlers({
       findProfile,
+      findShowcase: async () => [],
       upsert: vi.fn(),
       remove: vi.fn(async () => {}),
     })
@@ -119,6 +153,7 @@ describe('rebuildIndex', () => {
     const report = await rebuildIndex(
       {
         findProfile: async userId => (userId === 'b' ? null : profile),
+        findShowcase: async () => [],
         upsert: vi.fn(async () => {}),
         remove: vi.fn(async () => {}),
       },

@@ -1,4 +1,5 @@
 import type { PublicProfile } from '@/modules/profiles'
+import type { PublicShowcaseItem } from '@/modules/showcase'
 import { fold } from './filters'
 
 /**
@@ -20,15 +21,24 @@ export interface DiscoveryEntry {
   openTo: string[]
   skills: string[]
   skillSlugs: string[]
+  /** Titles of the public work linked to the profile. */
+  projects: string[]
   searchText: string
 }
 
-/** Builds the index entry of an alumni from their public profile. */
+/**
+ * Builds the index entry of an alumni from their public profile and the
+ * work they chose to show.
+ */
 export function toEntry(
   userId: string,
-  profile: PublicProfile
+  profile: PublicProfile,
+  showcase: readonly PublicShowcaseItem[] = []
 ): DiscoveryEntry {
   const skills = profile.skills ?? []
+  const languages = [
+    ...new Set(showcase.map(item => item.language).filter(Boolean)),
+  ] as string[]
   const entry = {
     userId,
     handle: profile.handle,
@@ -43,6 +53,7 @@ export function toEntry(
     openTo: profile.openTo ?? [],
     skills: skills.map(skill => skill.label),
     skillSlugs: skills.map(skill => skill.slug),
+    projects: showcase.map(item => item.title),
   }
   return {
     ...entry,
@@ -56,6 +67,8 @@ export function toEntry(
         entry.specialization,
         entry.batch,
         ...entry.skills,
+        ...entry.projects,
+        ...languages,
       ]
         .filter(Boolean)
         .join(' ')

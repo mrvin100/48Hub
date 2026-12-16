@@ -182,6 +182,7 @@ export async function universeEntries(filters: DiscoveryFilters) {
       country: t.country,
       skills: t.skills,
       openTo: t.openTo,
+      projects: t.projects,
       matches: where
         ? sql<boolean>`coalesce(${where}, false)`
         : sql<boolean>`true`,
