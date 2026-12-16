@@ -21,14 +21,14 @@ const eslintConfig = defineConfig([
   // Sprint S1 replaces them with sign-in through 48ID and deletes them, so
   // they are not linted until then.
   globalIgnores([
-    'app/[[]locale]/admin/**',
-    'app/[[]locale]/student/**',
-    'app/[[]locale]/login/**',
-    'app/api/auth/**',
-    'app/api/admin/**',
-    'components/ui/password-input.tsx',
-    'lib/auth.ts',
-    'lib/matricule-generator.ts',
+    'src/app/[[]locale]/admin/**',
+    'src/app/[[]locale]/student/**',
+    'src/app/[[]locale]/login/**',
+    'src/app/api/auth/**',
+    'src/app/api/admin/**',
+    'src/components/ui/password-input.tsx',
+    'src/lib/auth.ts',
+    'src/lib/matricule-generator.ts',
     'scripts/**',
   ]),
   // Override default ignores of eslint-config-next.
