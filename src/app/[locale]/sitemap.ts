@@ -45,6 +45,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
 
+    // Alumni directory and talent universe
+    ...['/alumni', '/universe'].flatMap(path =>
+      ['', '/fr'].map(prefix => ({
+        url: `${baseUrl}${prefix}${path}`,
+        lastModified: currentDate,
+        changeFrequency: 'daily' as const,
+        priority: 0.9,
+      }))
+    ),
+
     // TIER 3: Public Access Pages - Login/Portal Entry
     {
       url: `${baseUrl}/login`,

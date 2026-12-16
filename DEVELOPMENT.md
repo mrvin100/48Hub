@@ -147,3 +147,41 @@ come from the identity module, are always public, and are corrected in 48ID.
   for the GitHub and LinkedIn fields.
 - Each public page has an Open Graph image (`opengraph-image.tsx`) and
   schema.org `Person` data built from public fields only.
+
+## Events
+
+Modules tell each other about changes through the `outbox_events` table
+(transactional outbox), never by reading each other's tables.
+
+- A module writes its event in the same transaction as the change, with
+  `appendEvent(tx, { type, payload })` from `@/platform/events`.
+- `src/app/_events/dispatch.ts` is the one place that says which module
+  reacts to which event. After a sign-in, a profile save or the identity
+  sync, it hands pending events to the handlers once the response is sent.
+- `processOutbox` claims each event with `FOR UPDATE SKIP LOCKED`, marks it
+  processed when every handler succeeds, and records the error otherwise.
+  The nightly `/api/cron/discovery` job retries what is left. Handlers must
+  be safe to run twice.
+
+| Event             | Published by | Payload      | Handled by |
+| ----------------- | ------------ | ------------ | ---------- |
+| `profile.changed` | profiles     | `{ userId }` | discovery  |
+| `member.changed`  | identity     | `{ userId }` | discovery  |
+
+## Discovery
+
+`discovery_entries` is a read model: one row per alumni with a public
+profile, built from the public view of the profile only.
+
+- It is updated from `profile.changed` and `member.changed`, and rebuilt in
+  full every night by `/api/cron/discovery` (`CRON_SECRET`). Run that route
+  once after the migration to fill it.
+- Search matches each word against a folded text (no case, no accents) of
+  the name, matricule, headline, city, country, specialization, cohort and
+  skills, and forgives typos with `pg_trgm` word similarity.
+- `/alumni` is the directory and `/universe` the talent universe. Filters
+  live in the address: `q`, `field` (specialization), `batch`, `available`,
+  `open`, `skill`, `page`, and `profile` for the panel open in the universe.
+- The universe layout (one region per specialization, stars on a spiral,
+  dashed lines per cohort) is computed on the server and is the same on
+  every visit.

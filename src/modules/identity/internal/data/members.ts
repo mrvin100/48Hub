@@ -1,6 +1,8 @@
 import 'server-only'
 import { and, eq, lt, sql } from 'drizzle-orm'
 import { db } from '@/platform/db'
+import { appendEvent } from '@/platform/events'
+import { IDENTITY_EVENTS } from '../domain/events'
 import { identityHubRoles, identityMembers } from './schema'
 
 export interface MemberSnapshot {
@@ -18,22 +20,28 @@ export type Member = typeof identityMembers.$inferSelect
 /** Creates or refreshes the local copy of a member after a sign-in. */
 export async function upsertMemberOnSignIn(member: MemberSnapshot) {
   const now = new Date()
-  await db()
-    .insert(identityMembers)
-    .values({ ...member, lastSignInAt: now, syncedAt: now })
-    .onConflictDoUpdate({
-      target: identityMembers.userId,
-      set: {
-        matricule: member.matricule,
-        name: member.name,
-        batch: member.batch,
-        specialization: member.specialization,
-        status: member.status,
-        roles: member.roles,
-        lastSignInAt: now,
-        syncedAt: now,
-      },
+  await db().transaction(async tx => {
+    await tx
+      .insert(identityMembers)
+      .values({ ...member, lastSignInAt: now, syncedAt: now })
+      .onConflictDoUpdate({
+        target: identityMembers.userId,
+        set: {
+          matricule: member.matricule,
+          name: member.name,
+          batch: member.batch,
+          specialization: member.specialization,
+          status: member.status,
+          roles: member.roles,
+          lastSignInAt: now,
+          syncedAt: now,
+        },
+      })
+    await appendEvent(tx, {
+      type: IDENTITY_EVENTS.MEMBER_CHANGED,
+      payload: { userId: member.userId },
     })
+  })
 }
 
 export async function hubRolesOf(userId: string): Promise<string[]> {
@@ -72,8 +80,14 @@ export async function updateMemberFromSync(
     Pick<Member, 'matricule' | 'name' | 'batch' | 'specialization' | 'status'>
   >
 ) {
-  await db()
-    .update(identityMembers)
-    .set({ ...changes, syncedAt: sql`now()` })
-    .where(and(eq(identityMembers.userId, userId)))
+  await db().transaction(async tx => {
+    await tx
+      .update(identityMembers)
+      .set({ ...changes, syncedAt: sql`now()` })
+      .where(and(eq(identityMembers.userId, userId)))
+    await appendEvent(tx, {
+      type: IDENTITY_EVENTS.MEMBER_CHANGED,
+      payload: { userId },
+    })
+  })
 }

@@ -169,3 +169,19 @@ export async function profileHandleOf(
   const record = await deps.findByUser(userId)
   return record?.handle ?? null
 }
+
+/**
+ * The public view of an alumni's profile, by user id, or null when there is
+ * nothing to show. Read models such as the discovery index are built from
+ * this, so they only ever hold public data.
+ */
+export async function getPublicProfileByUser(
+  deps: Pick<ProfileDeps, 'findByUser' | 'identity'>,
+  userId: string
+): Promise<PublicProfile | null> {
+  const record = await deps.findByUser(userId)
+  if (!record) return null
+  const identity = await deps.identity(userId)
+  if (!identity?.active) return null
+  return toPublicProfile(record, identity)
+}

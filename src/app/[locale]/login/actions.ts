@@ -2,6 +2,7 @@
 
 import { signIn } from '@/modules/identity'
 import { ensureOwnProfile } from '@/modules/profiles'
+import { dispatchEventsAfterResponse } from '@/app/_events/dispatch'
 
 /**
  * Signs in with 48ID, then gives an alumni their 48hub profile the first
@@ -14,6 +15,7 @@ export async function signInToHub(input: unknown) {
     await ensureOwnProfile(result.data.member).catch(error =>
       console.error('[login] could not create the profile', error)
     )
+    dispatchEventsAfterResponse()
   }
   return result
 }
