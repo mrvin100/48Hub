@@ -121,6 +121,9 @@ failures. Any other error is logged and returned as `INTERNAL_ERROR`.
   `CRON_SECRET`). Members suspended in 48ID are marked `SUSPENDED`.
 - `identity_hub_roles` holds roles that only exist in 48hub, such as
   `MODERATOR`. A 48ID `ADMIN` can moderate without a grant.
+- The 48ID email of each member is kept privately in `identity_members`,
+  only to notify them (contact requests). It is never shown or sent to a
+  visitor.
 - When 48ID asks for a first password change, 48hub opens no session and
   points the alumni to the 48ID portal.
 
@@ -163,11 +166,14 @@ Modules tell each other about changes through the `outbox_events` table
   The nightly `/api/cron/discovery` job retries what is left. Handlers must
   be safe to run twice.
 
-| Event              | Published by | Payload      | Handled by |
-| ------------------ | ------------ | ------------ | ---------- |
-| `profile.changed`  | profiles     | `{ userId }` | discovery  |
-| `member.changed`   | identity     | `{ userId }` | discovery  |
-| `showcase.changed` | showcase     | `{ userId }` | discovery  |
+| Event               | Published by | Payload                      | Handled by      |
+| ------------------- | ------------ | ---------------------------- | --------------- |
+| `profile.changed`   | profiles     | `{ userId }`                 | discovery       |
+| `member.changed`    | identity     | `{ userId }`                 | discovery       |
+| `showcase.changed`  | showcase     | `{ userId }`                 | discovery       |
+| `profile.hidden`    | moderation   | `{ userId }`                 | discovery       |
+| `profile.restored`  | moderation   | `{ userId }`                 | discovery       |
+| `contact.requested` | contact      | `{ requestId, recipientId }` | contact (email) |
 
 ## Discovery
 
@@ -205,3 +211,36 @@ Alumni link up to 8 public GitHub repositories on `/me/showcase`
 - The alumni shows or hides each piece and sets the order. Visible pieces
   appear on the public page, in the universe panel and in search (titles
   and languages), through `showcase.changed`.
+
+## Contact
+
+Visitors write to an alumni on `/alumni/<handle>/contact` without an
+account. 48hub relays the request; the alumni's email is never shown.
+
+- Requests are stored in `contact_requests` and read by the alumni on
+  `/me/requests`, where they reply by email (`mailto:`), archive, or report
+  spam. The visitor agrees that the alumni receives their email.
+- `contact.requested` sends the alumni a short notification through Resend
+  (`RESEND_API_KEY`, `MAIL_FROM`), without the message or the sender's
+  email. Without configuration the email is only logged.
+- Against abuse: a hidden field and a minimum fill time catch bots; one
+  sender can write 3 requests a day, one connection 10, and the same alumni
+  once a week. Senders and connections are stored as keyed hashes
+  (`ABUSE_HASH_SECRET`), never as raw IPs. A request marked as spam blocks
+  its sender for every alumni and files a report. Bots and blocked senders
+  get the same answer as everyone, and nothing is stored.
+- Only alumni with a public page can be contacted.
+
+## Moderation
+
+Moderation happens after the fact: nothing is reviewed before it is public.
+
+- Anyone can report a profile on `/alumni/<handle>/report`
+  (`moderation_reports`). One report per person and alumni per day is
+  stored; a repeat is accepted silently.
+- `/moderation` is for 48ID `ADMIN`s and 48hub `MODERATOR`s. They hide a
+  profile (with an internal note), dismiss a report, or restore a hidden
+  profile. Every decision is logged in `moderation_actions`.
+- A hidden profile (`moderation_hidden_profiles`) disappears from its
+  public page, the directory and the universe through `profile.hidden`, and
+  comes back with `profile.restored`.
