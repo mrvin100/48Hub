@@ -1,50 +1,38 @@
-import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import { ArrowRight } from 'lucide-react'
+import { Link } from '@/i18n/routing'
 
 export default function NotFound() {
+  const t = useTranslations('NotFound')
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="max-w-2xl text-center">
-        <div className="mb-8">
-          {/* 404 Glitch Effect */}
-          <h1 className="relative mb-4 font-mono text-9xl font-bold">
-            <span className="glitch inline-block">404</span>
-          </h1>
-          <div className="bg-primary mx-auto mb-8 h-1 w-32" />
-          <h2 className="mb-4 text-3xl font-bold">Page Not Found</h2>
-          <p className="text-muted-foreground mb-2 text-lg">
-            The page you&apos;re looking for doesn&apos;t exist or has been
-            moved.
-          </p>
-          <p className="text-muted-foreground">
-            Let&apos;s get you back on track.
-          </p>
-        </div>
-
-        <div className="mb-12 flex flex-col justify-center gap-4 sm:flex-row">
+    <main
+      id="main"
+      className="hub-dot-grid flex min-h-screen items-center justify-center px-4 py-24"
+    >
+      <div className="border-border bg-background/90 max-w-lg rounded-lg border border-dashed p-8 text-center sm:p-10">
+        <p className="text-hub-ink font-mono text-[11px] tracking-[0.2em] uppercase">
+          {t('code')}
+        </p>
+        <h1 className="mt-4 text-3xl font-semibold tracking-tight">
+          {t('title')}
+        </h1>
+        <p className="text-muted-foreground mt-3">{t('body')}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
-            className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg px-6 py-3 font-medium transition-colors"
+            className="bg-hub text-hub-foreground hover:bg-hub/90 inline-flex h-10 items-center gap-2 rounded-sm px-4 font-mono text-xs tracking-wider uppercase"
           >
-            Go Home
+            {t('home')}
           </Link>
           <Link
-            href="/blog"
-            className="bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-lg px-6 py-3 font-medium transition-colors"
+            href="/alumni"
+            className="border-border hover:bg-muted inline-flex h-10 items-center gap-2 rounded-sm border border-dashed px-4 font-mono text-xs tracking-wider uppercase"
           >
-            Browse Blog
+            {t('directory')}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <Link
-            href="/projects"
-            className="bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-lg px-6 py-3 font-medium transition-colors"
-          >
-            View Projects
-          </Link>
-        </div>
-
-        <div className="text-muted-foreground font-mono text-sm">
-          <span className="text-primary">&gt;</span> Error code: 404_NOT_FOUND
         </div>
       </div>
-    </div>
+    </main>
   )
 }

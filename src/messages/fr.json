@@ -1,43 +1,97 @@
 {
-  "HomePage": {
-    "title": "Annuaire des Alumni",
-    "subtitle": "Plateforme officielle de vérification des alumni - Connectée à KFOKAM48, première école de formation intensive en développement gratuite au Cameroun basée sur l'apprentissage peer-to-peer.",
-    "stat1": "100% Gratuit",
-    "stat2": "Campus 24/7",
-    "stat3": "18-36 Mois",
-    "cta1": "Vérifier un Matricule",
-    "cta2": "En Savoir Plus",
-    "featuresTitle": "Fonctionnalités de la Plateforme",
-    "featuresSubtitle": "Outils officiels de vérification et de crédibilité des alumni",
-    "feature1Title": "Vérification du Matricule",
-    "feature1Desc": "Vérifiez l'authenticité de la formation K48 via le numéro de matricule unique.",
-    "feature2Title": "Annuaire des Alumni",
-    "feature2Desc": "Registre centralisé de tous les diplômés vérifiés de K48.",
-    "feature3Title": "Vitrine de Projets",
-    "feature3Desc": "Portfolio public des projets peer-to-peer réalisés durant la formation.",
-    "feature4Title": "Historique des Promotions",
-    "feature4Desc": "Suivi des cohortes de promotions et continuité institutionnelle.",
-    "feature5Title": "Crédibilité Professionnelle",
-    "feature5Desc": "Profils vérifiés connectant les alumni aux opportunités.",
-    "feature6Title": "Autorité Institutionnelle",
-    "feature6Desc": "Certification officielle du PKFokam Institute of Excellence.",
-    "aboutTitle": "À Propos de 48hub",
-    "aboutP1": "48hub est la plateforme officielle de vérification des alumni, fournissant authentification et crédibilité pour les diplômés. Nous maintenons un registre centralisé des alumni vérifiés et de leurs réalisations.",
-    "aboutP2": "Notre plateforme est connectée à KFOKAM48 (K48), la première école de formation intensive en développement au Cameroun. K48 offre une éducation totalement gratuite basée sur l'apprentissage peer-to-peer, inspirée de l'École 42.",
-    "aboutP3": "Nous mettons en valeur les projets vérifiés, suivons l'évolution de carrière et fournissons une preuve de formation via des numéros de matricule uniques. Notre mission : établir la crédibilité et la visibilité des talents tech africains.",
-    "aboutLink": "Visiter le Site KFOKAM48",
-    "about48hub": "48hub sert de portail de vérification et d'annuaire des alumni pour les diplômés KFOKAM48, fournissant preuve de formation et vitrine de carrière."
+  "Home": {
+    "metaTitle": "48hub · Les alumni KFOKAM48 vérifiés par 48ID",
+    "metaDescription": "Trouvez les diplômés de KFOKAM48, vérifiés par 48ID : leurs compétences, leurs projets et leur disponibilité. Contactez-les via 48hub, sans voir leur email.",
+    "eyebrow": "Alumni KFOKAM48 · Vérifiés par 48ID",
+    "titleLead": "Les talents K48,",
+    "titleRest": "vérifiés, visibles, joignables.",
+    "intro": "48hub présente les diplômés de KFOKAM48 : leur parcours, leurs compétences et leurs projets. Chaque profil est vérifié par 48ID, et vous écrivez aux alumni sans jamais voir leur adresse email.",
+    "ctaDirectory": "Explorer l’annuaire",
+    "ctaUniverse": "Voir l’univers",
+    "stats": {
+      "alumni": "Alumni",
+      "cohorts": "Promotions",
+      "countries": "Pays"
+    },
+    "audiencesLabel": "Pour qui",
+    "audiencesTitle": "Pour celles et ceux qui cherchent des développeurs formés par les pairs.",
+    "audiences": {
+      "recruiters": {
+        "title": "Recruteurs",
+        "body": "Filtrez par spécialité, promotion, compétence et disponibilité, puis écrivez directement à l’alumni."
+      },
+      "investors": {
+        "title": "Investisseurs",
+        "body": "Repérez les fondateurs et les équipes techniques issus de K48, avec leurs projets publics."
+      },
+      "ngos": {
+        "title": "ONG et associations",
+        "body": "Trouvez des profils ouverts aux missions à impact et au bénévolat."
+      },
+      "openSource": {
+        "title": "Open source",
+        "body": "Voyez les dépôts GitHub que chaque alumni choisit de montrer, et proposez une collaboration."
+      }
+    },
+    "stepsLabel": "Comment ça marche",
+    "stepsTitle": "Un profil vérifié, des projets réels, un contact protégé.",
+    "steps": {
+      "verified": {
+        "title": "Vérifié par 48ID",
+        "body": "Seuls les comptes alumni de 48ID ont une page. Nom, promotion et spécialité viennent de 48ID, pas d’une déclaration."
+      },
+      "work": {
+        "title": "Des réalisations réelles",
+        "body": "Les alumni lient leurs dépôts GitHub publics. 48hub les actualise chaque nuit."
+      },
+      "contact": {
+        "title": "Contact par relais",
+        "body": "Vous écrivez via 48hub. L’alumni reçoit votre message et décide de vous répondre ; son email reste privé."
+      },
+      "moderation": {
+        "title": "Une communauté modérée",
+        "body": "Chaque alumni choisit ce qui est public. Un profil peut être signalé à l’équipe K48."
+      }
+    },
+    "featuredLabel": "Alumni",
+    "featuredTitle": "Quelques profils mis à jour récemment.",
+    "featuredAll": "Voir tous les alumni",
+    "available": "Disponible",
+    "cohort": "Promo {batch}",
+    "alumniLabel": "Vous êtes alumni K48 ?",
+    "alumniTitle": "Votre page existe déjà.",
+    "alumniBody": "Connectez-vous avec votre matricule et votre mot de passe 48ID. Complétez votre profil, liez vos projets et choisissez, bloc par bloc, ce que les visiteurs voient.",
+    "alumniCta": "Se connecter",
+    "aboutLabel": "KFOKAM48",
+    "aboutTitle": "Une école gratuite, fondée sur l’apprentissage entre pairs.",
+    "aboutP1": "KFOKAM48 (K48) forme des développeurs au Cameroun, gratuitement, par l’apprentissage entre pairs et les projets. L’école fait partie du PKFokam Institute of Excellence.",
+    "aboutP2": "48hub est la vitrine de ses diplômés : un annuaire vérifié par 48ID, le service d’identité de l’écosystème K48.",
+    "aboutLink": "Visiter le site de KFOKAM48"
   },
   "Header": {
-    "home": "Accueil",
-    "features": "Fonctionnalités",
-    "about": "À Propos",
+    "navLabel": "Navigation principale",
     "alumni": "Alumni",
-    "universe": "Univers"
+    "universe": "Univers",
+    "about": "KFOKAM48",
+    "mySpace": "Mon espace",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "skipToContent": "Aller au contenu"
   },
   "Footer": {
-    "description": "Plateforme officielle de vérification des alumni - Connectée à KFOKAM48, première école gratuite de formation intensive en développement au Cameroun.",
-    "copyright": "K48 - Plateforme Alumni"
+    "description": "La vitrine des alumni de KFOKAM48, vérifiés par 48ID.",
+    "explore": "Explorer",
+    "directory": "Annuaire",
+    "universe": "Univers des talents",
+    "alumni": "Alumni",
+    "signIn": "Se connecter",
+    "mySpace": "Mon espace",
+    "k48": "Écosystème K48",
+    "kfokam48": "KFOKAM48",
+    "pkfokam": "PKFokam Institute",
+    "github": "Code source",
+    "copyright": "© {year} KFOKAM48",
+    "location": "Tradex Emana, Yaoundé, Cameroun"
   },
   "Login": {
     "title": "Connexion",
@@ -412,5 +466,19 @@
     "by": "par {name}",
     "unknown": "Membre inconnu",
     "failed": "L’action n’a pas abouti. Réessayez."
+  },
+  "NotFound": {
+    "code": "Erreur 404",
+    "title": "Cette page n’existe pas",
+    "body": "Le lien est peut-être ancien, ou ce profil n’est plus public.",
+    "home": "Accueil",
+    "directory": "Annuaire des alumni"
+  },
+  "ErrorPage": {
+    "title": "Un problème est survenu",
+    "body": "La page n’a pas pu s’afficher. Réessayez dans un instant.",
+    "reference": "Référence : {digest}",
+    "retry": "Réessayer",
+    "home": "Accueil"
   }
 }
