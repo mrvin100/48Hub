@@ -49,10 +49,12 @@
 
 4. **Initialize the database**
 
-   Run the migration script to create all necessary tables:
+   Until sprint S1 moves sign-in to 48ID, the first-version tables are
+   still needed by the local login:
 
    ```bash
-   pnpm run db:migrate
+   pnpm db:legacy-schema
+   pnpm db:migrate
    ```
 
    You should see: `✅ Database migration completed successfully`
@@ -71,8 +73,12 @@
 - `pnpm build` - Build for production
 - `pnpm start` - Start production server
 - `pnpm lint` - Run ESLint
-- `pnpm db:migrate` - Run database migrations
+- `pnpm type-check` - Run TypeScript checks
+- `pnpm test` - Run unit tests
+- `pnpm db:migrate` - Apply Drizzle migrations
 - `pnpm analyze` - Analyze bundle size
+
+See [DEVELOPMENT.md](DEVELOPMENT.md) for every command.
 
 ## 🔧 Troubleshooting
 
@@ -89,7 +95,7 @@
 ### Database Connection
 
 1. Verify your `DATABASE_URL` in `.env.local` is correct
-2. Test the connection by running: `pnpm run db:migrate`
+2. Test the connection by running: `pnpm db:migrate`
 3. You should see: `✅ Database migration completed successfully`
 
 ### Development Server
@@ -134,53 +140,10 @@ A collaborative platform for students to showcase their abilities, collaborate o
 
 ## Project Structure
 
-```
-48hub/
-├── app/
-│   ├── layout.tsx                  # Root layout with global providers
-│   ├── page.tsx                    # Landing page
-│   ├── login/
-│   │   └── page.tsx               # Login page
-│   ├── api/
-│   │   ├── auth/
-│   │   │   └── login/route.ts     # Authentication API
-│   │   └── admin/
-│   │       └── students/route.ts  # Student management API
-│   ├── admin/
-│   │   ├── dashboard/page.tsx     # Admin dashboard
-│   │   └── students/new/page.tsx  # Add student form
-│   ├── student/
-│   │   ├── dashboard/page.tsx     # Student dashboard
-│   │   ├── profile/page.tsx       # Student profile
-│   │   ├── projects/page.tsx      # Student projects list
-│   │   └── projects/[id]/page.tsx # Project details
-│   ├── globals.css                # Global styles with design tokens
-│   └── error.tsx / not-found.tsx  # Error pages
-├── components/
-│   ├── header.tsx                 # Navigation header
-│   ├── footer.tsx                 # Footer
-│   ├── cursor-glow.tsx            # Cursor glow effect
-│   ├── theme-provider.tsx         # Next-themes provider
-│   ├── theme-toggle.tsx           # Theme toggle button
-│   └── ui/                        # shadcn/ui components
-├── lib/
-│   ├── db.ts                      # Database connection
-│   ├── auth.ts                    # Authentication utilities
-│   ├── matricule-generator.ts     # Matricule generation and validation
-│   ├── utils.ts                   # Utility functions (cn, etc.)
-├── types/
-│   ├── database.ts                # Database type definitions
-│   └── css.d.ts                   # CSS module types
-├── scripts/
-│   └── 001-init-schema.sql        # Database migration script
-├── public/
-│   ├── placeholder.svg
-│   ├── placeholder-logo.svg
-│   └── ...
-├── package.json
-├── tsconfig.json
-└── next.config.mjs
-```
+The code lives under `src/`, split into business modules (identity,
+profiles, showcase, discovery, contact, moderation) on top of a shared
+`platform` layer. See [DEVELOPMENT.md](DEVELOPMENT.md) and
+[src/modules/README.md](src/modules/README.md).
 
 ## Getting Started
 
@@ -208,7 +171,8 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 3. Run database migrations:
 
 ```bash
-pnpm run db:migrate
+pnpm db:legacy-schema
+pnpm db:migrate
 ```
 
 4. Start the development server:

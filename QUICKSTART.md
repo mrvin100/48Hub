@@ -39,8 +39,10 @@ Get your Neon database URL:
 Initialize the database schema:
 
 ```bash
-# Execute the SQL migration
-pnpm run db:migrate
+# Tables of the first version, needed by the local login until sprint S1
+pnpm db:legacy-schema
+# Drizzle migrations of the modules
+pnpm db:migrate
 ```
 
 Or manually:
@@ -128,40 +130,22 @@ Content-Type: application/json
 # Development
 pnpm dev          # Start dev server
 pnpm lint         # Run linter
+pnpm type-check   # TypeScript checks
+pnpm test         # Unit tests
 
 # Production
 pnpm build        # Build for production
 pnpm start        # Run production server
 
 # Database
-pnpm db:migrate   # Run migrations
+pnpm db:migrate   # Apply Drizzle migrations
 ```
 
 ## Project Structure
 
-```
-app/
-  ├── page.tsx              # Landing page
-  ├── layout.tsx            # Root layout
-  ├── login/               # Login page
-  ├── admin/               # Admin pages
-  ├── student/             # Student pages
-  └── api/                 # API endpoints
-
-components/
-  ├── header.tsx           # Navigation
-  ├── footer.tsx           # Footer
-  └── ui/                  # UI components
-
-lib/
-  ├── auth.ts              # Auth utilities
-  ├── db.ts                # Database client
-  ├── matricule-generator.ts
-  └── utils.ts
-
-types/
-  └── database.ts          # Type definitions
-```
+Code lives under `src/`: `app` (pages), `modules` (business modules),
+`platform` (env, database, Server Actions) and shared `components`, `lib`
+and `i18n`. See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Key Features
 
