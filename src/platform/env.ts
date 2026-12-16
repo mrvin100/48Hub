@@ -5,10 +5,13 @@ const serverEnvSchema = z.object({
   NODE_ENV: z
     .enum(['development', 'test', 'production'])
     .default('development'),
-  DATABASE_URL: z
-    .string({ required_error: 'DATABASE_URL is not set' })
-    .url('DATABASE_URL must be a postgres connection URL'),
-  NEXT_PUBLIC_SITE_URL: z.string().url().default('http://localhost:3000'),
+  DATABASE_URL: z.url({
+    error: issue =>
+      issue.input === undefined
+        ? 'DATABASE_URL is not set'
+        : 'DATABASE_URL must be a postgres connection URL',
+  }),
+  NEXT_PUBLIC_SITE_URL: z.url().default('http://localhost:3000'),
 })
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>

@@ -34,7 +34,7 @@ export interface ActionClientOptions<TActor extends Actor | null> {
   onUnexpectedError?: (error: unknown, actionName: string) => void
 }
 
-export interface ActionDefinition<TSchema extends z.ZodTypeAny, TActor, TData> {
+export interface ActionDefinition<TSchema extends z.ZodType, TActor, TData> {
   name: string
   input: TSchema
   rateLimit?: RateLimitRule
@@ -71,7 +71,7 @@ export function createActionClient<TActor extends Actor | null = null>(
       console.error(`[action:${name}] unexpected error`, error),
   } = options
 
-  return function defineAction<TSchema extends z.ZodTypeAny, TData>(
+  return function defineAction<TSchema extends z.ZodType, TData>(
     definition: ActionDefinition<TSchema, TActor, TData>
   ) {
     return async (rawInput: unknown): Promise<ActionResult<TData>> => {
@@ -100,7 +100,7 @@ export function createActionClient<TActor extends Actor | null = null>(
           return fail(
             ERROR_CODES.VALIDATION_ERROR,
             'Some fields are not valid',
-            parsed.error.flatten().fieldErrors as FieldErrors
+            z.flattenError(parsed.error).fieldErrors as FieldErrors
           )
         }
 
