@@ -16,6 +16,21 @@ const eslintConfig = defineConfig([
       'prettier/prettier': 'error',
     },
   },
+  // Legacy screens and scripts from the first version of 48hub: the local
+  // login, the admin and student areas, and the admin creation script.
+  // Sprint S1 replaces them with sign-in through 48ID and deletes them, so
+  // they are not linted until then.
+  globalIgnores([
+    'app/[[]locale]/admin/**',
+    'app/[[]locale]/student/**',
+    'app/[[]locale]/login/**',
+    'app/api/auth/**',
+    'app/api/admin/**',
+    'components/ui/password-input.tsx',
+    'lib/auth.ts',
+    'lib/matricule-generator.ts',
+    'scripts/**',
+  ]),
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
