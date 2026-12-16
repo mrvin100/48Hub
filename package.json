@@ -19,12 +19,18 @@
     "dev": "next dev",
     "lint": "eslint . --fix",
     "start": "next start",
-    "db:migrate": "node -e \"require('dotenv').config({path:'.env.local'});const{Pool}=require('@neondatabase/serverless');const fs=require('fs');const path=require('path');const pool=new Pool({connectionString:process.env.DATABASE_URL});const sql=fs.readFileSync(path.join(__dirname,'scripts','001-init-schema.sql'),'utf8');pool.query(sql).then(()=>{console.log('Database migration completed successfully');process.exit(0);}).catch(err=>{console.error('Migration failed:',err);process.exit(1);});\"",
     "db:create-admin": "node scripts/create-admin.js",
     "lint:check": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
+    "db:legacy-schema": "node -e \"require('dotenv').config({path:'.env.local'});const{Pool}=require('@neondatabase/serverless');const fs=require('fs');const path=require('path');const pool=new Pool({connectionString:process.env.DATABASE_URL});const sql=fs.readFileSync(path.join(__dirname,'scripts','001-init-schema.sql'),'utf8');pool.query(sql).then(()=>{console.log('Database migration completed successfully');process.exit(0);}).catch(err=>{console.error('Migration failed:',err);process.exit(1);});\""
   },
   "dependencies": {
     "@neondatabase/serverless": "^0.9.4",
@@ -32,6 +38,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dotenv": "^16.4.7",
+    "drizzle-orm": "0.45.4",
     "lucide-react": "^0.454.0",
     "next": "16.1.0",
     "next-intl": "^4.8.3",
@@ -39,6 +46,7 @@
     "radix-ui": "^1.4.3",
     "react": "19.2.3",
     "react-dom": "19.2.3",
+    "server-only": "^0.0.1",
     "tailwind-merge": "^2.5.5",
     "zod": "3.25.76"
   },
@@ -47,6 +55,8 @@
     "@types/node": "^22",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "@vitest/coverage-v8": "^5.1.2",
+    "drizzle-kit": "0.31.11",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.1.0",
     "eslint-config-prettier": "^10.2.0",
@@ -58,7 +68,8 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.1.9",
     "tw-animate-css": "1.3.3",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   },
   "pnpm": {
     "overrides": {
