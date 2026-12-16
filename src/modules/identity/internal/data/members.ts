@@ -9,6 +9,7 @@ export interface MemberSnapshot {
   userId: string
   matricule: string
   name: string
+  email: string | null
   batch: string | null
   specialization: string | null
   status: string
