@@ -22,13 +22,15 @@ export function Header() {
 
   const navItems = [
     { label: t('home'), href: '/' },
-    { label: t('features'), href: '#features' },
+    { label: t('alumni'), href: '/alumni' },
+    { label: t('universe'), href: '/universe' },
     { label: t('about'), href: '#about' },
   ]
 
   const isActive = (href: string) => {
-    if (href === '/') return pathname === '/'
-    return pathname.startsWith(href)
+    const path = pathname.replace(/^\/fr(?=\/|$)/, '') || '/'
+    if (href === '/') return path === '/'
+    return path.startsWith(href)
   }
 
   useEffect(() => {

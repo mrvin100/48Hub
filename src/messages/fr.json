@@ -31,7 +31,9 @@
   "Header": {
     "home": "Accueil",
     "features": "Fonctionnalités",
-    "about": "À Propos"
+    "about": "À Propos",
+    "alumni": "Alumni",
+    "universe": "Univers"
   },
   "Footer": {
     "description": "Plateforme officielle de vérification des alumni - Connectée à KFOKAM48, première école gratuite de formation intensive en développement au Cameroun.",
@@ -175,6 +177,65 @@
       "website": "Site web",
       "github": "GitHub",
       "linkedin": "LinkedIn"
+    }
+  },
+  "Discovery": {
+    "metaTitle": "Annuaire des alumni",
+    "metaDescription": "Les alumni K48 vérifiés par 48ID : recherchez par nom, compétence, spécialité, promotion ou ville.",
+    "universeMetaTitle": "Univers des talents",
+    "eyebrow": "Alumni K48 / Index des talents",
+    "titleLead": "Trouvez le talent",
+    "titleRest": "qu’il faut à votre projet.",
+    "intro": "Chaque profil est vérifié par 48ID. Filtrez par spécialité, promotion ou compétence, ouvrez un profil, prenez contact.",
+    "stats": {
+      "alumni": "Alumni",
+      "cohorts": "Promotions",
+      "countries": "Pays"
+    },
+    "viewLabel": "Vue",
+    "viewDirectory": "Annuaire",
+    "viewUniverse": "Univers",
+    "searchLabel": "Rechercher un talent",
+    "searchPlaceholder": "Nom, compétence, ville, pays…",
+    "field": "Spécialité",
+    "batch": "Promotion",
+    "available": "Disponibles",
+    "openTo": "Ouvert à",
+    "openToAny": "Tout",
+    "chipQuery": "« {q} »",
+    "chipBatch": "Promotion {batch}",
+    "chipSkill": "Compétence : {skill}",
+    "removeFilter": "Retirer le filtre {label}",
+    "clearAll": "Tout effacer",
+    "results": "{count, plural, =0 {Aucun profil} one {# profil} other {# profils}} sur {total}",
+    "empty": "Aucun profil ne correspond.",
+    "emptyBlocker": "Essayez de retirer le filtre « {label} ».",
+    "removeThis": "Retirer ce filtre",
+    "emptyIndex": "Aucun alumni n’a encore de page publique.",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {page} sur {pages}",
+    "otherRegion": "Autres spécialités",
+    "universeLabel": "Univers des talents. Chaque carré est un alumni vérifié par 48ID.",
+    "legendAvailable": "Disponible",
+    "legendAlumni": "Alumni",
+    "legendCohort": "Promotion",
+    "overview": "Vue d’ensemble",
+    "universeNarrow": "L’univers s’affiche sur un écran plus large. L’annuaire montre les mêmes profils.",
+    "openDirectory": "Ouvrir l’annuaire",
+    "close": "Fermer",
+    "viewProfile": "Voir le profil",
+    "verified": "Vérifié par 48ID",
+    "skills": "Compétences",
+    "availableNow": "Disponible",
+    "cohortShort": "Promo {batch}",
+    "openToOptions": {
+      "jobs": "Emploi",
+      "freelance": "Missions freelance",
+      "cofounding": "Cofondation",
+      "mentoring": "Mentorat",
+      "open-source": "Open source",
+      "volunteering": "Bénévolat"
     }
   }
 }

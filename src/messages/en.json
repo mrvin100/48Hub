@@ -31,7 +31,9 @@
   "Header": {
     "home": "Home",
     "features": "Features",
-    "about": "About"
+    "about": "About",
+    "alumni": "Alumni",
+    "universe": "Universe"
   },
   "Footer": {
     "description": "Official alumni verification platform - Connected to KFOKAM48, the first free intensive developer training school in Cameroon.",
@@ -175,6 +177,65 @@
       "website": "Website",
       "github": "GitHub",
       "linkedin": "LinkedIn"
+    }
+  },
+  "Discovery": {
+    "metaTitle": "Alumni directory",
+    "metaDescription": "K48 alumni verified by 48ID: search by name, skill, specialization, cohort or city.",
+    "universeMetaTitle": "Talent universe",
+    "eyebrow": "K48 alumni / Talent index",
+    "titleLead": "Find the talent",
+    "titleRest": "your project needs.",
+    "intro": "Every profile is verified by 48ID. Filter by specialization, cohort or skill, open a profile, get in touch.",
+    "stats": {
+      "alumni": "Alumni",
+      "cohorts": "Cohorts",
+      "countries": "Countries"
+    },
+    "viewLabel": "View",
+    "viewDirectory": "Directory",
+    "viewUniverse": "Universe",
+    "searchLabel": "Search for talent",
+    "searchPlaceholder": "Name, skill, city, country…",
+    "field": "Specialization",
+    "batch": "Cohort",
+    "available": "Available",
+    "openTo": "Open to",
+    "openToAny": "Any",
+    "chipQuery": "“{q}”",
+    "chipBatch": "Cohort {batch}",
+    "chipSkill": "Skill: {skill}",
+    "removeFilter": "Remove the {label} filter",
+    "clearAll": "Clear all",
+    "results": "{count, plural, =0 {No profiles} one {# profile} other {# profiles}} of {total}",
+    "empty": "No profile matches.",
+    "emptyBlocker": "Try removing the “{label}” filter.",
+    "removeThis": "Remove this filter",
+    "emptyIndex": "No alumni has a public page yet.",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}",
+    "otherRegion": "Other specializations",
+    "universeLabel": "Talent universe. Each square is an alumni verified by 48ID.",
+    "legendAvailable": "Available",
+    "legendAlumni": "Alumni",
+    "legendCohort": "Cohort",
+    "overview": "Overview",
+    "universeNarrow": "The universe shows on a wider screen. The directory has the same profiles.",
+    "openDirectory": "Open the directory",
+    "close": "Close",
+    "viewProfile": "View profile",
+    "verified": "Verified by 48ID",
+    "skills": "Skills",
+    "availableNow": "Available",
+    "cohortShort": "Cohort {batch}",
+    "openToOptions": {
+      "jobs": "Jobs",
+      "freelance": "Freelance work",
+      "cofounding": "Co-founding",
+      "mentoring": "Mentoring",
+      "open-source": "Open source",
+      "volunteering": "Volunteering"
     }
   }
 }
