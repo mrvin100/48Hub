@@ -39,20 +39,42 @@
   },
   "Login": {
     "title": "Connexion",
-    "subtitle": "Accédez à votre espace alumni",
+    "subtitle": "Connectez-vous avec votre compte 48ID.",
     "matricule": "Matricule",
-    "matriculePlaceholder": "Votre matricule K48",
+    "matriculePlaceholder": "K48-B1-12",
+    "matriculeHint": "Le matricule de votre compte 48ID.",
     "password": "Mot de passe",
-    "passwordPlaceholder": "Votre mot de passe",
-    "submit": "Se Connecter",
-    "forgotPassword": "Mot de passe oublié?",
-    "reset": "Réinitialiser",
+    "passwordPlaceholder": "Votre mot de passe 48ID",
+    "submit": "Se connecter",
+    "submitting": "Connexion…",
+    "forgotPassword": "Mot de passe oublié ?",
+    "reset": "Le réinitialiser sur 48ID",
     "backToHome": "← Retour à l'accueil",
-    "platformNote": "Réseau d'Identité Alumni"
+    "platformNote": "Identité vérifiée par 48ID",
+    "passwordChange": "48ID vous demande de changer votre mot de passe avant votre première connexion. Changez-le sur 48ID, puis revenez vous connecter ici.",
+    "openPortal": "Ouvrir 48ID",
+    "errors": {
+      "INVALID_CREDENTIALS": "Matricule ou mot de passe incorrect.",
+      "ACCOUNT_SUSPENDED": "Ce compte 48ID est suspendu. Contactez l'équipe K48.",
+      "ACCOUNT_LOCKED": "Trop d'essais : ce compte est bloqué quelques minutes. Réessayez plus tard.",
+      "RATE_LIMITED": "Trop d'essais. Attendez une minute avant de réessayer.",
+      "IDENTITY_UNAVAILABLE": "48ID ne répond pas pour le moment. Réessayez dans quelques minutes.",
+      "VALIDATION_ERROR": "Renseignez votre matricule et votre mot de passe.",
+      "INTERNAL_ERROR": "Une erreur est survenue. Réessayez."
+    }
   },
   "LanguageSwitcher": {
     "label": "Langue",
     "english": "English",
     "french": "Français"
+  },
+  "Me": {
+    "title": "Mon espace",
+    "signedInAs": "Connecté en tant que {name}",
+    "matricule": "Matricule",
+    "batch": "Promotion",
+    "roles": "Rôles",
+    "profileComing": "Votre profil public arrive bientôt : vous pourrez y choisir ce que vous montrez et lier vos réalisations.",
+    "signOut": "Se déconnecter"
   }
 }
