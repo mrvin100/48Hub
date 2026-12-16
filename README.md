@@ -11,33 +11,36 @@
 ### Installation & Setup
 
 1. **Clone the repository**
+
    ```bash
    git clone <repository-url>
    cd 48Hub
    ```
 
 2. **Install dependencies**
+
    ```bash
    pnpm install
    ```
 
 3. **Set up environment variables**
-   
+
    Copy the `.env.template` file to `.env.local`:
+
    ```bash
    cp .env.template .env.local
    ```
-   
+
    Then edit `.env.local` and configure the following variables:
-   
+
    - **DATABASE_URL**: Your PostgreSQL connection string
      - Sign up at [Neon](https://neon.tech) for a free serverless PostgreSQL database
      - Copy your connection string (format: `postgresql://user:password@host/database?sslmode=require`)
-   
+
    - **NEXT_PUBLIC_SITE_URL**: Your site URL
      - Development: `http://localhost:3000`
      - Production: Your actual domain
-   
+
    - **SESSION_SECRET** (optional but recommended): Generate a secure random string
      ```bash
      # Generate using OpenSSL
@@ -45,19 +48,23 @@
      ```
 
 4. **Initialize the database**
-   
-   Run the migration script to create all necessary tables:
+
+   Until sprint S1 moves sign-in to 48ID, the first-version tables are
+   still needed by the local login:
+
    ```bash
-   pnpm run db:migrate
+   pnpm db:legacy-schema
+   pnpm db:migrate
    ```
-   
+
    You should see: `✅ Database migration completed successfully`
 
 5. **Start the development server**
+
    ```bash
    pnpm dev
    ```
-   
+
    Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Available Scripts
@@ -66,28 +73,35 @@
 - `pnpm build` - Build for production
 - `pnpm start` - Start production server
 - `pnpm lint` - Run ESLint
-- `pnpm db:migrate` - Run database migrations
+- `pnpm type-check` - Run TypeScript checks
+- `pnpm test` - Run unit tests
+- `pnpm db:migrate` - Apply Drizzle migrations
 - `pnpm analyze` - Analyze bundle size
+
+See [DEVELOPMENT.md](DEVELOPMENT.md) for every command.
 
 ## 🔧 Troubleshooting
 
 ### Migration Issues
 
 **Problem**: `No database host or connection string was set`
+
 - **Solution**: Make sure your `.env.local` file exists and contains a valid `DATABASE_URL`
 
 **Problem**: `relation already exists` errors
+
 - **Solution**: This is normal if you've run migrations before. The script is now idempotent and safe to run multiple times.
 
 ### Database Connection
 
 1. Verify your `DATABASE_URL` in `.env.local` is correct
-2. Test the connection by running: `pnpm run db:migrate`
+2. Test the connection by running: `pnpm db:migrate`
 3. You should see: `✅ Database migration completed successfully`
 
 ### Development Server
 
 If the dev server doesn't start:
+
 1. Make sure port 3000 is available
 2. Check that all dependencies are installed: `pnpm install`
 3. Verify your `.env.local` file is properly configured
@@ -126,53 +140,10 @@ A collaborative platform for students to showcase their abilities, collaborate o
 
 ## Project Structure
 
-```
-48hub/
-├── app/
-│   ├── layout.tsx                  # Root layout with global providers
-│   ├── page.tsx                    # Landing page
-│   ├── login/
-│   │   └── page.tsx               # Login page
-│   ├── api/
-│   │   ├── auth/
-│   │   │   └── login/route.ts     # Authentication API
-│   │   └── admin/
-│   │       └── students/route.ts  # Student management API
-│   ├── admin/
-│   │   ├── dashboard/page.tsx     # Admin dashboard
-│   │   └── students/new/page.tsx  # Add student form
-│   ├── student/
-│   │   ├── dashboard/page.tsx     # Student dashboard
-│   │   ├── profile/page.tsx       # Student profile
-│   │   ├── projects/page.tsx      # Student projects list
-│   │   └── projects/[id]/page.tsx # Project details
-│   ├── globals.css                # Global styles with design tokens
-│   └── error.tsx / not-found.tsx  # Error pages
-├── components/
-│   ├── header.tsx                 # Navigation header
-│   ├── footer.tsx                 # Footer
-│   ├── cursor-glow.tsx            # Cursor glow effect
-│   ├── theme-provider.tsx         # Next-themes provider
-│   ├── theme-toggle.tsx           # Theme toggle button
-│   └── ui/                        # shadcn/ui components
-├── lib/
-│   ├── db.ts                      # Database connection
-│   ├── auth.ts                    # Authentication utilities
-│   ├── matricule-generator.ts     # Matricule generation and validation
-│   ├── utils.ts                   # Utility functions (cn, etc.)
-├── types/
-│   ├── database.ts                # Database type definitions
-│   └── css.d.ts                   # CSS module types
-├── scripts/
-│   └── 001-init-schema.sql        # Database migration script
-├── public/
-│   ├── placeholder.svg
-│   ├── placeholder-logo.svg
-│   └── ...
-├── package.json
-├── tsconfig.json
-└── next.config.mjs
-```
+The code lives under `src/`, split into business modules (identity,
+profiles, showcase, discovery, contact, moderation) on top of a shared
+`platform` layer. See [DEVELOPMENT.md](DEVELOPMENT.md) and
+[src/modules/README.md](src/modules/README.md).
 
 ## Getting Started
 
@@ -185,22 +156,27 @@ A collaborative platform for students to showcase their abilities, collaborate o
 ### Installation
 
 1. Install dependencies:
+
 ```bash
 pnpm install
 ```
 
 2. Set up environment variables. Create a `.env.local` file:
+
 ```env
 DATABASE_URL=your_neon_database_url
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
 3. Run database migrations:
+
 ```bash
-pnpm run db:migrate
+pnpm db:legacy-schema
+pnpm db:migrate
 ```
 
 4. Start the development server:
+
 ```bash
 pnpm dev
 ```
@@ -225,6 +201,7 @@ See `scripts/001-init-schema.sql` for the complete schema.
 ## Authentication
 
 48hub uses a custom authentication system with:
+
 - **Password hashing**: PBKDF2 (10,000 iterations)
 - **Session management**: HTTP-only cookies
 - **Token generation**: Secure JWT tokens
@@ -240,6 +217,7 @@ See `scripts/001-init-schema.sql` for the complete schema.
 The matricule format is: `K48[BATCH][ID]`
 
 Example: `K48B1144`
+
 - `K48` = KFOKAM 48 (organization prefix)
 - `B1` = Batch 1
 - `144` = Sequential student ID within batch
@@ -247,10 +225,12 @@ Example: `K48B1144`
 ## API Endpoints
 
 ### Authentication
+
 - `POST /api/auth/login` - User login
 - `POST /api/auth/logout` - User logout
 
 ### Admin
+
 - `POST /api/admin/students` - Create new student
 - `GET /api/admin/students` - List students
 - `GET /api/admin/students/[id]` - Get student details
@@ -260,16 +240,19 @@ Example: `K48B1144`
 ## Development
 
 ### Build
+
 ```bash
 pnpm build
 ```
 
 ### Run production build locally
+
 ```bash
 pnpm start
 ```
 
 ### Lint
+
 ```bash
 pnpm lint
 ```
