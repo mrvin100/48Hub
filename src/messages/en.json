@@ -145,5 +145,35 @@
       "UNAUTHENTICATED": "Your session expired. Sign in again.",
       "INTERNAL_ERROR": "Saving failed. Try again in a moment."
     }
+  },
+  "PublicProfile": {
+    "verified": "Verified by 48ID",
+    "cohort": "Cohort {batch}",
+    "ownerNotice": "This is your public page, as visitors see it.",
+    "edit": "Edit",
+    "about": "About",
+    "skills": "Skills",
+    "openTo": "Open to",
+    "links": "Links",
+    "availability": {
+      "open": "Available",
+      "listening": "Open to offers",
+      "unavailable": "Not available"
+    },
+    "updated": "Updated on {date}",
+    "metaDescription": "{name}, K48 alumni verified by 48ID. {summary}",
+    "openToOptions": {
+      "jobs": "Jobs",
+      "freelance": "Freelance work",
+      "cofounding": "Co-founding",
+      "mentoring": "Mentoring",
+      "open-source": "Open source",
+      "volunteering": "Volunteering"
+    },
+    "linkLabels": {
+      "website": "Website",
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    }
   }
 }

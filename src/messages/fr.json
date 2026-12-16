@@ -145,5 +145,35 @@
       "UNAUTHENTICATED": "Ta session a expiré. Reconnecte-toi.",
       "INTERNAL_ERROR": "L’enregistrement a échoué. Réessaie dans un instant."
     }
+  },
+  "PublicProfile": {
+    "verified": "Vérifié par 48ID",
+    "cohort": "Promotion {batch}",
+    "ownerNotice": "C’est ta page publique, telle que les visiteurs la voient.",
+    "edit": "Modifier",
+    "about": "À propos",
+    "skills": "Compétences",
+    "openTo": "Ouvert à",
+    "links": "Liens",
+    "availability": {
+      "open": "Disponible",
+      "listening": "À l’écoute",
+      "unavailable": "Pas disponible"
+    },
+    "updated": "Mis à jour le {date}",
+    "metaDescription": "{name}, alumni K48 vérifié par 48ID. {summary}",
+    "openToOptions": {
+      "jobs": "Emploi",
+      "freelance": "Missions freelance",
+      "cofounding": "Cofondation",
+      "mentoring": "Mentorat",
+      "open-source": "Open source",
+      "volunteering": "Bénévolat"
+    },
+    "linkLabels": {
+      "website": "Site web",
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    }
   }
 }
