@@ -74,7 +74,76 @@
     "matricule": "Matricule",
     "batch": "Cohort",
     "roles": "Roles",
-    "profileComing": "Your public profile is coming soon: you will choose what you show and link your work.",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "profileTitle": "My public profile",
+    "profileMissing": "You don’t have a public profile yet. Create it, then choose block by block what visitors see.",
+    "profileReady": "Your public profile is online. Only the blocks you made public appear on it.",
+    "createProfile": "Create my profile",
+    "editProfile": "Edit my profile",
+    "viewProfile": "View my public page"
+  },
+  "Profile": {
+    "title": "My profile",
+    "intro": "Your name, cohort, specialization and 48ID badge are always public. Every other block stays private until you make it public.",
+    "public": "Public",
+    "private": "Private",
+    "visibilityLabel": "Make “{block}” public",
+    "alwaysPublic": "Always public",
+    "identityTitle": "48ID identity",
+    "identityNote": "This comes from 48ID. To correct it, use the 48ID portal.",
+    "handle": "Address of your page",
+    "handleHint": "3 to 40 characters: lowercase letters, digits and dashes.",
+    "blocks": {
+      "headline": "Headline",
+      "bio": "About",
+      "location": "Location",
+      "availability": "Availability",
+      "openTo": "Open to",
+      "skills": "Skills",
+      "links": "Links"
+    },
+    "headlinePlaceholder": "Backend developer, Java and Spring",
+    "bioPlaceholder": "What you do, what you are looking for, what drives you.",
+    "city": "City",
+    "country": "Country",
+    "availabilityOptions": {
+      "none": "Not specified",
+      "open": "Available",
+      "listening": "Open to offers",
+      "unavailable": "Not available"
+    },
+    "openToOptions": {
+      "jobs": "Jobs",
+      "freelance": "Freelance work",
+      "cofounding": "Co-founding",
+      "mentoring": "Mentoring",
+      "open-source": "Open source",
+      "volunteering": "Volunteering"
+    },
+    "skillsPlaceholder": "Type a skill, then Enter",
+    "skillsCount": "{count} of {max}",
+    "addSkill": "Add",
+    "removeSkill": "Remove {skill}",
+    "links": {
+      "website": "Website",
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    },
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Profile saved.",
+    "viewPublic": "View my public page",
+    "errors": {
+      "invalid_handle": "This address is not valid or is reserved.",
+      "handle_taken": "Another alumni already uses this address.",
+      "invalid_website": "Enter an address that starts with https://.",
+      "invalid_github": "Enter an address like https://github.com/…",
+      "invalid_linkedin": "Enter an address like https://linkedin.com/…",
+      "VALIDATION_ERROR": "Some fields are not valid.",
+      "CONFLICT": "Another alumni already uses this address.",
+      "RATE_LIMITED": "Too many saves in a row. Try again in a minute.",
+      "UNAUTHENTICATED": "Your session expired. Sign in again.",
+      "INTERNAL_ERROR": "Saving failed. Try again in a moment."
+    }
   }
 }

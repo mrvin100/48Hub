@@ -83,6 +83,9 @@
 }
 
 @theme inline {
+  /* 48hub v2 accent: availability and the main action (ADR-05). */
+  --color-hub: #c6f432;
+  --color-hub-foreground: #0b0d0a;
   --font-sans:
     var(--font-geist), 'Geist', 'Geist Fallback', system-ui, sans-serif;
   --font-mono:
@@ -524,4 +527,14 @@
 ::selection {
   background: oklch(from var(--primary) l c h / 0.3);
   color: var(--foreground);
+}
+
+/* 48hub v2: dot grid background (ADR-05). */
+.hub-dot-grid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--foreground) 16%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
 }

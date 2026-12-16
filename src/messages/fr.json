@@ -74,7 +74,76 @@
     "matricule": "Matricule",
     "batch": "Promotion",
     "roles": "Rôles",
-    "profileComing": "Votre profil public arrive bientôt : vous pourrez y choisir ce que vous montrez et lier vos réalisations.",
-    "signOut": "Se déconnecter"
+    "signOut": "Se déconnecter",
+    "profileTitle": "Mon profil public",
+    "profileMissing": "Tu n’as pas encore de profil public. Crée-le, puis choisis bloc par bloc ce que les visiteurs voient.",
+    "profileReady": "Ton profil public est en ligne. Seuls les blocs que tu as rendus publics y apparaissent.",
+    "createProfile": "Créer mon profil",
+    "editProfile": "Modifier mon profil",
+    "viewProfile": "Voir ma page publique"
+  },
+  "Profile": {
+    "title": "Mon profil",
+    "intro": "Ton nom, ta promotion, ta spécialité et le badge 48ID sont toujours publics. Chaque autre bloc reste privé tant que tu ne le rends pas public.",
+    "public": "Public",
+    "private": "Privé",
+    "visibilityLabel": "Rendre « {block} » public",
+    "alwaysPublic": "Toujours public",
+    "identityTitle": "Identité 48ID",
+    "identityNote": "Ces informations viennent de 48ID. Pour les corriger, passe par le portail 48ID.",
+    "handle": "Adresse de ta page",
+    "handleHint": "3 à 40 caractères : lettres minuscules, chiffres et tirets.",
+    "blocks": {
+      "headline": "Titre",
+      "bio": "À propos",
+      "location": "Localisation",
+      "availability": "Disponibilité",
+      "openTo": "Ouvert à",
+      "skills": "Compétences",
+      "links": "Liens"
+    },
+    "headlinePlaceholder": "Développeuse backend, Java et Spring",
+    "bioPlaceholder": "Ce que tu fais, ce que tu cherches, ce qui te motive.",
+    "city": "Ville",
+    "country": "Pays",
+    "availabilityOptions": {
+      "none": "Non précisée",
+      "open": "Disponible",
+      "listening": "À l’écoute",
+      "unavailable": "Pas disponible"
+    },
+    "openToOptions": {
+      "jobs": "Emploi",
+      "freelance": "Missions freelance",
+      "cofounding": "Cofondation",
+      "mentoring": "Mentorat",
+      "open-source": "Open source",
+      "volunteering": "Bénévolat"
+    },
+    "skillsPlaceholder": "Ajoute une compétence puis Entrée",
+    "skillsCount": "{count} sur {max}",
+    "addSkill": "Ajouter",
+    "removeSkill": "Retirer {skill}",
+    "links": {
+      "website": "Site web",
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    },
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "Profil enregistré.",
+    "viewPublic": "Voir ma page publique",
+    "errors": {
+      "invalid_handle": "Cette adresse n’est pas valable ou est réservée.",
+      "handle_taken": "Cette adresse est déjà prise par un autre alumni.",
+      "invalid_website": "Indique une adresse qui commence par https://.",
+      "invalid_github": "Indique une adresse https://github.com/…",
+      "invalid_linkedin": "Indique une adresse https://linkedin.com/…",
+      "VALIDATION_ERROR": "Certains champs ne sont pas valables.",
+      "CONFLICT": "Cette adresse est déjà prise par un autre alumni.",
+      "RATE_LIMITED": "Trop d’enregistrements d’affilée. Réessaie dans une minute.",
+      "UNAUTHENTICATED": "Ta session a expiré. Reconnecte-toi.",
+      "INTERNAL_ERROR": "L’enregistrement a échoué. Réessaie dans un instant."
+    }
   }
 }
