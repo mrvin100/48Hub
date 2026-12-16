@@ -30,7 +30,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
-    "db:legacy-schema": "node -e \"require('dotenv').config({path:'.env.local'});const{Pool}=require('@neondatabase/serverless');const fs=require('fs');const path=require('path');const pool=new Pool({connectionString:process.env.DATABASE_URL});const sql=fs.readFileSync(path.join(__dirname,'scripts','001-init-schema.sql'),'utf8');pool.query(sql).then(()=>{console.log('Database migration completed successfully');process.exit(0);}).catch(err=>{console.error('Migration failed:',err);process.exit(1);});\""
+    "db:legacy-schema": "node -e \"require('dotenv').config({path:'.env.local'});const{Pool}=require('@neondatabase/serverless');const fs=require('fs');const path=require('path');const pool=new Pool({connectionString:process.env.DATABASE_URL});const sql=fs.readFileSync(path.join(__dirname,'scripts','001-init-schema.sql'),'utf8');pool.query(sql).then(()=>{console.log('Database migration completed successfully');process.exit(0);}).catch(err=>{console.error('Migration failed:',err);process.exit(1);});\"",
+    "prepare": "husky"
   },
   "dependencies": {
     "@neondatabase/serverless": "^0.9.4",
@@ -63,6 +64,7 @@
     "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-boundaries": "^7.4.5",
     "eslint-plugin-prettier": "^5.5.7",
+    "husky": "^9.1.7",
     "postcss": "^8.5",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",

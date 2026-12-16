@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+set -eu
+
+pnpm lint:check
+pnpm format:check
+pnpm type-check
+pnpm test
