@@ -1,16 +1,19 @@
 import { getTranslations } from 'next-intl/server'
-import { requireActor, signOut } from '@/modules/identity'
+import { canModerate, requireActor, signOut } from '@/modules/identity'
 import { ensureOwnProfile } from '@/modules/profiles'
+import { countNewRequests } from '@/modules/contact'
 import { Link } from '@/i18n/routing'
 import { Button } from '@/components/ui/button'
 import { SignOutButton } from './sign-out-button'
 
 export default async function MePage() {
   const actor = await requireActor('/me')
-  const [t, handle] = await Promise.all([
+  const [t, handle, newRequests] = await Promise.all([
     getTranslations('Me'),
     ensureOwnProfile(actor),
+    countNewRequests(actor.userId),
   ])
+  const moderator = canModerate(actor.roles)
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-24">
@@ -72,6 +75,39 @@ export default async function MePage() {
           </p>
           <Button asChild variant="outline" className="mt-4">
             <Link href="/me/showcase">{t('manageShowcase')}</Link>
+          </Button>
+        </section>
+      )}
+
+      {handle && (
+        <section className="border-border/60 mt-4 rounded-lg border border-dashed p-6">
+          <h2 className="flex items-center gap-2 font-mono text-xs tracking-widest uppercase">
+            {t('requestsTitle')}
+            {newRequests > 0 && (
+              <span className="bg-hub text-hub-foreground rounded-sm px-1.5 py-0.5 text-[10px]">
+                {t('requestsNew', { count: newRequests })}
+              </span>
+            )}
+          </h2>
+          <p className="text-muted-foreground mt-2 text-sm">
+            {t('requestsHint')}
+          </p>
+          <Button asChild variant="outline" className="mt-4">
+            <Link href="/me/requests">{t('openRequests')}</Link>
+          </Button>
+        </section>
+      )}
+
+      {moderator && (
+        <section className="border-border/60 mt-4 rounded-lg border border-dashed p-6">
+          <h2 className="font-mono text-xs tracking-widest uppercase">
+            {t('moderationTitle')}
+          </h2>
+          <p className="text-muted-foreground mt-2 text-sm">
+            {t('moderationHint')}
+          </p>
+          <Button asChild variant="outline" className="mt-4">
+            <Link href="/moderation">{t('openModeration')}</Link>
           </Button>
         </section>
       )}
