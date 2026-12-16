@@ -8,6 +8,7 @@ import {
 } from './services'
 
 vi.mock('@/modules/identity', () => ({ getMemberIdentity: vi.fn() }))
+vi.mock('@/modules/moderation', () => ({ isProfileHidden: vi.fn() }))
 vi.mock('./data/profiles', () => ({}))
 
 const USER = '00000000-0000-4000-8000-000000000001'
@@ -105,6 +106,7 @@ describe('getPublicProfile', () => {
       {
         findByHandle: async () => record,
         identity: async () => identity(true),
+        isHidden: async () => false,
       },
       'AWA-DEV'
     )
@@ -120,6 +122,19 @@ describe('getPublicProfile', () => {
       {
         findByHandle: async () => record,
         identity: async () => identity(false),
+        isHidden: async () => false,
+      },
+      'awa-dev'
+    )
+    expect(profile).toBeNull()
+  })
+
+  it('hides a profile the K48 team hid', async () => {
+    const profile = await getPublicProfile(
+      {
+        findByHandle: async () => record,
+        identity: async () => identity(true),
+        isHidden: async () => true,
       },
       'awa-dev'
     )
@@ -129,7 +144,11 @@ describe('getPublicProfile', () => {
   it('does not query the database for an invalid handle', async () => {
     const findByHandle = vi.fn(async () => record)
     const profile = await getPublicProfile(
-      { findByHandle, identity: async () => identity(true) },
+      {
+        findByHandle,
+        identity: async () => identity(true),
+        isHidden: async () => false,
+      },
       '../etc'
     )
     expect(profile).toBeNull()

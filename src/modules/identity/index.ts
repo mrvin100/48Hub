@@ -13,7 +13,11 @@ export { canModerate, HUB_ROLES, type HubRole } from './internal/domain/roles'
 export { IDENTITY_ERRORS } from './internal/fortyeight-id/client'
 export { IDENTITY_EVENTS } from './internal/domain/events'
 export { getCurrentActor } from './internal/session/current'
-export { getMemberIdentity, type MemberIdentity } from './internal/members-api'
+export {
+  getMemberIdentity,
+  getMemberNotificationEmail,
+  type MemberIdentity,
+} from './internal/members-api'
 export { refreshSessionInProxy } from './internal/session/proxy'
 export { requireActor, requireModerator } from './internal/guards'
 export { userAction } from './internal/user-action'

@@ -1,7 +1,15 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getFormatter, getTranslations } from 'next-intl/server'
-import { BadgeCheck, ExternalLink, MapPin, Pencil, Star } from 'lucide-react'
+import {
+  BadgeCheck,
+  ExternalLink,
+  Flag,
+  Mail,
+  MapPin,
+  Pencil,
+  Star,
+} from 'lucide-react'
 import { getCurrentActor } from '@/modules/identity'
 import { findPublicShowcase } from '@/modules/showcase'
 import {
@@ -170,6 +178,20 @@ export default async function PublicProfilePage({
               </div>
             </div>
           </div>
+          {!isOwner && (
+            <div className="border-border mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-dashed pt-5">
+              <Link
+                href={`/alumni/${profile.handle}/contact`}
+                className="bg-hub text-hub-foreground hover:bg-hub/90 focus-visible:ring-ring/50 inline-flex h-10 items-center gap-2 rounded-sm px-4 font-mono text-xs tracking-wider uppercase outline-none focus-visible:ring-[3px]"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                {t('contact')}
+              </Link>
+              <span className="text-muted-foreground text-xs">
+                {t('contactHint')}
+              </span>
+            </div>
+          )}
         </header>
 
         {profile.bio && (
@@ -288,10 +310,21 @@ export default async function PublicProfilePage({
           </Block>
         )}
 
-        <p className="text-muted-foreground text-center font-mono text-xs">
-          {t('updated', {
-            date: format.dateTime(profile.updatedAt, { dateStyle: 'long' }),
-          })}
+        <p className="text-muted-foreground flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-xs">
+          <span>
+            {t('updated', {
+              date: format.dateTime(profile.updatedAt, { dateStyle: 'long' }),
+            })}
+          </span>
+          {!isOwner && (
+            <Link
+              href={`/alumni/${profile.handle}/report`}
+              className="hover:text-foreground inline-flex items-center gap-1 underline-offset-4 hover:underline"
+            >
+              <Flag className="h-3 w-3" aria-hidden="true" />
+              {t('report')}
+            </Link>
+          )}
         </p>
       </article>
     </main>

@@ -9,6 +9,11 @@ export const identityMembers = pgTable('identity_members', {
   userId: uuid().primaryKey(),
   matricule: text().notNull().unique(),
   name: text().notNull(),
+  /**
+   * From 48ID, used only to notify the member (contact requests). It never
+   * leaves the server and is never shown to anyone.
+   */
+  email: text(),
   batch: text(),
   specialization: text(),
   /** ACTIVE, PENDING_ACTIVATION or SUSPENDED, as 48ID reports it. */

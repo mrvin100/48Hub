@@ -84,7 +84,14 @@
     "notAlumni": "Ton compte 48ID n’est pas un compte alumni, il n’a donc pas de page publique.",
     "showcaseTitle": "Mes réalisations",
     "showcaseHint": "Lie tes dépôts GitHub publics à ton profil.",
-    "manageShowcase": "Gérer mes réalisations"
+    "manageShowcase": "Gérer mes réalisations",
+    "requestsTitle": "Mes demandes de contact",
+    "requestsNew": "{count, plural, one {# nouvelle} other {# nouvelles}}",
+    "requestsHint": "Les messages des recruteurs et partenaires qui vous écrivent via votre page.",
+    "openRequests": "Voir mes demandes",
+    "moderationTitle": "Modération",
+    "moderationHint": "Signalements et profils masqués, pour l’équipe K48.",
+    "openModeration": "Ouvrir la modération"
   },
   "Profile": {
     "title": "Mon profil",
@@ -184,7 +191,10 @@
     "projects": "Réalisations",
     "stars": "{count, plural, one {# étoile} other {# étoiles}}",
     "archived": "Archivé",
-    "homepage": "Site"
+    "homepage": "Site",
+    "contact": "Contacter",
+    "contactHint": "Via 48hub, sans voir son email.",
+    "report": "Signaler ce profil"
   },
   "Discovery": {
     "metaTitle": "Annuaire des alumni",
@@ -244,7 +254,8 @@
       "open-source": "Open source",
       "volunteering": "Bénévolat"
     },
-    "projects": "Réalisations"
+    "projects": "Réalisations",
+    "contact": "Contacter"
   },
   "Showcase": {
     "title": "Mes réalisations",
@@ -280,5 +291,126 @@
       "UNAUTHENTICATED": "Ta session a expiré. Reconnecte-toi.",
       "INTERNAL_ERROR": "L’action a échoué. Réessaie dans un instant."
     }
+  },
+  "Contact": {
+    "title": "Contacter un alumni",
+    "metaTitle": "Contacter {name}",
+    "back": "Retour au profil de {name}",
+    "backShort": "Retour au profil",
+    "heading": "Écrire à {name}",
+    "intro": "Votre message passe par 48hub. L’adresse email de l’alumni n’est jamais affichée : c’est lui ou elle qui décide de vous répondre.",
+    "name": "Votre nom",
+    "email": "Votre email",
+    "organization": "Organisation",
+    "optional": "(facultatif)",
+    "kind": "Objet",
+    "kinds": {
+      "recruitment": "Recrutement",
+      "investment": "Investissement",
+      "collaboration": "Collaboration",
+      "open-source": "Open source",
+      "ngo": "ONG, association",
+      "other": "Autre"
+    },
+    "message": "Message",
+    "messageHint": "Présentez-vous et dites ce que vous proposez.",
+    "consent": "J’accepte que {name} reçoive mon nom, mon organisation et mon adresse email pour me répondre.",
+    "privacy": "Votre email n’est transmis qu’à cet alumni.",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "sentTitle": "Message envoyé",
+    "sentBody": "{name} est prévenu·e et vous répondra directement par email s’il ou elle le souhaite.",
+    "errors": {
+      "already_sent": "Vous avez déjà écrit à cet alumni cette semaine. Merci d’attendre sa réponse.",
+      "RATE_LIMITED": "Trop de messages envoyés aujourd’hui. Réessayez demain.",
+      "NOT_FOUND": "Ce profil ne peut pas être contacté.",
+      "VALIDATION_ERROR": "Vérifiez les champs : un nom, un email valide et un message d’au moins 20 caractères.",
+      "INTERNAL_ERROR": "Le message n’est pas parti. Réessayez dans un instant."
+    }
+  },
+  "Report": {
+    "title": "Signaler un profil",
+    "back": "Retour au profil de {name}",
+    "backShort": "Retour au profil",
+    "heading": "Signaler le profil de {name}",
+    "intro": "L’équipe K48 lit chaque signalement. Le profil reste en ligne tant qu’elle ne l’a pas examiné.",
+    "reason": "Motif",
+    "reasons": {
+      "fake": "Faux profil",
+      "impersonation": "Usurpation d’identité",
+      "inappropriate": "Contenu inapproprié",
+      "spam": "Spam",
+      "other": "Autre"
+    },
+    "details": "Précisions",
+    "optional": "(facultatif)",
+    "send": "Envoyer le signalement",
+    "sending": "Envoi…",
+    "doneTitle": "Signalement reçu",
+    "doneBody": "Merci. L’équipe K48 va regarder ce profil.",
+    "errors": {
+      "RATE_LIMITED": "Trop de signalements envoyés. Réessayez plus tard.",
+      "OTHER": "Le signalement n’est pas parti. Réessayez dans un instant."
+    }
+  },
+  "Requests": {
+    "title": "Mes demandes de contact",
+    "back": "Mon espace",
+    "intro": "Les messages reçus via 48hub. Vous répondez directement par email, et seulement si vous le souhaitez.",
+    "count": "{count, plural, =0 {Aucune demande} one {# demande} other {# demandes}}",
+    "showArchived": "Archivées ({count})",
+    "showInbox": "Retour aux demandes",
+    "empty": "Aucune demande pour l’instant.",
+    "emptyArchived": "Aucune demande archivée.",
+    "new": "Nouveau",
+    "kinds": {
+      "recruitment": "Recrutement",
+      "investment": "Investissement",
+      "collaboration": "Collaboration",
+      "open-source": "Open source",
+      "ngo": "ONG, association",
+      "other": "Autre"
+    },
+    "reply": "Répondre à {email}",
+    "replySubject": "Votre message sur 48hub",
+    "archive": "Archiver",
+    "spam": "Signaler comme spam",
+    "spamConfirm": "Signaler cette demande comme spam ? L’expéditeur ne pourra plus écrire aux alumni et l’équipe K48 sera prévenue.",
+    "failed": "L’action n’a pas abouti. Réessayez."
+  },
+  "Moderation": {
+    "title": "Modération",
+    "intro": "Signalements reçus, profils masqués et décisions récentes. Masquer un profil le retire de l’annuaire, de l’univers et de sa page publique.",
+    "reportsTitle": "Signalements ouverts ({count})",
+    "reportsEmpty": "Aucun signalement ouvert.",
+    "targets": {
+      "profile": "Profil",
+      "contact": "Demande de contact"
+    },
+    "reasons": {
+      "fake": "Faux profil",
+      "impersonation": "Usurpation d’identité",
+      "inappropriate": "Contenu inapproprié",
+      "spam": "Spam",
+      "other": "Autre"
+    },
+    "note": "Note",
+    "notePlaceholder": "Note interne (facultative)",
+    "hide": "Masquer le profil",
+    "dismiss": "Classer",
+    "hiddenTitle": "Profils masqués ({count})",
+    "hiddenEmpty": "Aucun profil masqué.",
+    "hiddenOn": "masqué le {date}",
+    "restore": "Rétablir",
+    "decisionsTitle": "Décisions récentes",
+    "decisionsEmpty": "Aucune décision pour l’instant.",
+    "decisions": {
+      "hide": "Masqué",
+      "restore": "Rétabli",
+      "dismiss": "Classé"
+    },
+    "by": "par {name}",
+    "unknown": "Membre inconnu",
+    "failed": "L’action n’a pas abouti. Réessayez."
   }
 }

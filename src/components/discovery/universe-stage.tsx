@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowLeft, ArrowUpRight, BadgeCheck, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, BadgeCheck, Mail, X } from 'lucide-react'
 import Crosshair from '@/components/rb/Crosshair'
 import DotGrid from '@/components/rb/DotGrid'
 import { PixelAvatar } from '@/components/pixel-avatar'
@@ -497,10 +497,17 @@ function ProfilePanel({
             )}
           </div>
 
-          <div className="border-border border-t border-dashed p-5">
+          <div className="border-border grid gap-2 border-t border-dashed p-5">
+            <Link
+              href={`/alumni/${star.handle}/contact`}
+              className="bg-hub text-hub-foreground hover:bg-hub/90 focus-visible:ring-ring/50 flex h-10 items-center justify-center gap-2 font-mono text-xs tracking-wider uppercase outline-none focus-visible:ring-[3px]"
+            >
+              <Mail className="size-4" aria-hidden="true" />
+              {t('contact')}
+            </Link>
             <Link
               href={`/alumni/${star.handle}`}
-              className="bg-hub text-hub-foreground hover:bg-hub/90 focus-visible:ring-ring/50 flex h-10 items-center justify-center gap-2 font-mono text-xs tracking-wider uppercase outline-none focus-visible:ring-[3px]"
+              className="border-border hover:bg-muted focus-visible:ring-ring/50 flex h-10 items-center justify-center gap-2 border border-dashed font-mono text-xs tracking-wider uppercase outline-none focus-visible:ring-[3px]"
             >
               {t('viewProfile')}
               <ArrowUpRight className="size-4" aria-hidden="true" />

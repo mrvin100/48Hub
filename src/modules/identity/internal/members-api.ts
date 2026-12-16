@@ -31,3 +31,16 @@ export async function getMemberIdentity(
     active: member.status === 'ACTIVE',
   }
 }
+
+/**
+ * The email 48ID gave for an active member, for 48hub's own notifications
+ * only (such as a new contact request). Never pass it to a page, an API
+ * answer or another person.
+ */
+export async function getMemberNotificationEmail(
+  userId: string
+): Promise<string | null> {
+  const member = await findMember(userId)
+  if (!member || member.status !== 'ACTIVE') return null
+  return member.email ?? null
+}

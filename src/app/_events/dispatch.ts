@@ -1,5 +1,6 @@
 import 'server-only'
 import { after } from 'next/server'
+import { contactEventHandlers } from '@/modules/contact'
 import { discoveryEventHandlers } from '@/modules/discovery'
 import { processOutbox, type EventHandlers } from '@/platform/events'
 
@@ -9,7 +10,7 @@ import { processOutbox, type EventHandlers } from '@/platform/events'
  */
 export function eventHandlers(): EventHandlers {
   const merged: EventHandlers = {}
-  for (const handlers of [discoveryEventHandlers()]) {
+  for (const handlers of [discoveryEventHandlers(), contactEventHandlers()]) {
     for (const [type, list] of Object.entries(handlers)) {
       merged[type] = [...(merged[type] ?? []), ...list]
     }

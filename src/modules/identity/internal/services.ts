@@ -78,6 +78,7 @@ export async function signInWithPassword(
     userId: result.user.id,
     matricule: result.user.matricule,
     name: result.user.name,
+    email: result.user.email,
     batch: result.user.batch,
     specialization: result.user.specialization,
     status: result.user.status,

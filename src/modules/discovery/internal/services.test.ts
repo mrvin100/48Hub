@@ -19,6 +19,12 @@ vi.mock('@/modules/showcase', () => ({
   SHOWCASE_EVENTS: { SHOWCASE_CHANGED: 'showcase.changed' },
   findPublicShowcase: vi.fn(),
 }))
+vi.mock('@/modules/moderation', () => ({
+  MODERATION_EVENTS: {
+    PROFILE_HIDDEN: 'profile.hidden',
+    PROFILE_RESTORED: 'profile.restored',
+  },
+}))
 vi.mock('./data/entries', () => ({}))
 
 const USER = '00000000-0000-4000-8000-000000000001'
@@ -138,6 +144,9 @@ describe('discoveryEventHandlers', () => {
       type: 'profile.changed',
       payload: { userId: USER },
     })
+    expect(Object.keys(handlers)).toEqual(
+      expect.arrayContaining(['profile.hidden', 'profile.restored'])
+    )
     await handlers['member.changed'][0]({
       type: 'member.changed',
       payload: { userId: 42 },
