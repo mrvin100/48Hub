@@ -1,13 +1,6 @@
 'use client'
 
-import {
-  Mail,
-  ExternalLink,
-  Users,
-  Github,
-  Linkedin,
-  MapPin,
-} from 'lucide-react'
+import { Mail, ExternalLink, Users, Github, MapPin } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 export function Footer() {

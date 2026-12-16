@@ -12,9 +12,12 @@ export default function NotFound() {
           <div className="bg-primary mx-auto mb-8 h-1 w-32" />
           <h2 className="mb-4 text-3xl font-bold">Page Not Found</h2>
           <p className="text-muted-foreground mb-2 text-lg">
-            The page you're looking for doesn't exist or has been moved.
+            The page you&apos;re looking for doesn&apos;t exist or has been
+            moved.
           </p>
-          <p className="text-muted-foreground">Let's get you back on track.</p>
+          <p className="text-muted-foreground">
+            Let&apos;s get you back on track.
+          </p>
         </div>
 
         <div className="mb-12 flex flex-col justify-center gap-4 sm:flex-row">

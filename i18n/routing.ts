@@ -12,6 +12,12 @@ export const routing = defineRouting({
   localePrefix: 'as-needed',
 })
 
+export type Locale = (typeof routing.locales)[number]
+
+export function isLocale(value: string | undefined): value is Locale {
+  return (routing.locales as readonly string[]).includes(value ?? '')
+}
+
 // Lightweight wrappers around Next.js' navigation APIs
 // that will consider the routing configuration
 export const { Link, redirect, usePathname, useRouter, getPathname } =

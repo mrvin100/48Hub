@@ -123,38 +123,40 @@ export default function Home() {
 
             {/* Features Grid */}
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                {
-                  icon: Shield,
-                  titleKey: 'feature1Title',
-                  descKey: 'feature1Desc',
-                },
-                {
-                  icon: Users,
-                  titleKey: 'feature2Title',
-                  descKey: 'feature2Desc',
-                },
-                {
-                  icon: BookOpen,
-                  titleKey: 'feature3Title',
-                  descKey: 'feature3Desc',
-                },
-                {
-                  icon: Target,
-                  titleKey: 'feature4Title',
-                  descKey: 'feature4Desc',
-                },
-                {
-                  icon: Award,
-                  titleKey: 'feature5Title',
-                  descKey: 'feature5Desc',
-                },
-                {
-                  icon: Zap,
-                  titleKey: 'feature6Title',
-                  descKey: 'feature6Desc',
-                },
-              ].map(feature => (
+              {(
+                [
+                  {
+                    icon: Shield,
+                    titleKey: 'feature1Title',
+                    descKey: 'feature1Desc',
+                  },
+                  {
+                    icon: Users,
+                    titleKey: 'feature2Title',
+                    descKey: 'feature2Desc',
+                  },
+                  {
+                    icon: BookOpen,
+                    titleKey: 'feature3Title',
+                    descKey: 'feature3Desc',
+                  },
+                  {
+                    icon: Target,
+                    titleKey: 'feature4Title',
+                    descKey: 'feature4Desc',
+                  },
+                  {
+                    icon: Award,
+                    titleKey: 'feature5Title',
+                    descKey: 'feature5Desc',
+                  },
+                  {
+                    icon: Zap,
+                    titleKey: 'feature6Title',
+                    descKey: 'feature6Desc',
+                  },
+                ] as const
+              ).map(feature => (
                 <div
                   key={feature.titleKey}
                   className="group border-border/50 bg-card/50 hover:border-primary/50 hover:shadow-primary/5 relative rounded-2xl border p-8 backdrop-blur-sm transition-all hover:shadow-lg"
@@ -164,10 +166,10 @@ export default function Home() {
                   </div>
                   <div className="space-y-2">
                     <h3 className="text-lg font-semibold">
-                      {t(feature.titleKey as any)}
+                      {t(feature.titleKey)}
                     </h3>
                     <p className="text-muted-foreground text-sm">
-                      {t(feature.descKey as any)}
+                      {t(feature.descKey)}
                     </p>
                   </div>
                 </div>
