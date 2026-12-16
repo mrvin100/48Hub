@@ -1,5 +1,5 @@
 import 'server-only'
-import { timingSafeEqual } from 'node:crypto'
+import { isCronRequest } from '@/platform/cron'
 import { identityConfig } from './config'
 import { defaultDeps, syncStaleMembers } from './services'
 
@@ -9,9 +9,7 @@ import { defaultDeps, syncStaleMembers } from './services'
  */
 export async function runIdentitySync(request: Request): Promise<Response> {
   const config = identityConfig()
-  const expected = config.cronSecret
-  const given = request.headers.get('authorization') ?? ''
-  if (!expected || !sameSecret(given, `Bearer ${expected}`)) {
+  if (!isCronRequest(request, config.cronSecret)) {
     return Response.json({ code: 'UNAUTHENTICATED' }, { status: 401 })
   }
   if (!config.apiKey) {
@@ -28,10 +26,4 @@ export async function runIdentitySync(request: Request): Promise<Response> {
     limit: 200,
   })
   return Response.json(report)
-}
-
-function sameSecret(given: string, expected: string): boolean {
-  const a = new TextEncoder().encode(given)
-  const b = new TextEncoder().encode(expected)
-  return a.length === b.length && timingSafeEqual(a, b)
 }
