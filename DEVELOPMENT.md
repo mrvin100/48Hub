@@ -163,10 +163,11 @@ Modules tell each other about changes through the `outbox_events` table
   The nightly `/api/cron/discovery` job retries what is left. Handlers must
   be safe to run twice.
 
-| Event             | Published by | Payload      | Handled by |
-| ----------------- | ------------ | ------------ | ---------- |
-| `profile.changed` | profiles     | `{ userId }` | discovery  |
-| `member.changed`  | identity     | `{ userId }` | discovery  |
+| Event              | Published by | Payload      | Handled by |
+| ------------------ | ------------ | ------------ | ---------- |
+| `profile.changed`  | profiles     | `{ userId }` | discovery  |
+| `member.changed`   | identity     | `{ userId }` | discovery  |
+| `showcase.changed` | showcase     | `{ userId }` | discovery  |
 
 ## Discovery
 
@@ -185,3 +186,22 @@ profile, built from the public view of the profile only.
 - The universe layout (one region per specialization, stars on a spiral,
   dashed lines per cohort) is computed on the server and is the same on
   every visit.
+
+## Showcase
+
+Alumni link up to 8 public GitHub repositories on `/me/showcase`
+(`showcase_items`). LP48 import comes later; the page keeps a place for it.
+
+- Only `https://github.com/<owner>/<repo>` addresses are accepted. The
+  repository is read from GitHub's REST API when it is linked and must be
+  public; the same repository cannot be linked twice.
+- 48hub keeps a snapshot (name, description, language, stars, topics, an
+  https homepage, last push). `/api/cron/showcase-sync` refreshes snapshots
+  older than a day every night. A repository GitHub no longer has is hidden
+  from visitors and flagged on `/me/showcase`.
+- `GITHUB_TOKEN` is optional; it only raises GitHub's rate limit. When
+  GitHub stops answering, the sync stops and the rest waits for the next
+  night.
+- The alumni shows or hides each piece and sets the order. Visible pieces
+  appear on the public page, in the universe panel and in search (titles
+  and languages), through `showcase.changed`.
