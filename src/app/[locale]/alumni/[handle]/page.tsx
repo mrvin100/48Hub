@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getFormatter, getTranslations } from 'next-intl/server'
-import { BadgeCheck, ExternalLink, MapPin, Pencil } from 'lucide-react'
+import { BadgeCheck, ExternalLink, MapPin, Pencil, Star } from 'lucide-react'
 import { getCurrentActor } from '@/modules/identity'
+import { findPublicShowcase } from '@/modules/showcase'
 import {
   findProfileHandle,
+  findProfileOwnerId,
   findPublicProfile,
   summaryOf,
   type PublicProfile,
@@ -74,10 +76,12 @@ export default async function PublicProfilePage({
   const profile = await findPublicProfile(handle)
   if (!profile) notFound()
 
-  const [t, format, actor] = await Promise.all([
+  const ownerId = await findProfileOwnerId(profile.handle)
+  const [t, format, actor, showcase] = await Promise.all([
     getTranslations('PublicProfile'),
     getFormatter(),
     getCurrentActor(),
+    ownerId ? findPublicShowcase(ownerId) : Promise.resolve([]),
   ])
   const isOwner =
     actor !== null && (await findProfileHandle(actor.userId)) === profile.handle
@@ -171,6 +175,58 @@ export default async function PublicProfilePage({
         {profile.bio && (
           <Block title={t('about')}>
             <p className="leading-relaxed whitespace-pre-line">{profile.bio}</p>
+          </Block>
+        )}
+
+        {showcase.length > 0 && (
+          <Block title={t('projects')}>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {showcase.map(item => (
+                <li
+                  key={item.url}
+                  className="border-border rounded-sm border border-dashed p-4"
+                >
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow ugc"
+                    className="flex items-center gap-1.5 font-mono text-sm font-medium underline-offset-4 hover:underline"
+                  >
+                    <span className="truncate">{item.title}</span>
+                    <ExternalLink
+                      className="h-3.5 w-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                  </a>
+                  {item.description && (
+                    <p className="text-muted-foreground mt-2 text-sm">
+                      {item.description}
+                    </p>
+                  )}
+                  <p className="text-muted-foreground mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px]">
+                    <span className="border-border border px-1 uppercase">
+                      GitHub
+                    </span>
+                    {item.language && <span>{item.language}</span>}
+                    <span className="flex items-center gap-1">
+                      <Star className="h-3 w-3" aria-hidden="true" />
+                      {t('stars', { count: item.stars })}
+                    </span>
+                    {item.archived && <span>{t('archived')}</span>}
+                    {item.homepage && (
+                      <a
+                        href={item.homepage}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow ugc"
+                        className="underline-offset-4 hover:underline"
+                      >
+                        {t('homepage')}
+                      </a>
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </Block>
         )}
 

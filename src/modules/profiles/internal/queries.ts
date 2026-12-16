@@ -41,3 +41,13 @@ export const findPublicProfileByUser = (userId: string) =>
 /** User ids of all profiles, 500 at a time, for rebuilding read models. */
 export const listProfileUserIds = (afterUserId: string | null) =>
   profileUserIds(afterUserId, 500)
+
+/**
+ * The user id behind a handle, for other modules that show data next to a
+ * public profile (such as linked work). Call it only once the profile
+ * itself was found public.
+ */
+export const findProfileOwnerId = cache(async (handle: string) => {
+  const record = await defaultProfileDeps().findByHandle(handle.toLowerCase())
+  return record?.userId ?? null
+})
