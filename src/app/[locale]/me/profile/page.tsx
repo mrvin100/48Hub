@@ -12,8 +12,8 @@ import {
   OPEN_TO,
   ensureOwnProfile,
   findEditableProfile,
-  saveProfile,
 } from '@/modules/profiles'
+import { saveProfileAndPublish } from './actions'
 import { ProfileForm } from './profile-form'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -65,7 +65,7 @@ export default async function EditProfilePage() {
             linkKinds: [...LINK_KINDS],
             maxSkills: MAX_SKILLS,
           }}
-          save={saveProfile}
+          save={saveProfileAndPublish}
         />
       </div>
     </main>
