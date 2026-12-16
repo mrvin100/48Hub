@@ -120,3 +120,25 @@ failures. Any other error is logged and returned as `INTERNAL_ERROR`.
   `MODERATOR`. A 48ID `ADMIN` can moderate without a grant.
 - When 48ID asks for a first password change, 48hub opens no session and
   points the alumni to the 48ID portal.
+
+## Profiles
+
+Each alumni has at most one profile, keyed by the 48ID user id
+(`alumni_profiles`). The name, matricule, cohort and specialization are not
+copied: they come from the identity module and are always public.
+
+- Every other block (headline, about, location, availability, open to,
+  skills, links) has its own public or private setting in
+  `profile_visibility`, and starts private (ADR-04).
+- `toPublicProfile` builds what visitors see. A private block is absent from
+  its result, so a page cannot show it by mistake.
+- The public page is `/alumni/<handle>`. The handle defaults to the
+  matricule (`k48-b1-1`) and the alumni can change it. Reserved paths such as
+  `me` or `admin` are refused.
+- Alumni who are not active in 48ID get a 404 on their public page.
+- Skills are matched by slug (`Node.js` and `node js` are the same skill) in
+  `skills`; `profile_skills` keeps each alumni's own spelling and order.
+- Links accept only `https` addresses, and only github.com and linkedin.com
+  for the GitHub and LinkedIn fields.
+- Each public page has an Open Graph image (`opengraph-image.tsx`) and
+  schema.org `Person` data built from public fields only.
