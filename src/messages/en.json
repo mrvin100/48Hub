@@ -38,21 +38,43 @@
     "copyright": "K48 - Alumni Platform"
   },
   "Login": {
-    "title": "Sign In",
-    "subtitle": "Access your alumni space",
+    "title": "Sign in",
+    "subtitle": "Sign in with your 48ID account.",
     "matricule": "Matricule",
-    "matriculePlaceholder": "Your K48 matricule",
+    "matriculePlaceholder": "K48-B1-12",
+    "matriculeHint": "The matricule of your 48ID account.",
     "password": "Password",
-    "passwordPlaceholder": "Your password",
-    "submit": "Sign In",
-    "forgotPassword": "Forgot password?",
-    "reset": "Reset",
+    "passwordPlaceholder": "Your 48ID password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "forgotPassword": "Forgot your password?",
+    "reset": "Reset it on 48ID",
     "backToHome": "← Back to home",
-    "platformNote": "Alumni Identity Network"
+    "platformNote": "Identity verified by 48ID",
+    "passwordChange": "48ID asks you to change your password before your first sign-in. Change it on 48ID, then come back and sign in here.",
+    "openPortal": "Open 48ID",
+    "errors": {
+      "INVALID_CREDENTIALS": "Wrong matricule or password.",
+      "ACCOUNT_SUSPENDED": "This 48ID account is suspended. Contact the K48 team.",
+      "ACCOUNT_LOCKED": "Too many attempts: this account is locked for a few minutes. Try again later.",
+      "RATE_LIMITED": "Too many attempts. Wait a minute before trying again.",
+      "IDENTITY_UNAVAILABLE": "48ID is not answering right now. Try again in a few minutes.",
+      "VALIDATION_ERROR": "Enter your matricule and your password.",
+      "INTERNAL_ERROR": "Something went wrong. Try again."
+    }
   },
   "LanguageSwitcher": {
     "label": "Language",
     "english": "English",
     "french": "Français"
+  },
+  "Me": {
+    "title": "My space",
+    "signedInAs": "Signed in as {name}",
+    "matricule": "Matricule",
+    "batch": "Cohort",
+    "roles": "Roles",
+    "profileComing": "Your public profile is coming soon: you will choose what you show and link your work.",
+    "signOut": "Sign out"
   }
 }

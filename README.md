@@ -1,286 +1,49 @@
-# 48hub - Build Amazing Projects in 48 Hours
+# 48hub
 
-## 🚀 Quick Start
+48hub is the showcase of K48 alumni. Every profile belongs to an alumni
+verified by [48ID](https://github.com/mrvin100/48id), the K48 identity
+service. Investors, companies, NGOs and open-source communities browse the
+alumni, filter them by field, cohort or skill, and get in touch through
+48hub.
 
-### Prerequisites
+Alumni link their work from GitHub or LP48. LP48 remains the showcase of
+K48's projects; 48hub is about the people.
 
-- **Node.js** 18.x or higher
-- **pnpm** 8.x or higher (install with `npm install -g pnpm`)
-- **PostgreSQL Database** (we recommend [Neon](https://neon.tech) for serverless PostgreSQL)
+## Stack
 
-### Installation & Setup
+- Next.js 16 (App Router, Server Actions), React 19, TypeScript
+- Tailwind CSS 4, shadcn/ui, next-intl (English and French)
+- Drizzle ORM on Neon Postgres
+- 48ID for sign-in: tokens verified locally with its public keys
+- Vitest, ESLint (with module boundaries), Prettier, GitHub Actions
 
-1. **Clone the repository**
-
-   ```bash
-   git clone <repository-url>
-   cd 48Hub
-   ```
-
-2. **Install dependencies**
-
-   ```bash
-   pnpm install
-   ```
-
-3. **Set up environment variables**
-
-   Copy the `.env.template` file to `.env.local`:
-
-   ```bash
-   cp .env.template .env.local
-   ```
-
-   Then edit `.env.local` and configure the following variables:
-
-   - **DATABASE_URL**: Your PostgreSQL connection string
-     - Sign up at [Neon](https://neon.tech) for a free serverless PostgreSQL database
-     - Copy your connection string (format: `postgresql://user:password@host/database?sslmode=require`)
-
-   - **NEXT_PUBLIC_SITE_URL**: Your site URL
-     - Development: `http://localhost:3000`
-     - Production: Your actual domain
-
-   - **SESSION_SECRET** (optional but recommended): Generate a secure random string
-     ```bash
-     # Generate using OpenSSL
-     openssl rand -base64 32
-     ```
-
-4. **Initialize the database**
-
-   Until sprint S1 moves sign-in to 48ID, the first-version tables are
-   still needed by the local login:
-
-   ```bash
-   pnpm db:legacy-schema
-   pnpm db:migrate
-   ```
-
-   You should see: `✅ Database migration completed successfully`
-
-5. **Start the development server**
-
-   ```bash
-   pnpm dev
-   ```
-
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Available Scripts
-
-- `pnpm dev` - Start development server
-- `pnpm build` - Build for production
-- `pnpm start` - Start production server
-- `pnpm lint` - Run ESLint
-- `pnpm type-check` - Run TypeScript checks
-- `pnpm test` - Run unit tests
-- `pnpm db:migrate` - Apply Drizzle migrations
-- `pnpm analyze` - Analyze bundle size
-
-See [DEVELOPMENT.md](DEVELOPMENT.md) for every command.
-
-## 🔧 Troubleshooting
-
-### Migration Issues
-
-**Problem**: `No database host or connection string was set`
-
-- **Solution**: Make sure your `.env.local` file exists and contains a valid `DATABASE_URL`
-
-**Problem**: `relation already exists` errors
-
-- **Solution**: This is normal if you've run migrations before. The script is now idempotent and safe to run multiple times.
-
-### Database Connection
-
-1. Verify your `DATABASE_URL` in `.env.local` is correct
-2. Test the connection by running: `pnpm db:migrate`
-3. You should see: `✅ Database migration completed successfully`
-
-### Development Server
-
-If the dev server doesn't start:
-
-1. Make sure port 3000 is available
-2. Check that all dependencies are installed: `pnpm install`
-3. Verify your `.env.local` file is properly configured
-
----
-
-# 48hub - Build Amazing Projects in 48 Hours
-
-A collaborative platform for students to showcase their abilities, collaborate on real-world projects, and build impressive portfolios in intense 48-hour learning sprints.
-
-## Overview
-
-48hub is a modern web application built with Next.js 16, React 19, TypeScript, and Tailwind CSS. It provides a complete platform for managing intensive learning sprints, where students work together to build and showcase real-world projects.
-
-## Key Features
-
-- **Project Management** - Create, assign, and track projects with clear milestones
-- **Collaboration Tools** - Real-time updates and team communication
-- **Smart Evaluations** - Criterion-based evaluation system with detailed feedback
-- **Resource Library** - Learning materials and best practices from industry experts
-- **Portfolio Builder** - Showcase projects and build professional portfolios
-- **Analytics Dashboard** - Track progress and visualize learning journey
-
-## Tech Stack
-
-- **Framework**: Next.js 16 with App Router
-- **Language**: TypeScript
-- **UI Framework**: React 19.2.3
-- **Styling**: Tailwind CSS 4 with custom design tokens
-- **Database**: PostgreSQL via Neon
-- **UI Components**: shadcn/ui + Radix UI
-- **Icons**: Lucide React
-- **Form Validation**: React Hook Form + Zod
-- **Authentication**: Custom JWT-based implementation with bcrypt password hashing
-- **Analytics**: Vercel Analytics
-
-## Project Structure
-
-The code lives under `src/`, split into business modules (identity,
-profiles, showcase, discovery, contact, moderation) on top of a shared
-`platform` layer. See [DEVELOPMENT.md](DEVELOPMENT.md) and
-[src/modules/README.md](src/modules/README.md).
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- pnpm (package manager)
-- PostgreSQL database (via Neon)
-
-### Installation
-
-1. Install dependencies:
+## Getting started
 
 ```bash
 pnpm install
+cp .env.template .env.local   # fill DATABASE_URL and the 48ID settings
+pnpm db:migrate               # create the tables
+pnpm dev                      # http://localhost:3000
 ```
 
-2. Set up environment variables. Create a `.env.local` file:
+Sign-in needs a running 48ID. Set `FORTYEIGHT_ID_URL` to its base URL, and
+sign in with a 48ID matricule and password.
 
-```env
-DATABASE_URL=your_neon_database_url
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-```
+| Command           | What it does                               |
+| ----------------- | ------------------------------------------ |
+| `pnpm dev`        | Start the dev server                       |
+| `pnpm build`      | Production build                           |
+| `pnpm lint`       | ESLint                                     |
+| `pnpm type-check` | TypeScript checks                          |
+| `pnpm test`       | Unit tests                                 |
+| `pnpm db:migrate` | Apply Drizzle migrations to `DATABASE_URL` |
 
-3. Run database migrations:
-
-```bash
-pnpm db:legacy-schema
-pnpm db:migrate
-```
-
-4. Start the development server:
-
-```bash
-pnpm dev
-```
-
-Visit `http://localhost:3000` to see the application.
-
-## Database Schema
-
-The application uses PostgreSQL with the following main tables:
-
-- **users** - User accounts with authentication
-- **student_profiles** - Student information and metadata
-- **batches** - Learning sprint batches
-- **projects** - Project definitions and management
-- **project_teams** - Team assignments for projects
-- **submissions** - Project submissions
-- **evaluations** - Evaluation records and feedback
-- **evaluation_criteria** - Evaluation criteria definitions
-
-See `scripts/001-init-schema.sql` for the complete schema.
-
-## Authentication
-
-48hub uses a custom authentication system with:
-
-- **Password hashing**: PBKDF2 (10,000 iterations)
-- **Session management**: HTTP-only cookies
-- **Token generation**: Secure JWT tokens
-
-### User Roles
-
-- **Admin**: Manage students, create projects, evaluate submissions
-- **Student**: Participate in projects, view feedback, build portfolio
-- **Instructor**: (Future) Create and manage projects
-
-## Matricule System
-
-The matricule format is: `K48[BATCH][ID]`
-
-Example: `K48B1144`
-
-- `K48` = KFOKAM 48 (organization prefix)
-- `B1` = Batch 1
-- `144` = Sequential student ID within batch
-
-## API Endpoints
-
-### Authentication
-
-- `POST /api/auth/login` - User login
-- `POST /api/auth/logout` - User logout
-
-### Admin
-
-- `POST /api/admin/students` - Create new student
-- `GET /api/admin/students` - List students
-- `GET /api/admin/students/[id]` - Get student details
-- `PUT /api/admin/students/[id]` - Update student
-- `DELETE /api/admin/students/[id]` - Delete student
-
-## Development
-
-### Build
-
-```bash
-pnpm build
-```
-
-### Run production build locally
-
-```bash
-pnpm start
-```
-
-### Lint
-
-```bash
-pnpm lint
-```
-
-## Deployment
-
-The application is designed to be deployed on Vercel:
-
-1. Connect your GitHub repository to Vercel
-2. Set up environment variables in Vercel dashboard
-3. Deploy with `vercel deploy`
-
-## Code Style & Best Practices
-
-- **TypeScript**: Strict mode enabled
-- **Components**: Functional components with React hooks
-- **Forms**: React Hook Form + Zod validation
-- **Styling**: Tailwind CSS with custom design tokens
-- **Database**: Parameterized queries to prevent SQL injection
-- **Security**: HTTPS only, secure headers, CSRF protection
-
-## Contributing
-
-This is a closed project. For questions or suggestions, please contact the development team.
+[DEVELOPMENT.md](DEVELOPMENT.md) has every command, the architecture and the
+conventions. [QUICKSTART.md](QUICKSTART.md) is the short version.
 
 ## License
 
-All rights reserved. 48hub™ 2024-2025.
+All rights reserved. 48hub™ 2024-2026.
 
 ## Support
 

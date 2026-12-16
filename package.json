@@ -30,7 +30,6 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
-    "db:legacy-schema": "node -e \"require('dotenv').config({path:'.env.local'});const{Pool}=require('@neondatabase/serverless');const fs=require('fs');const path=require('path');const pool=new Pool({connectionString:process.env.DATABASE_URL});const sql=fs.readFileSync(path.join(__dirname,'scripts','001-init-schema.sql'),'utf8');pool.query(sql).then(()=>{console.log('Database migration completed successfully');process.exit(0);}).catch(err=>{console.error('Migration failed:',err);process.exit(1);});\"",
     "prepare": "husky"
   },
   "dependencies": {
@@ -40,6 +39,7 @@
     "clsx": "^2.1.1",
     "dotenv": "^16.4.7",
     "drizzle-orm": "0.45.4",
+    "jose": "^6.3.1",
     "lucide-react": "^0.454.0",
     "next": "16.5.2",
     "next-intl": "^4.17.3",

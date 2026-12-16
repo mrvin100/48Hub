@@ -1,0 +1,79 @@
+import 'server-only'
+import { and, eq, lt, sql } from 'drizzle-orm'
+import { db } from '@/platform/db'
+import { identityHubRoles, identityMembers } from './schema'
+
+export interface MemberSnapshot {
+  userId: string
+  matricule: string
+  name: string
+  batch: string | null
+  specialization: string | null
+  status: string
+  roles: string[]
+}
+
+export type Member = typeof identityMembers.$inferSelect
+
+/** Creates or refreshes the local copy of a member after a sign-in. */
+export async function upsertMemberOnSignIn(member: MemberSnapshot) {
+  const now = new Date()
+  await db()
+    .insert(identityMembers)
+    .values({ ...member, lastSignInAt: now, syncedAt: now })
+    .onConflictDoUpdate({
+      target: identityMembers.userId,
+      set: {
+        matricule: member.matricule,
+        name: member.name,
+        batch: member.batch,
+        specialization: member.specialization,
+        status: member.status,
+        roles: member.roles,
+        lastSignInAt: now,
+        syncedAt: now,
+      },
+    })
+}
+
+export async function hubRolesOf(userId: string): Promise<string[]> {
+  const rows = await db()
+    .select({ role: identityHubRoles.role })
+    .from(identityHubRoles)
+    .where(eq(identityHubRoles.userId, userId))
+  return rows.map(row => row.role)
+}
+
+export async function findMember(userId: string): Promise<Member | null> {
+  const rows = await db()
+    .select()
+    .from(identityMembers)
+    .where(eq(identityMembers.userId, userId))
+    .limit(1)
+  return rows[0] ?? null
+}
+
+/** Members whose copy is older than the given date, oldest first. */
+export async function staleMembers(olderThan: Date, limit: number) {
+  return db()
+    .select({
+      userId: identityMembers.userId,
+      matricule: identityMembers.matricule,
+    })
+    .from(identityMembers)
+    .where(lt(identityMembers.syncedAt, olderThan))
+    .orderBy(identityMembers.syncedAt)
+    .limit(limit)
+}
+
+export async function updateMemberFromSync(
+  userId: string,
+  changes: Partial<
+    Pick<Member, 'matricule' | 'name' | 'batch' | 'specialization' | 'status'>
+  >
+) {
+  await db()
+    .update(identityMembers)
+    .set({ ...changes, syncedAt: sql`now()` })
+    .where(and(eq(identityMembers.userId, userId)))
+}

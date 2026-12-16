@@ -1,10 +1,21 @@
 /**
  * identity module.
  *
- * Sign-in through 48ID (BFF session), verification of 48ID tokens with its
- * public keys, and roles that only exist in 48hub.
+ * Sign-in through 48ID (BFF session in httpOnly cookies), verification of
+ * 48ID tokens with its public keys, a local copy of each member's identity,
+ * and roles that only exist in 48hub.
  *
  * This file is the only entry point of the module: code outside
  * src/modules/identity imports from here, never from its internal folder.
  */
-export {}
+export type { HubActor } from './internal/domain/actor'
+export { canModerate, HUB_ROLES, type HubRole } from './internal/domain/roles'
+export { IDENTITY_ERRORS } from './internal/fortyeight-id/client'
+export { getCurrentActor } from './internal/session/current'
+export { refreshSessionInProxy } from './internal/session/proxy'
+export { requireActor, requireModerator } from './internal/guards'
+export { userAction } from './internal/user-action'
+export { signIn, type SignInResult } from './internal/actions/sign-in'
+export { signOut } from './internal/actions/sign-out'
+export { runIdentitySync } from './internal/sync-route'
+export { identityPortalUrl } from './internal/portal'

@@ -4,8 +4,7 @@ Allow: /
 
 Disallow: /api/
 Disallow: /_next/
-Disallow: /admin/
-Disallow: /student/
+Disallow: /me
 Disallow: /login
 Disallow: /auth/
 
