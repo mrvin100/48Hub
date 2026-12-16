@@ -92,6 +92,9 @@ failures. Any other error is logged and returned as `INTERNAL_ERROR`.
 
 ## Conventions
 
+- Next.js routes are in English only, for pages and route handlers alike
+  (`/me/profile`, `/alumni/<handle>`, `/api/cron/identity-sync`). Text on
+  the page is translated; addresses are not.
 - Branches: `feature/48HUB-<sprint>-<topic>`, `fix/...`, `docs/...`,
   `refactor/...`.
 - Commits: Conventional Commits, a body that says what and why, and a
@@ -120,3 +123,27 @@ failures. Any other error is logged and returned as `INTERNAL_ERROR`.
   `MODERATOR`. A 48ID `ADMIN` can moderate without a grant.
 - When 48ID asks for a first password change, 48hub opens no session and
   points the alumni to the 48ID portal.
+
+## Profiles
+
+48hub is closed: only 48ID accounts can sign in, and only accounts with the
+48ID `STUDENT` role (K48 alumni) get a profile. Each alumni has one profile,
+keyed by the 48ID user id (`alumni_profiles`), created empty at their first
+sign-in. The name, matricule, cohort and specialization are not copied: they
+come from the identity module, are always public, and are corrected in 48ID.
+
+- Every other block (headline, about, location, availability, open to,
+  skills, links) has its own public or private setting in
+  `profile_visibility`, and starts private (ADR-04).
+- `toPublicProfile` builds what visitors see. A private block is absent from
+  its result, so a page cannot show it by mistake.
+- The public page is `/alumni/<handle>`. The handle starts as the matricule
+  (`k48-b1-1`) and the alumni can change it. Reserved paths such as `me` or
+  `admin`, and another alumni's matricule, are refused.
+- Alumni who are not active in 48ID get a 404 on their public page.
+- Skills are matched by slug (`Node.js` and `node js` are the same skill) in
+  `skills`; `profile_skills` keeps each alumni's own spelling and order.
+- Links accept only `https` addresses, and only github.com and linkedin.com
+  for the GitHub and LinkedIn fields.
+- Each public page has an Open Graph image (`opengraph-image.tsx`) and
+  schema.org `Person` data built from public fields only.

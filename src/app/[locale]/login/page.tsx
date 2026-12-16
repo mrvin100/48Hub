@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server'
-import { getCurrentActor, identityPortalUrl, signIn } from '@/modules/identity'
+import { getCurrentActor, identityPortalUrl } from '@/modules/identity'
 import { redirect } from '@/i18n/routing'
+import { signInToHub } from './actions'
 import { SignInForm } from './sign-in-form'
 
 /** Only local paths are accepted after sign-in, never another site. */
@@ -32,7 +33,7 @@ export default async function LoginPage({
             <h1 className="text-3xl font-bold">{t('title')}</h1>
             <p className="text-muted-foreground">{t('subtitle')}</p>
           </div>
-          <SignInForm next={next} portalUrl={portalUrl} signIn={signIn} />
+          <SignInForm next={next} portalUrl={portalUrl} signIn={signInToHub} />
         </div>
         <div className="border-border/50 mt-12 border-t pt-6">
           <p className="text-muted-foreground text-center text-xs">

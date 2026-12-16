@@ -25,7 +25,7 @@ const toKnownError = (code: string): KnownError =>
     : 'INTERNAL_ERROR'
 
 type SignInStatus =
-  | { status: 'signed-in' }
+  | { status: 'signed-in'; member: { userId: string } }
   | { status: 'password-change-required'; portalUrl: string | null }
 
 export function SignInForm({
