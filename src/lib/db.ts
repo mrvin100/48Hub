@@ -1,12 +1,16 @@
 import { Pool } from '@neondatabase/serverless'
 
-if (!process.env.DATABASE_URL) {
-  throw new Error('DATABASE_URL environment variable is not set')
-}
+let pool: Pool | undefined
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-})
+// Created on first query so that next build can load the legacy API routes
+// without DATABASE_URL. Removed with those routes in sprint S1.
+function getPool(): Pool {
+  if (!process.env.DATABASE_URL) {
+    throw new Error('DATABASE_URL environment variable is not set')
+  }
+  pool ??= new Pool({ connectionString: process.env.DATABASE_URL })
+  return pool
+}
 
 export async function query(
   text: string,
@@ -14,7 +18,7 @@ export async function query(
 ) {
   const start = Date.now()
   try {
-    const result = await pool.query(text, params)
+    const result = await getPool().query(text, params)
     const duration = Date.now() - start
     console.log('[db] Executed query in ' + duration + 'ms')
     return result
@@ -25,7 +29,5 @@ export async function query(
 }
 
 export async function getConnection() {
-  return pool.connect()
+  return getPool().connect()
 }
-
-export default pool
