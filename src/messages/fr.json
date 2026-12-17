@@ -468,7 +468,21 @@
     },
     "by": "par {name}",
     "unknown": "Membre inconnu",
-    "failed": "L’action n’a pas abouti. Réessayez."
+    "failed": "L’action n’a pas abouti. Réessayez.",
+    "team": {
+      "title": "Équipe de modération ({count})",
+      "intro": "Les admins 48ID modèrent sans être nommés. Ajoutez ici les membres K48 qui modèrent aussi ; ils doivent s’être connectés une fois à 48hub.",
+      "matricule": "Matricule",
+      "grant": "Nommer modérateur",
+      "since": "depuis le {date}",
+      "revoke": "Retirer",
+      "revokeConfirm": "Retirer le rôle de modérateur à {name} ?",
+      "errors": {
+        "unknown_member": "Aucun membre avec ce matricule ne s’est encore connecté à 48hub.",
+        "inactive_member": "Ce membre est suspendu ou pas encore activé dans 48ID.",
+        "failed": "L’action n’a pas abouti. Réessayez."
+      }
+    }
   },
   "NotFound": {
     "code": "Erreur 404",

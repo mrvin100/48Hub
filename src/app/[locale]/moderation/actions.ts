@@ -5,6 +5,7 @@ import {
   hideProfileAction,
   restoreProfileAction,
 } from '@/modules/moderation'
+import { grantModeratorAction, revokeModeratorAction } from '@/modules/identity'
 import { dispatchEventsAfterResponse } from '@/app/_events/dispatch'
 
 /** Hiding or restoring a profile also updates search and the universe. */
@@ -24,4 +25,12 @@ export async function restoreAndPublish(input: unknown) {
 
 export async function dismissReport(input: unknown) {
   return dismissReportAction(input)
+}
+
+export async function grantModerator(input: unknown) {
+  return grantModeratorAction(input)
+}
+
+export async function revokeModerator(input: unknown) {
+  return revokeModeratorAction(input)
 }

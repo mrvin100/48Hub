@@ -9,7 +9,12 @@
  * src/modules/identity imports from here, never from its internal folder.
  */
 export type { HubActor } from './internal/domain/actor'
-export { canModerate, HUB_ROLES, type HubRole } from './internal/domain/roles'
+export {
+  canManageModerators,
+  canModerate,
+  HUB_ROLES,
+  type HubRole,
+} from './internal/domain/roles'
 export { IDENTITY_ERRORS } from './internal/fortyeight-id/client'
 export { IDENTITY_EVENTS } from './internal/domain/events'
 export { getCurrentActor } from './internal/session/current'
@@ -25,3 +30,8 @@ export { signIn, type SignInResult } from './internal/actions/sign-in'
 export { signOut } from './internal/actions/sign-out'
 export { runIdentitySync } from './internal/sync-route'
 export { identityPortalUrl } from './internal/portal'
+export { listModerators } from './internal/team'
+export {
+  grantModeratorAction,
+  revokeModeratorAction,
+} from './internal/actions/team'

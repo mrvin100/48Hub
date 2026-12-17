@@ -1,13 +1,25 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
-import { getMemberIdentity, requireModerator } from '@/modules/identity'
+import {
+  canManageModerators,
+  getMemberIdentity,
+  listModerators,
+  requireModerator,
+} from '@/modules/identity'
 import {
   listHiddenProfiles,
   listOpenReports,
   listRecentDecisions,
 } from '@/modules/moderation'
 import { findProfileHandle } from '@/modules/profiles'
-import { dismissReport, hideAndPublish, restoreAndPublish } from './actions'
+import {
+  dismissReport,
+  grantModerator,
+  hideAndPublish,
+  restoreAndPublish,
+  revokeModerator,
+} from './actions'
+import { TeamManager } from './team-manager'
 import { ModerationBoard } from './moderation-board'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,13 +28,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ModerationPage() {
-  await requireModerator('/moderation')
+  const actor = await requireModerator('/moderation')
+  const admin = canManageModerators(actor.roles)
   const [t, reports, hidden, decisions] = await Promise.all([
     getTranslations('Moderation'),
     listOpenReports(),
     listHiddenProfiles(),
     listRecentDecisions(),
   ])
+  const moderators = admin ? await listModerators() : []
 
   // Names come from 48ID; handles from profiles. Read each member once.
   const userIds = [
@@ -88,6 +102,17 @@ export default async function ModerationPage() {
             dismiss: dismissReport,
           }}
         />
+        {admin && (
+          <div className="mt-10">
+            <TeamManager
+              moderators={moderators.map(moderator => ({
+                ...moderator,
+                grantedAt: moderator.grantedAt.toISOString(),
+              }))}
+              actions={{ grant: grantModerator, revoke: revokeModerator }}
+            />
+          </div>
+        )}
       </div>
     </main>
   )

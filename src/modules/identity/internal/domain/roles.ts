@@ -32,3 +32,8 @@ export function parseRoleClaim(claim: unknown): FortyEightIdRole[] {
 export function canModerate(roles: readonly string[]): boolean {
   return roles.includes('ADMIN') || roles.includes('MODERATOR')
 }
+
+/** Only a 48ID admin chooses who moderates 48hub. */
+export function canManageModerators(roles: readonly string[]): boolean {
+  return roles.includes('ADMIN')
+}

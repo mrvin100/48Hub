@@ -468,7 +468,21 @@
     },
     "by": "by {name}",
     "unknown": "Unknown member",
-    "failed": "That did not work. Try again."
+    "failed": "That did not work. Try again.",
+    "team": {
+      "title": "Moderation team ({count})",
+      "intro": "48ID admins moderate without being named. Add here the K48 members who moderate too; they must have signed in to 48hub once.",
+      "matricule": "Matricule",
+      "grant": "Make moderator",
+      "since": "since {date}",
+      "revoke": "Remove",
+      "revokeConfirm": "Remove the moderator role from {name}?",
+      "errors": {
+        "unknown_member": "No member with this matricule has signed in to 48hub yet.",
+        "inactive_member": "This member is suspended or not activated yet in 48ID.",
+        "failed": "That did not work. Try again."
+      }
+    }
   },
   "NotFound": {
     "code": "Error 404",
