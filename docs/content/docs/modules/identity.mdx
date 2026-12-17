@@ -3,16 +3,23 @@ title: Identity
 description: Sign-in through 48ID, local token checks and roles specific to 48hub.
 ---
 
-48ID is the only source of identity. 48hub stores no passwords.
+48ID is the only source of identity. 48hub never sees a password.
 
-- Sign-in posts the matricule and password to 48ID through a Server Action
-  (`signIn` from `@/modules/identity`). The access and refresh tokens go
-  into httpOnly cookies (`__Host-` prefixed in production); the browser
-  never sees them.
+- Sign-in uses OpenID Connect (authorization code with PKCE).
+  `/api/auth/sign-in` sends the browser to the 48ID sign-in page with a
+  fresh state, nonce and PKCE challenge, kept for ten minutes in an httpOnly
+  cookie. 48ID sends the browser back to `/api/auth/callback`, which trades
+  the code for tokens with the client secret, checks the ID token (issuer,
+  audience, nonce) and the access token, and opens the session.
+- The access, refresh and ID tokens go into httpOnly cookies (`__Host-`
+  prefixed in production); the browser never sees them.
 - Every request verifies the access token locally: RS256 signature against
   the 48ID public keys (`/.well-known/jwks.json`), issuer and expiry.
-- When the access token has expired, `src/proxy.ts` asks 48ID for a new
-  pair with the refresh token before the page renders.
+- When the access token has expired, `src/proxy.ts` asks the 48ID token
+  endpoint for new tokens with the refresh token before the page renders.
+  48ID rotates refresh tokens, so each one works once.
+- Sign-out revokes the refresh token, then sends the browser to the 48ID
+  sign-out page, which ends the 48ID session too and comes back home.
 - `getCurrentActor()` returns the signed-in alumni; `requireActor(next)`
   sends visitors to the sign-in page; `userAction` builds Server Actions
   for signed-in alumni.
@@ -24,8 +31,10 @@ description: Sign-in through 48ID, local token checks and roles specific to 48hu
 - The 48ID email of each member is kept privately in `identity_members`,
   only to notify them (contact requests). It is never shown or sent to a
   visitor.
-- When 48ID asks for a first password change, 48hub opens no session and
-  points the alumni to the 48ID portal.
+- Lockout, suspended accounts and first password changes are handled on the
+  48ID sign-in page itself: a person with a temporary password is sent to
+  the 48ID portal before they can come back.
 
 The routes 48hub calls on 48ID are described in the 48ID API reference, at
-`/api/v1/docs` on the 48ID server.
+`/api/v1/docs` on the 48ID server, and in its integration guide (Pattern 0:
+Sign in with 48ID).
