@@ -66,7 +66,8 @@
     "aboutTitle": "A free school built on peer learning.",
     "aboutP1": "KFOKAM48 (K48) trains developers in Cameroon, for free, through peer learning and projects. The school is part of the PKFokam Institute of Excellence.",
     "aboutP2": "48hub is the showcase of its graduates: a directory verified by 48ID, the identity service of the K48 ecosystem.",
-    "aboutLink": "Visit the KFOKAM48 website"
+    "aboutLink": "Visit the KFOKAM48 website",
+    "aboutMotifs": "48hub’s dotted motifs are inspired by Ndop, the indigo cloth of the Cameroon Grassfields."
   },
   "Header": {
     "navLabel": "Main navigation",

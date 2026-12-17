@@ -66,7 +66,8 @@
     "aboutTitle": "Une école gratuite, fondée sur l’apprentissage entre pairs.",
     "aboutP1": "KFOKAM48 (K48) forme des développeurs au Cameroun, gratuitement, par l’apprentissage entre pairs et les projets. L’école fait partie du PKFokam Institute of Excellence.",
     "aboutP2": "48hub est la vitrine de ses diplômés : un annuaire vérifié par 48ID, le service d’identité de l’écosystème K48.",
-    "aboutLink": "Visiter le site de KFOKAM48"
+    "aboutLink": "Visiter le site de KFOKAM48",
+    "aboutMotifs": "Les motifs en points de 48hub s’inspirent du Ndop, le tissu indigo des Grassfields du Cameroun."
   },
   "Header": {
     "navLabel": "Navigation principale",

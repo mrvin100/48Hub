@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { ArrowUpRight, Mail, MapPin } from 'lucide-react'
 import { Link } from '@/i18n/routing'
+import { NdopBand } from './ndop-band'
 
 const EXTERNAL = [
   { key: 'kfokam48', href: 'https://kfokam48.org' },
@@ -13,7 +14,8 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-border border-t border-dashed px-4 py-14 sm:px-6">
+    <footer className="border-border border-t border-dashed px-4 pb-14 sm:px-6">
+      <NdopBand className="-mx-4 mb-12 sm:-mx-6" />
       <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="max-w-sm">
           <p className="font-mono text-sm">
