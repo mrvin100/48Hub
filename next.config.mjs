@@ -4,6 +4,11 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // next dev writes no generated files into the repository.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   images: {
     unoptimized: true,
     remotePatterns: [
