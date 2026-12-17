@@ -8,7 +8,13 @@ import {
   type FortyEightIdClient,
   type TokenPair,
 } from './fortyeight-id/client'
-import { remoteKeys, verifyAccessToken, type TokenCheck } from './tokens'
+import {
+  remoteKeys,
+  verifyAccessToken,
+  verifyIdToken,
+  type IdTokenClaims,
+  type TokenCheck,
+} from './tokens'
 import {
   hubRolesOf,
   staleMembers,
@@ -20,6 +26,7 @@ import {
 export interface IdentityDeps {
   client: FortyEightIdClient
   verify: (token: string) => Promise<TokenCheck>
+  verifyIdToken: (token: string, nonce: string) => Promise<IdTokenClaims | null>
   saveMember: (member: MemberSnapshot) => Promise<void>
 }
 
@@ -30,67 +37,70 @@ export function defaultDeps(): IdentityDeps {
     client: createFortyEightIdClient({
       apiUrl: config.apiUrl,
       apiKey: config.apiKey,
+      oidc: config.oidc,
     }),
     verify: token => verifyAccessToken(token, { keys, issuer: config.issuer }),
+    verifyIdToken: (token, nonce) =>
+      verifyIdToken(token, {
+        keys,
+        issuer: config.issuer,
+        audience: config.oidc?.clientId ?? '',
+        nonce,
+      }),
     saveMember: upsertMemberOnSignIn,
   }
 }
 
-export type SignInOutcome =
-  | {
-      kind: 'signed-in'
-      tokens: TokenPair
-      member: { userId: string; matricule: string; roles: string[] }
-    }
-  | { kind: 'password-change-required' }
+export interface SignedIn {
+  tokens: TokenPair
+  member: { userId: string; matricule: string; roles: string[] }
+}
 
 /**
- * Signs an alumni in with their 48ID matricule and password.
- *
- * The access token 48ID returns is verified like any other before it is
- * trusted. When 48ID asks for a first password change, no 48hub session is
- * opened: the alumni changes it on the 48ID portal first, and the refresh
- * token is revoked so nothing stays open.
+ * Finishes a sign-in on the 48ID page: trades the code for tokens, checks
+ * the ID token answers this sign-in and the access token verifies like any
+ * other, then keeps a copy of the member. 48hub never sees the password.
  */
-export async function signInWithPassword(
+export async function completeSignIn(
   deps: IdentityDeps,
-  credentials: { matricule: string; password: string }
-): Promise<SignInOutcome> {
-  const result = await deps.client.login(
-    credentials.matricule,
-    credentials.password
-  )
-
-  if (result.requiresPasswordChange) {
-    await deps.client.logout(result.refreshToken).catch(() => undefined)
-    return { kind: 'password-change-required' }
+  input: {
+    code: string
+    codeVerifier: string
+    redirectUri: string
+    nonce: string
   }
+): Promise<SignedIn> {
+  const tokens = await deps.client.exchangeCode(input)
 
-  const check = await deps.verify(result.accessToken)
-  if (!check.valid) {
+  const identity = tokens.idToken
+    ? await deps.verifyIdToken(tokens.idToken, input.nonce)
+    : null
+  const check = await deps.verify(tokens.accessToken)
+  if (!identity || !check.valid || check.claims.userId !== identity.userId) {
+    await deps.client.revoke(tokens.refreshToken).catch(() => undefined)
     throw new AppError(
       IDENTITY_ERRORS.IDENTITY_UNAVAILABLE,
-      `48ID returned a token that does not verify (${check.reason})`
+      '48ID returned tokens that do not verify'
     )
   }
 
   await deps.saveMember({
-    userId: result.user.id,
-    matricule: result.user.matricule,
-    name: result.user.name,
-    email: result.user.email,
-    batch: result.user.batch,
-    specialization: result.user.specialization,
-    status: result.user.status,
+    userId: identity.userId,
+    matricule: identity.matricule,
+    name: identity.name || check.claims.name,
+    email: identity.email,
+    batch: identity.batch,
+    specialization: identity.specialization,
+    // 48ID refuses suspended accounts, so whoever signs in is active.
+    status: 'ACTIVE',
     roles: check.claims.roles,
   })
 
   return {
-    kind: 'signed-in',
-    tokens: result,
+    tokens,
     member: {
-      userId: result.user.id,
-      matricule: result.user.matricule,
+      userId: identity.userId,
+      matricule: identity.matricule,
       roles: check.claims.roles,
     },
   }

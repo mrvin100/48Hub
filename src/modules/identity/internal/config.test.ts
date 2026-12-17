@@ -28,6 +28,26 @@ describe('parseIdentityConfig', () => {
     expect(config.portalUrl).toBeUndefined()
   })
 
+  it('turns on the OpenID Connect sign-in once the client id and secret are set', () => {
+    expect(parseIdentityConfig({}).oidc).toBeNull()
+
+    const config = parseIdentityConfig({
+      FORTYEIGHT_ID_URL: 'https://id.k48.test',
+      FORTYEIGHT_ID_CLIENT_ID: '48hub',
+      FORTYEIGHT_ID_CLIENT_SECRET: 's3cret',
+    })
+
+    expect(config.oidc).toEqual({
+      clientId: '48hub',
+      clientSecret: 's3cret',
+      redirectUri: null,
+      authorizeUrl: 'https://id.k48.test/oauth2/authorize',
+      tokenUrl: 'https://id.k48.test/oauth2/token',
+      revokeUrl: 'https://id.k48.test/oauth2/revoke',
+      endSessionUrl: 'https://id.k48.test/connect/logout',
+    })
+  })
+
   it('rejects a cron secret that is too short', () => {
     expect(() => parseIdentityConfig({ CRON_SECRET: 'short' })).toThrow(
       /CRON_SECRET/

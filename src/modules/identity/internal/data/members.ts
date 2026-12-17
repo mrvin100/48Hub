@@ -30,6 +30,8 @@ export async function upsertMemberOnSignIn(member: MemberSnapshot) {
         set: {
           matricule: member.matricule,
           name: member.name,
+          // An email from 48ID replaces the stored one; a missing one keeps it.
+          ...(member.email ? { email: member.email } : {}),
           batch: member.batch,
           specialization: member.specialization,
           status: member.status,

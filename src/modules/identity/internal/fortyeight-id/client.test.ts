@@ -11,22 +11,19 @@ function respond(status: number, body?: unknown) {
   )
 }
 
-const loginBody = {
+const OIDC = {
+  clientId: '48hub',
+  clientSecret: 's3cret',
+  tokenUrl: 'https://id.k48.test/oauth2/token',
+  revokeUrl: 'https://id.k48.test/oauth2/revoke',
+}
+
+const tokenBody = {
   access_token: 'access',
   refresh_token: 'refresh',
+  id_token: 'id',
   token_type: 'Bearer',
-  expires_in: 900,
-  requires_password_change: false,
-  user: {
-    id: 'u-1',
-    matricule: 'K48-B1-12',
-    name: 'Ada Ndiaye',
-    email: 'ada@example.test',
-    roles: ['STUDENT'],
-    batch: 'B1',
-    specialization: '',
-    status: 'ACTIVE',
-  },
+  expires_in: 899,
 }
 
 async function codeOf(promise: Promise<unknown>) {
@@ -39,61 +36,92 @@ async function codeOf(promise: Promise<unknown>) {
 }
 
 describe('createFortyEightIdClient', () => {
-  it('posts the credentials to 48ID and maps the answer', async () => {
-    const fetch = respond(200, loginBody)
-    const client = createFortyEightIdClient({ apiUrl: API, fetch })
+  it('trades the code for tokens with the client secret and PKCE verifier', async () => {
+    const fetch = respond(200, tokenBody)
+    const client = createFortyEightIdClient({ apiUrl: API, oidc: OIDC, fetch })
 
-    const result = await client.login('K48-B1-12', 'pw')
+    const result = await client.exchangeCode({
+      code: 'the-code',
+      codeVerifier: 'the-verifier',
+      redirectUri: 'https://hub.k48.test/api/auth/callback',
+    })
 
-    expect(fetch).toHaveBeenCalledWith(
-      `${API}/auth/login`,
-      expect.objectContaining({
-        method: 'POST',
-        body: JSON.stringify({ matricule: 'K48-B1-12', password: 'pw' }),
-      })
+    const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit]
+    expect(url).toBe(OIDC.tokenUrl)
+    expect(new Headers(init.headers).get('Authorization')).toBe(
+      `Basic ${Buffer.from('48hub:s3cret').toString('base64')}`
     )
-    expect(result).toMatchObject({
+    expect(Object.fromEntries(new URLSearchParams(String(init.body)))).toEqual({
+      grant_type: 'authorization_code',
+      code: 'the-code',
+      code_verifier: 'the-verifier',
+      redirect_uri: 'https://hub.k48.test/api/auth/callback',
+    })
+    expect(result).toEqual({
       accessToken: 'access',
       refreshToken: 'refresh',
-      expiresIn: 900,
-      requiresPasswordChange: false,
-      user: { id: 'u-1', specialization: null, batch: 'B1' },
+      expiresIn: 899,
+      idToken: 'id',
     })
   })
 
   it.each([
-    [401, { code: 'INVALID_CREDENTIALS' }, 'INVALID_CREDENTIALS'],
-    [401, { code: 'ACCOUNT_SUSPENDED' }, 'ACCOUNT_SUSPENDED'],
-    [401, { code: 'ACCOUNT_LOCKED' }, 'ACCOUNT_LOCKED'],
-    [400, { detail: 'Validation failed' }, 'INVALID_CREDENTIALS'],
-    [429, undefined, 'RATE_LIMITED'],
+    [400, { error: 'invalid_grant' }, 'SIGN_IN_EXPIRED'],
+    [401, { error: 'invalid_client' }, 'IDENTITY_UNAVAILABLE'],
     [503, undefined, 'IDENTITY_UNAVAILABLE'],
-  ])('turns a %i login answer into %s', async (status, body, expected) => {
+  ])('turns a %i code answer into %s', async (status, body, expected) => {
     const client = createFortyEightIdClient({
       apiUrl: API,
+      oidc: OIDC,
       fetch: respond(status, body),
     })
-    expect(await codeOf(client.login('K48-B1-12', 'pw'))).toBe(expected)
+    const exchange = client.exchangeCode({
+      code: 'c',
+      codeVerifier: 'v',
+      redirectUri: 'https://hub.k48.test/api/auth/callback',
+    })
+    expect(await codeOf(exchange)).toBe(expected)
   })
 
   it('reports 48ID as unavailable when the network fails', async () => {
     const client = createFortyEightIdClient({
       apiUrl: API,
+      oidc: OIDC,
       fetch: vi.fn(async () => {
         throw new TypeError('fetch failed')
       }),
     })
-    expect(await codeOf(client.login('K48-B1-12', 'pw'))).toBe(
-      'IDENTITY_UNAVAILABLE'
-    )
+    expect(await codeOf(client.refresh('r'))).toBe('IDENTITY_UNAVAILABLE')
+  })
+
+  it('refuses to sign in when the client is not configured', async () => {
+    const client = createFortyEightIdClient({
+      apiUrl: API,
+      fetch: respond(200),
+    })
+    expect(await codeOf(client.refresh('r'))).toBe('IDENTITY_UNAVAILABLE')
   })
 
   it('ends the session when the refresh token is refused', async () => {
     const client = createFortyEightIdClient({
       apiUrl: API,
-      fetch: respond(401, { code: 'REFRESH_TOKEN_INVALID' }),
+      oidc: OIDC,
+      fetch: respond(400, { error: 'invalid_grant' }),
     })
     expect(await codeOf(client.refresh('old'))).toBe('SESSION_EXPIRED')
+  })
+
+  it('revokes the refresh token at sign-out', async () => {
+    const fetch = respond(200)
+    const client = createFortyEightIdClient({ apiUrl: API, oidc: OIDC, fetch })
+
+    await client.revoke('refresh')
+
+    const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit]
+    expect(url).toBe(OIDC.revokeUrl)
+    expect(String(init.body)).toBe(
+      'token=refresh&token_type_hint=refresh_token'
+    )
   })
 
   it('sends the API key for identity lookups', async () => {
