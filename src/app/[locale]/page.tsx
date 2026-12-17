@@ -18,6 +18,7 @@ import {
   type DirectoryCard,
 } from '@/modules/discovery'
 import { HeroBackdrop } from '@/components/landing/hero-backdrop'
+import { NdopBand } from '@/components/ndop-band'
 import { PixelAvatar } from '@/components/pixel-avatar'
 import { Link } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
@@ -133,6 +134,7 @@ export default async function HomePage({
             </dl>
           )}
         </div>
+        <NdopBand className="absolute inset-x-0 bottom-0" />
       </section>
 
       {/* Who it is for */}
@@ -275,6 +277,7 @@ export default async function HomePage({
           <div className="text-muted-foreground max-w-2xl space-y-4 leading-relaxed">
             <p>{t('aboutP1')}</p>
             <p>{t('aboutP2')}</p>
+            <p className="text-sm">{t('aboutMotifs')}</p>
             <a
               href="https://kfokam48.org"
               target="_blank"

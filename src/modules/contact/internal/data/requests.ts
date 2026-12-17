@@ -1,5 +1,5 @@
 import 'server-only'
-import { and, count, desc, eq, gt, ne, sql } from 'drizzle-orm'
+import { and, count, desc, eq, gt, lt, ne, sql } from 'drizzle-orm'
 import { db } from '@/platform/db'
 import { appendEvent } from '@/platform/events'
 import { CONTACT_EVENTS } from '../domain/events'
@@ -161,4 +161,13 @@ export async function markSpam(recipientId: string, id: string) {
       .onConflictDoNothing()
     return true
   })
+}
+
+/** Deletes requests received before this date; returns how many. */
+export async function deleteRequestsBefore(before: Date) {
+  const rows = await db()
+    .delete(t)
+    .where(lt(t.createdAt, before))
+    .returning({ id: t.id })
+  return rows.length
 }

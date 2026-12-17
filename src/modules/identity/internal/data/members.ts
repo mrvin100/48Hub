@@ -92,3 +92,53 @@ export async function updateMemberFromSync(
     })
   })
 }
+
+export async function findMemberByMatricule(
+  matricule: string
+): Promise<Member | null> {
+  const rows = await db()
+    .select()
+    .from(identityMembers)
+    .where(sql`lower(${identityMembers.matricule}) = lower(${matricule})`)
+    .limit(1)
+  return rows[0] ?? null
+}
+
+/** Members holding a 48hub role, with who granted it and when. */
+export async function hubRoleHolders(role: string) {
+  return db()
+    .select({
+      userId: identityMembers.userId,
+      matricule: identityMembers.matricule,
+      name: identityMembers.name,
+      grantedAt: identityHubRoles.grantedAt,
+    })
+    .from(identityHubRoles)
+    .innerJoin(
+      identityMembers,
+      eq(identityMembers.userId, identityHubRoles.userId)
+    )
+    .where(eq(identityHubRoles.role, role))
+    .orderBy(identityMembers.name)
+}
+
+export async function grantHubRole(
+  userId: string,
+  role: string,
+  grantedBy: string
+) {
+  await db()
+    .insert(identityHubRoles)
+    .values({ userId, role, grantedBy })
+    .onConflictDoNothing()
+}
+
+export async function revokeHubRole(userId: string, role: string) {
+  const rows = await db()
+    .delete(identityHubRoles)
+    .where(
+      and(eq(identityHubRoles.userId, userId), eq(identityHubRoles.role, role))
+    )
+    .returning({ userId: identityHubRoles.userId })
+  return rows.length > 0
+}

@@ -66,7 +66,8 @@
     "aboutTitle": "A free school built on peer learning.",
     "aboutP1": "KFOKAM48 (K48) trains developers in Cameroon, for free, through peer learning and projects. The school is part of the PKFokam Institute of Excellence.",
     "aboutP2": "48hub is the showcase of its graduates: a directory verified by 48ID, the identity service of the K48 ecosystem.",
-    "aboutLink": "Visit the KFOKAM48 website"
+    "aboutLink": "Visit the KFOKAM48 website",
+    "aboutMotifs": "48hub’s dotted motifs are inspired by Ndop, the indigo cloth of the Cameroon Grassfields."
   },
   "Header": {
     "navLabel": "Main navigation",
@@ -91,7 +92,8 @@
     "pkfokam": "PKFokam Institute",
     "github": "Source code",
     "copyright": "© {year} KFOKAM48",
-    "location": "Tradex Emana, Yaounde, Cameroon"
+    "location": "Tradex Emana, Yaounde, Cameroon",
+    "privacy": "Privacy"
   },
   "Login": {
     "title": "Sign in",
@@ -145,7 +147,40 @@
     "openRequests": "See my requests",
     "moderationTitle": "Moderation",
     "moderationHint": "Reports and hidden profiles, for the K48 team.",
-    "openModeration": "Open moderation"
+    "openModeration": "Open moderation",
+    "completeness": "Profile {percent}% visible",
+    "completenessHint": "What visitors see",
+    "completenessLabel": "Share of the profile visitors can see",
+    "blocks": {
+      "headline": {
+        "missing": "Add a headline, such as \"Full stack developer\".",
+        "hidden": "Your headline is private: visitors do not see it."
+      },
+      "bio": {
+        "missing": "Introduce yourself in a few lines.",
+        "hidden": "Your bio is private."
+      },
+      "location": {
+        "missing": "Add your city or country.",
+        "hidden": "Your city is private."
+      },
+      "availability": {
+        "missing": "Say whether you are available.",
+        "hidden": "Your availability is private."
+      },
+      "openTo": {
+        "missing": "Choose what you are open to: jobs, co-founding, mentoring…",
+        "hidden": "What you are open to is private."
+      },
+      "skills": {
+        "missing": "Add at least 3 skills.",
+        "hidden": "Your skills are private: they matter for search."
+      },
+      "links": {
+        "missing": "Add a link: GitHub, LinkedIn or website.",
+        "hidden": "Your links are private."
+      }
+    }
   },
   "Profile": {
     "title": "My profile",
@@ -380,7 +415,8 @@
       "NOT_FOUND": "This profile cannot be contacted.",
       "VALIDATION_ERROR": "Check the fields: a name, a valid email and a message of at least 20 characters.",
       "INTERNAL_ERROR": "The message was not sent. Try again in a moment."
-    }
+    },
+    "privacyLink": "Privacy"
   },
   "Report": {
     "title": "Report a profile",
@@ -465,7 +501,21 @@
     },
     "by": "by {name}",
     "unknown": "Unknown member",
-    "failed": "That did not work. Try again."
+    "failed": "That did not work. Try again.",
+    "team": {
+      "title": "Moderation team ({count})",
+      "intro": "48ID admins moderate without being named. Add here the K48 members who moderate too; they must have signed in to 48hub once.",
+      "matricule": "Matricule",
+      "grant": "Make moderator",
+      "since": "since {date}",
+      "revoke": "Remove",
+      "revokeConfirm": "Remove the moderator role from {name}?",
+      "errors": {
+        "unknown_member": "No member with this matricule has signed in to 48hub yet.",
+        "inactive_member": "This member is suspended or not activated yet in 48ID.",
+        "failed": "That did not work. Try again."
+      }
+    }
   },
   "NotFound": {
     "code": "Error 404",
@@ -480,5 +530,66 @@
     "reference": "Reference: {digest}",
     "retry": "Try again",
     "home": "Home"
+  },
+  "Theme": {
+    "system": "device theme",
+    "light": "light theme",
+    "dark": "dark theme",
+    "switch": "Currently {current}. Switch to {next}"
+  },
+  "Privacy": {
+    "eyebrow": "Personal data",
+    "title": "Privacy",
+    "intro": "What 48hub stores, why, for how long, and how to change or delete it.",
+    "updated": "Updated on December 17, 2026",
+    "alumni": {
+      "title": "If you are an alumni",
+      "items": [
+        "Your identity comes from 48ID: name, matricule, cohort, specialization and roles. 48hub stores no password.",
+        "Your 48ID email is kept private, only to tell you about a new contact request. It is never shown or given to a visitor.",
+        "Your profile (headline, bio, city, skills, links, availability) and linked GitHub repositories are public only for the blocks you make public.",
+        "The contact requests you receive are visible to you alone."
+      ]
+    },
+    "visitors": {
+      "title": "If you write to an alumni",
+      "items": [
+        "Your name, email, organization and message are passed to the alumni, with your consent, so they can answer you.",
+        "They are deleted automatically {months} months after they are sent.",
+        "To limit abuse, your email and IP address are stored as keyed hashes, never as such. If a request is reported as spam, the sender's hash is blocked."
+      ]
+    },
+    "reports": {
+      "title": "Reports and moderation",
+      "items": [
+        "A report keeps its reason, any details and a keyed hash of its author, not their identity as such.",
+        "Each decision of the K48 team (hide, restore, dismiss) is logged with its author and date."
+      ]
+    },
+    "browser": {
+      "title": "In your browser",
+      "items": [
+        "If you sign in, two secure session cookies keep you signed in. They are used for nothing else.",
+        "Your light or dark theme choice is kept in your browser.",
+        "Vercel's audience measurement counts visits in aggregate, without advertising cookies."
+      ]
+    },
+    "providers": {
+      "title": "Providers",
+      "items": [
+        "The site is hosted by Vercel and the database by Neon.",
+        "Notification emails are sent by Resend.",
+        "Linked repositories are read from GitHub's public API."
+      ]
+    },
+    "rights": {
+      "title": "Your rights",
+      "items": [
+        "You change or hide your profile at any time in \"My space\".",
+        "A mistake in your name, cohort or specialization is corrected in 48ID.",
+        "To get a copy of your data or have it deleted, write to the K48 team."
+      ]
+    },
+    "contact": "A question about your data? Write to"
   }
 }

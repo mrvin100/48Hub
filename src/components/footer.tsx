@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { ArrowUpRight, Mail, MapPin } from 'lucide-react'
 import { Link } from '@/i18n/routing'
+import { NdopBand } from './ndop-band'
 
 const EXTERNAL = [
   { key: 'kfokam48', href: 'https://kfokam48.org' },
@@ -13,7 +14,8 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-border border-t border-dashed px-4 py-14 sm:px-6">
+    <footer className="border-border border-t border-dashed px-4 pb-14 sm:px-6">
+      <NdopBand className="-mx-4 mb-12 sm:-mx-6" />
       <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="max-w-sm">
           <p className="font-mono text-sm">
@@ -68,7 +70,15 @@ export function Footer() {
       </div>
 
       <div className="border-border text-muted-foreground mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-dashed pt-6 font-mono text-[11px]">
-        <p>{t('copyright', { year })}</p>
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span>{t('copyright', { year })}</span>
+          <Link
+            href="/privacy"
+            className="hover:text-foreground underline-offset-4 hover:underline"
+          >
+            {t('privacy')}
+          </Link>
+        </p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <a
             href="mailto:mailtoteam48@gmail.com"

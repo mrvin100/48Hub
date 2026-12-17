@@ -230,6 +230,8 @@ account. 48hub relays the request; the alumni's email is never shown.
   its sender for every alumni and files a report. Bots and blocked senders
   get the same answer as everyone, and nothing is stored.
 - Only alumni with a public page can be contacted.
+- Requests are deleted 12 months after they are sent, by
+  `/api/cron/contact-retention` (`CRON_SECRET`).
 
 ## Moderation
 
@@ -241,6 +243,9 @@ Moderation happens after the fact: nothing is reviewed before it is public.
 - `/moderation` is for 48ID `ADMIN`s and 48hub `MODERATOR`s. They hide a
   profile (with an internal note), dismiss a report, or restore a hidden
   profile. Every decision is logged in `moderation_actions`.
+- 48ID `ADMIN`s name or remove 48hub moderators from the moderation team
+  section of `/moderation` (`identity_hub_roles`). The member must have
+  signed in to 48hub once. The role applies from their next request.
 - A hidden profile (`moderation_hidden_profiles`) disappears from its
   public page, the directory and the universe through `profile.hidden`, and
   comes back with `profile.restored`.
@@ -263,3 +268,13 @@ Moderation happens after the fact: nothing is reviewed before it is public.
 - The lime accent is `bg-hub` for surfaces; text uses `text-hub-ink`, which
   is darker in light mode to keep a 4.5:1 contrast.
 - Animations stop when the visitor asks for reduced motion.
+- The theme follows the device setting by default; the header toggle cycles
+  device, light and dark. Canvas dot grids take their colors from
+  `useDotColors`, since a canvas cannot read CSS variables.
+- `NdopBand` draws a strip of dots after the motifs of Ndop cloth from the
+  Cameroon Grassfields. It is decorative, hidden from assistive technology
+  and still under reduced motion. Keep to geometric textile motifs; do not
+  draw sacred masks.
+- `/privacy` describes what 48hub stores; update it with any new data.
+- `[locale]/opengraph-image.tsx` is the share image of every page that has
+  none of its own.

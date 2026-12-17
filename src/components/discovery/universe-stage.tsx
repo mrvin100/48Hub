@@ -10,6 +10,7 @@ import DotGrid from '@/components/rb/DotGrid'
 import { PixelAvatar } from '@/components/pixel-avatar'
 import { Link, useRouter } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
+import { useDotColors } from '@/components/use-dot-colors'
 
 export interface StageRegion {
   id: string
@@ -77,6 +78,7 @@ export function UniverseStage({
   const router = useRouter()
   const searchParams = useSearchParams()
   const reduce = useReducedMotion()
+  const dots = useDotColors()
   const stageRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLElement | null>(null)
   const [, startTransition] = useTransition()
@@ -166,14 +168,14 @@ export function UniverseStage({
           ref={stageRef}
           role="region"
           aria-label={t('universeLabel')}
-          className="border-border relative h-[620px] flex-1 overflow-hidden border bg-[#09090a] text-zinc-100"
+          className="border-border bg-background text-foreground relative h-[620px] flex-1 overflow-hidden border"
         >
           <DotGrid
             className="absolute inset-0"
             dotSize={2}
             gap={14}
-            baseColor="#2a2a30"
-            activeColor="#c6f432"
+            baseColor={dots.base}
+            activeColor={dots.active}
             proximity={110}
             shockRadius={180}
             shockStrength={4}
@@ -204,7 +206,7 @@ export function UniverseStage({
                   y1={link.from[1]}
                   x2={link.to[0]}
                   y2={link.to[1]}
-                  stroke={batch === link.batch ? '#c6f432' : '#71717a'}
+                  stroke={batch === link.batch ? 'var(--hub-ink)' : '#71717a'}
                   strokeOpacity={
                     batch ? (batch === link.batch ? 0.9 : 0.06) : 0.4
                   }
@@ -223,7 +225,7 @@ export function UniverseStage({
                   key={region.id}
                   className={cn(
                     'absolute border border-dashed transition-colors duration-300',
-                    active ? 'border-zinc-500' : 'border-zinc-800'
+                    active ? 'border-foreground/50' : 'border-border'
                   )}
                   style={{
                     left: `${region.box.x}%`,
@@ -243,13 +245,15 @@ export function UniverseStage({
                       })
                     }
                     aria-pressed={active}
-                    className="focus-visible:ring-hub absolute -top-px left-0 flex h-6 origin-bottom-left -translate-y-full items-center gap-2 bg-[#09090a] pr-2 font-mono text-[11px] tracking-[0.14em] text-zinc-400 uppercase outline-none hover:text-zinc-100 focus-visible:text-zinc-100 focus-visible:ring-1 disabled:cursor-default disabled:hover:text-zinc-400"
+                    className="focus-visible:ring-hub bg-background text-muted-foreground hover:text-foreground focus-visible:text-foreground disabled:hover:text-muted-foreground absolute -top-px left-0 flex h-6 origin-bottom-left -translate-y-full items-center gap-2 pr-2 font-mono text-[11px] tracking-[0.14em] uppercase outline-none focus-visible:ring-1 disabled:cursor-default"
                     animate={{ scale: 1 / scale }}
                     transition={transition}
                   >
-                    <span className="text-zinc-600">[{region.code}]</span>
+                    <span className="text-muted-foreground/70">
+                      [{region.code}]
+                    </span>
                     {region.label}
-                    <span className="text-zinc-600">
+                    <span className="text-muted-foreground/70">
                       · {String(region.matching).padStart(2, '0')}
                     </span>
                   </motion.button>
@@ -289,7 +293,7 @@ export function UniverseStage({
                       'block size-2.5 transition-transform duration-150 group-hover:scale-125 group-focus-visible:scale-125',
                       item.available
                         ? 'bg-hub'
-                        : 'border border-zinc-300 bg-transparent',
+                        : 'border-foreground/60 border bg-transparent',
                       'group-focus-visible:outline-hub group-focus-visible:outline group-focus-visible:outline-1 group-focus-visible:outline-offset-[5px]',
                       isSelected &&
                         'outline-hub outline outline-1 outline-offset-[5px]'
@@ -297,7 +301,7 @@ export function UniverseStage({
                   />
                   <span
                     className={cn(
-                      'pointer-events-none absolute top-full left-1/2 mt-0.5 -translate-x-1/2 border border-zinc-800 bg-[#09090a] px-1.5 py-0.5 font-mono text-[10px] tracking-wider whitespace-nowrap text-zinc-200 uppercase opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100',
+                      'border-border bg-background text-foreground pointer-events-none absolute top-full left-1/2 mt-0.5 -translate-x-1/2 border px-1.5 py-0.5 font-mono text-[10px] tracking-wider whitespace-nowrap uppercase opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100',
                       (isSelected || zoomRegion === item.region) &&
                         'opacity-100'
                     )}
@@ -319,17 +323,17 @@ export function UniverseStage({
             targetEffect="lock"
           />
 
-          <div className="pointer-events-none absolute bottom-0 left-0 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-r border-zinc-800 bg-[#09090a]/90 px-3 py-2 font-mono text-[10px] tracking-wider text-zinc-400 uppercase">
+          <div className="border-border bg-background/90 text-muted-foreground pointer-events-none absolute bottom-0 left-0 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-r px-3 py-2 font-mono text-[10px] tracking-wider uppercase">
             <span className="flex items-center gap-1.5">
               <span className="bg-hub size-2" />
               {t('legendAvailable')}
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="size-2 border border-zinc-300" />
+              <span className="border-foreground/60 size-2 border" />
               {t('legendAlumni')}
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-px w-4 border-t border-dashed border-zinc-400" />
+              <span className="border-foreground/50 h-px w-4 border-t border-dashed" />
               {t('legendCohort')}
             </span>
           </div>
@@ -338,7 +342,7 @@ export function UniverseStage({
             <button
               type="button"
               onClick={() => replaceQuery({ field: null, profile: null })}
-              className="focus-visible:ring-hub absolute top-3 left-3 flex h-8 items-center gap-1.5 border border-zinc-800 bg-[#09090a] px-3 font-mono text-[11px] tracking-wider text-zinc-300 uppercase outline-none hover:text-white focus-visible:ring-1"
+              className="focus-visible:ring-hub border-border bg-background text-muted-foreground hover:text-foreground absolute top-3 left-3 flex h-8 items-center gap-1.5 border px-3 font-mono text-[11px] tracking-wider uppercase outline-none focus-visible:ring-1"
             >
               <ArrowLeft className="size-3.5" aria-hidden="true" />
               {t('overview')}

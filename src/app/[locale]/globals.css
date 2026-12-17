@@ -194,3 +194,17 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Ndop band: one motif width of slow sideways drift (112px). */
+@keyframes ndop-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-112px);
+  }
+}
+
+.ndop-drift {
+  animation: ndop-drift 18s linear infinite;
+}

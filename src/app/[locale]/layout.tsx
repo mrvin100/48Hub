@@ -57,15 +57,11 @@ export async function generateMetadata({
       alternateLocale: locale === 'fr' ? ['en_US'] : ['fr_FR'],
       title: t('metaTitle'),
       description: t('metaDescription'),
-      images: [
-        { url: '/og-image.png', width: 1200, height: 630, alt: '48hub' },
-      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: t('metaTitle'),
       description: t('metaDescription'),
-      images: ['/og-image.png'],
     },
     robots: {
       index: true,
@@ -115,7 +111,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="dark"
+            defaultTheme="system"
             enableSystem={true}
             storageKey="theme-mode"
           >

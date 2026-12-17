@@ -1,12 +1,21 @@
 'use client'
 
-import { useTheme } from 'next-themes'
 import { useSyncExternalStore } from 'react'
-import { Sun, Moon, Monitor } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { useTheme } from 'next-themes'
+import { useTranslations } from 'next-intl'
+import { Monitor, Moon, Sun } from 'lucide-react'
 
+const ORDER = ['system', 'light', 'dark'] as const
+type ThemeChoice = (typeof ORDER)[number]
+const ICONS = { system: Monitor, light: Sun, dark: Moon }
+
+/**
+ * Cycles between the device setting, light and dark. The device setting is
+ * the default, so visitors get the theme they already use.
+ */
 export function ThemeToggle() {
-  const { theme, setTheme, resolvedTheme } = useTheme()
+  const t = useTranslations('Theme')
+  const { theme, setTheme } = useTheme()
   // false during server render and hydration, true once on the client
   const mounted = useSyncExternalStore(
     () => () => {},
@@ -15,51 +24,24 @@ export function ThemeToggle() {
   )
 
   if (!mounted) {
-    return (
-      <div className="flex h-8 w-8 items-center justify-center">
-        <div className="bg-muted h-4 w-4 animate-pulse rounded" />
-      </div>
-    )
+    return <span aria-hidden="true" className="size-9" />
   }
 
-  const themes = [
-    { value: 'light', icon: Sun, label: 'Light' },
-    { value: 'dark', icon: Moon, label: 'Dark' },
-  ]
-
-  // Handle undefined theme - default to "dark" as per layout.tsx defaultTheme
-  const currentTheme = theme ?? 'dark'
-
-  // Determine which icon to show based on resolved theme (what user actually sees)
-  let CurrentIcon: typeof Sun | typeof Moon | typeof Monitor
-  if (currentTheme === 'system') {
-    CurrentIcon = Monitor
-  } else {
-    // Use resolvedTheme for icon when available (handles system theme case)
-    const displayTheme = resolvedTheme ?? currentTheme
-    const themeIndex = themes.findIndex(t => t.value === displayTheme)
-    CurrentIcon = themes[themeIndex >= 0 ? themeIndex : 0]?.icon || Moon
-  }
-
-  // For next theme, cycle through available themes based on current theme setting
-  // If current theme is "system" or not in themes array, start from "light"
-  const themeIndex = themes.findIndex(t => t.value === currentTheme)
-  const nextIndex = themeIndex >= 0 ? (themeIndex + 1) % themes.length : 0
-  const nextTheme = themes[nextIndex]
+  const current: ThemeChoice = ORDER.includes(theme as ThemeChoice)
+    ? (theme as ThemeChoice)
+    : 'system'
+  const next = ORDER[(ORDER.indexOf(current) + 1) % ORDER.length]
+  const Icon = ICONS[current]
 
   return (
     <button
-      onClick={() => setTheme(nextTheme.value)}
-      className={cn(
-        'group relative flex size-8 items-center justify-center rounded',
-        'text-muted-foreground hover:text-primary transition-all duration-200'
-      )}
-      aria-label={`Switch to ${nextTheme.label} theme`}
+      type="button"
+      onClick={() => setTheme(next)}
+      aria-label={t('switch', { current: t(current), next: t(next) })}
+      title={t(current)}
+      className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex size-9 items-center justify-center rounded-sm outline-none focus-visible:ring-[3px]"
     >
-      <CurrentIcon className="size-4" />
-      <span className="bg-card text-muted-foreground absolute -bottom-6 left-1/2 -translate-x-1/2 rounded px-2 py-0.5 font-mono text-[10px] whitespace-nowrap opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-        {resolvedTheme ?? currentTheme}
-      </span>
+      <Icon className="size-4" aria-hidden="true" />
     </button>
   )
 }

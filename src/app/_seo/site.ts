@@ -17,6 +17,7 @@ const PUBLIC_PAGES = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },
   { path: '/alumni', priority: 0.9, changeFrequency: 'daily' },
   { path: '/universe', priority: 0.8, changeFrequency: 'daily' },
+  { path: '/privacy', priority: 0.3, changeFrequency: 'monthly' },
 ] as const
 
 /**

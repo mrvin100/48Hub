@@ -38,3 +38,7 @@ export {
   findPublicProfile,
 } from './internal/queries'
 export { saveProfile } from './internal/actions/save-profile'
+export {
+  profileCompleteness,
+  type Completeness,
+} from './internal/domain/completeness'
