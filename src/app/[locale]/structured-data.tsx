@@ -36,7 +36,7 @@ export function StructuredData() {
       '@type': 'ContactPoint',
       contactType: 'Support',
       email: contactEmail(),
-      areaServed: 'CM',
+      areaServed: 'Africa',
       availableLanguage: ['English', 'French'],
     },
   }
