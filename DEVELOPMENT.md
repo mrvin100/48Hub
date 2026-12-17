@@ -244,3 +244,22 @@ Moderation happens after the fact: nothing is reviewed before it is public.
 - A hidden profile (`moderation_hidden_profiles`) disappears from its
   public page, the directory and the universe through `profile.hidden`, and
   comes back with `profile.restored`.
+
+## Home page, SEO and accessibility
+
+- The home page is rendered statically and refreshed every five minutes
+  (`revalidate`); its counts and featured alumni come from the discovery
+  index, and it still renders when the index cannot be read. The layout
+  calls `setRequestLocale` so pages that read nothing per request can be
+  static.
+- `src/app/sitemap.ts` lists the public pages and every public profile,
+  each with its French alternate; `src/app/robots.ts` keeps private pages
+  and the contact and report forms out. Both are built by
+  `src/app/_seo/site.ts`. Do not add `public/robots.txt` or
+  `public/sitemap.xml`: they would hide these routes.
+- Every page has one `<main id="main">`, reached by the skip link in the
+  layout. Unknown addresses render the localized 404 through
+  `[locale]/[...rest]`.
+- The lime accent is `bg-hub` for surfaces; text uses `text-hub-ink`, which
+  is darker in light mode to keep a 4.5:1 contrast.
+- Animations stop when the visitor asks for reduced motion.

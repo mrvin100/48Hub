@@ -75,7 +75,7 @@ export function ContactForm({
         className="border-hub/60 mt-8 rounded-lg border border-dashed p-6"
       >
         <p className="flex items-center gap-2 font-medium">
-          <Check className="text-hub h-5 w-5" aria-hidden="true" />
+          <Check className="text-hub-ink h-5 w-5" aria-hidden="true" />
           {t('sentTitle')}
         </p>
         <p className="text-muted-foreground mt-2 text-sm">

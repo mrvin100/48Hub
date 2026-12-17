@@ -5,7 +5,9 @@ import type { DiscoveryFilters } from './domain/filters'
 import {
   facetCounts,
   indexStats,
+  latestCards,
   searchEntries,
+  sitemapRows,
   universeEntries,
 } from './data/entries'
 
@@ -31,3 +33,9 @@ export async function getUniverse(filters: DiscoveryFilters) {
 
 /** Alumni, cohorts and countries in the index, read once per request. */
 export const getDiscoveryStats = cache(() => indexStats())
+
+/** A few recently updated alumni for the home page. */
+export const listFeaturedAlumni = (limit = 6) => latestCards(limit)
+
+/** Public profiles and their last change, for the sitemap. */
+export const listPublicProfilesForSitemap = () => sitemapRows()

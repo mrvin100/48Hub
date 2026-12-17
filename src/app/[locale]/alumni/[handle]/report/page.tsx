@@ -22,7 +22,7 @@ export default async function ReportPage({ params }: { params: Params }) {
   const t = await getTranslations('Report')
 
   return (
-    <main className="hub-dot-grid min-h-screen px-4 py-24">
+    <main id="main" className="hub-dot-grid min-h-screen px-4 py-24">
       <div className="mx-auto max-w-xl">
         <Link
           href={`/alumni/${profile.handle}`}

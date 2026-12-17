@@ -26,7 +26,10 @@ export default async function LoginPage({
   const portalUrl = identityPortalUrl()
 
   return (
-    <div className="from-background to-background/95 flex min-h-screen items-center justify-center bg-gradient-to-br px-4">
+    <main
+      id="main"
+      className="from-background to-background/95 flex min-h-screen items-center justify-center bg-gradient-to-br px-4"
+    >
       <div className="w-full max-w-md">
         <div className="space-y-8">
           <div className="space-y-2">
@@ -41,6 +44,6 @@ export default async function LoginPage({
           </p>
         </div>
       </div>
-    </div>
+    </main>
   )
 }

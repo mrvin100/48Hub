@@ -165,7 +165,7 @@ export function ProfileForm({
       <Section title={t('identityTitle')} badge={t('alwaysPublic')}>
         <div className="flex items-start gap-3">
           <BadgeCheck
-            className="text-hub mt-0.5 h-5 w-5 shrink-0"
+            className="text-hub-ink mt-0.5 h-5 w-5 shrink-0"
             aria-hidden="true"
           />
           <div>
@@ -461,7 +461,7 @@ export function ProfileForm({
         </Button>
         {justSaved && (
           <p role="status" className="flex items-center gap-1 text-sm">
-            <Check className="text-hub h-4 w-4" aria-hidden="true" />
+            <Check className="text-hub-ink h-4 w-4" aria-hidden="true" />
             {t('saved')}
           </p>
         )}

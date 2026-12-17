@@ -393,7 +393,10 @@ function ProfilePanel({
         >
           <div className="border-border flex items-center justify-between border-b border-dashed px-5 py-3">
             <span className="text-muted-foreground flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] uppercase">
-              <BadgeCheck className="text-hub size-3.5" aria-hidden="true" />
+              <BadgeCheck
+                className="text-hub-ink size-3.5"
+                aria-hidden="true"
+              />
               {t('verified')}
             </span>
             <button

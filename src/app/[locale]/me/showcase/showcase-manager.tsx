@@ -168,7 +168,7 @@ export function ShowcaseManager({
         )}
         {notice && (
           <p role="status" className="flex items-center gap-1.5 text-sm">
-            <Check className="text-hub size-4" aria-hidden="true" />
+            <Check className="text-hub-ink size-4" aria-hidden="true" />
             {notice}
           </p>
         )}
