@@ -147,7 +147,40 @@
     "openRequests": "See my requests",
     "moderationTitle": "Moderation",
     "moderationHint": "Reports and hidden profiles, for the K48 team.",
-    "openModeration": "Open moderation"
+    "openModeration": "Open moderation",
+    "completeness": "Profile {percent}% visible",
+    "completenessHint": "What visitors see",
+    "completenessLabel": "Share of the profile visitors can see",
+    "blocks": {
+      "headline": {
+        "missing": "Add a headline, such as \"Full stack developer\".",
+        "hidden": "Your headline is private: visitors do not see it."
+      },
+      "bio": {
+        "missing": "Introduce yourself in a few lines.",
+        "hidden": "Your bio is private."
+      },
+      "location": {
+        "missing": "Add your city or country.",
+        "hidden": "Your city is private."
+      },
+      "availability": {
+        "missing": "Say whether you are available.",
+        "hidden": "Your availability is private."
+      },
+      "openTo": {
+        "missing": "Choose what you are open to: jobs, co-founding, mentoring…",
+        "hidden": "What you are open to is private."
+      },
+      "skills": {
+        "missing": "Add at least 3 skills.",
+        "hidden": "Your skills are private: they matter for search."
+      },
+      "links": {
+        "missing": "Add a link: GitHub, LinkedIn or website.",
+        "hidden": "Your links are private."
+      }
+    }
   },
   "Profile": {
     "title": "My profile",

@@ -1,6 +1,10 @@
 import { getTranslations } from 'next-intl/server'
 import { canModerate, requireActor, signOut } from '@/modules/identity'
-import { ensureOwnProfile } from '@/modules/profiles'
+import {
+  ensureOwnProfile,
+  findEditableProfile,
+  profileCompleteness,
+} from '@/modules/profiles'
 import { countNewRequests } from '@/modules/contact'
 import { Link } from '@/i18n/routing'
 import { Button } from '@/components/ui/button'
@@ -14,6 +18,9 @@ export default async function MePage() {
     countNewRequests(actor.userId),
   ])
   const moderator = canModerate(actor.roles)
+  const completeness = handle
+    ? profileCompleteness((await findEditableProfile(actor)).profile)
+    : null
 
   return (
     <main id="main" className="mx-auto max-w-2xl px-4 py-24">
@@ -50,6 +57,48 @@ export default async function MePage() {
         <p className="text-muted-foreground mt-2 text-sm">
           {handle ? t('profileReady') : t('notAlumni')}
         </p>
+        {completeness && (
+          <div className="mt-5">
+            <div className="flex items-center justify-between gap-4 font-mono text-xs">
+              <span>
+                {t('completeness', { percent: completeness.percent })}
+              </span>
+              <span className="text-muted-foreground">
+                {t('completenessHint')}
+              </span>
+            </div>
+            <div
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={completeness.percent}
+              aria-label={t('completenessLabel')}
+              className="bg-muted mt-2 h-1.5 overflow-hidden rounded-full"
+            >
+              <div
+                className="bg-hub h-full"
+                style={{ width: `${completeness.percent}%` }}
+              />
+            </div>
+            {(completeness.missing.length > 0 ||
+              completeness.hidden.length > 0) && (
+              <ul className="text-muted-foreground mt-3 space-y-1 text-sm">
+                {completeness.missing.map(block => (
+                  <li key={block}>
+                    <span aria-hidden="true">○ </span>
+                    {t(`blocks.${block}.missing`)}
+                  </li>
+                ))}
+                {completeness.hidden.map(block => (
+                  <li key={block}>
+                    <span aria-hidden="true">◐ </span>
+                    {t(`blocks.${block}.hidden`)}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
         {handle && (
           <div className="mt-4 flex flex-wrap gap-3">
             <Button
