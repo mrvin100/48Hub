@@ -85,6 +85,8 @@ const eslintConfig = defineConfig([
     'next-env.d.ts',
     'node_modules/**',
     'pnpm-lock.yaml',
+    // The documentation site has its own ESLint config.
+    'docs/**',
   ]),
 ])
 

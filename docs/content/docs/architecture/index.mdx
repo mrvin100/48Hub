@@ -1,0 +1,42 @@
+---
+title: Structure and modules
+description: One Next.js application, split into business modules with enforced boundaries.
+---
+
+48hub is one Next.js application split into business modules, the way 48ID
+is split with Spring Modulith. 48ID stays the only source of identity:
+48hub stores no passwords and no sessions of its own.
+
+## Folders
+
+```
+src/
+  app/            pages, layouts, route handlers (thin)
+  modules/        business modules, one folder each
+    identity/     sign-in through 48ID, token checks, 48hub roles
+    profiles/     alumni profiles and visibility of each block
+    showcase/     work linked from GitHub or LP48
+    discovery/    search, filters, talent universe projection
+    contact/      contact requests through the 48hub relay
+    moderation/   reports, hidden profiles, audit log
+  platform/       shared technical code: env, database, Server Actions
+  components/     shared UI components (shadcn in components/ui)
+  i18n/, messages/  next-intl routing and translations (en, fr)
+  lib/, types/    shared helpers
+  proxy.ts        next-intl locale routing and token refresh
+docs/             this documentation site
+```
+
+## Module rules
+
+- A module is reached only through its `index.ts`. Code outside the module
+  never imports `@/modules/<name>/internal/...`.
+- Inside a module, code lives under `internal/`: `domain` (types and
+  rules), `data` (Drizzle queries), `actions` (Server Actions).
+- Modules talk to each other through their `index.ts` or through events in
+  the outbox table, never through another module's tables.
+- `src/platform` never imports a module or anything from `src/app`.
+- Pages and route handlers stay thin: they call a module and render.
+
+ESLint (`eslint-plugin-boundaries`) enforces these rules, so a violation
+fails the lint step. `src/modules/README.md` repeats them next to the code.

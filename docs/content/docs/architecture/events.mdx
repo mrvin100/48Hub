@@ -1,0 +1,26 @@
+---
+title: Events
+description: Modules tell each other about changes through a transactional outbox.
+---
+
+Modules tell each other about changes through the `outbox_events` table
+(transactional outbox), never by reading each other's tables.
+
+- A module writes its event in the same transaction as the change, with
+  `appendEvent(tx, { type, payload })` from `@/platform/events`.
+- `src/app/_events/dispatch.ts` is the one place that says which module
+  reacts to which event. After a sign-in, a profile save or the identity
+  sync, it hands pending events to the handlers once the response is sent.
+- `processOutbox` claims each event with `FOR UPDATE SKIP LOCKED`, marks it
+  processed when every handler succeeds, and records the error otherwise.
+  The nightly `/api/cron/discovery` job retries what is left. Handlers must
+  be safe to run twice.
+
+| Event               | Published by | Payload                      | Handled by      |
+| ------------------- | ------------ | ---------------------------- | --------------- |
+| `profile.changed`   | profiles     | `{ userId }`                 | discovery       |
+| `member.changed`    | identity     | `{ userId }`                 | discovery       |
+| `showcase.changed`  | showcase     | `{ userId }`                 | discovery       |
+| `profile.hidden`    | moderation   | `{ userId }`                 | discovery       |
+| `profile.restored`  | moderation   | `{ userId }`                 | discovery       |
+| `contact.requested` | contact      | `{ requestId, recipientId }` | contact (email) |

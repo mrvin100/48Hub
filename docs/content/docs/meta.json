@@ -1,0 +1,17 @@
+{
+  "title": "48hub",
+  "pages": [
+    "index",
+    "getting-started",
+    "conventions",
+    "---Architecture---",
+    "...architecture",
+    "---Modules---",
+    "...modules",
+    "---Site---",
+    "pages-seo-accessibility",
+    "---Operations---",
+    "...operations",
+    "writing-docs"
+  ]
+}

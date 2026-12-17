@@ -1,0 +1,73 @@
+---
+title: Getting started
+description: Install 48hub, configure it and run it against a local 48ID.
+---
+
+## Prerequisites
+
+- Node.js 20 or later and pnpm 10.30.3 (see `packageManager` in
+  `package.json`)
+- A Postgres database on [Neon](https://neon.tech). The database client is
+  Neon's serverless driver, so a plain local Postgres does not work; use a
+  Neon branch for development.
+- A running 48ID, usually on `http://localhost:8080`
+
+## Install and run
+
+```bash
+pnpm install
+cp .env.template .env.local   # then fill the values below
+pnpm db:migrate               # create the tables
+pnpm dev                      # http://localhost:3000
+```
+
+Sign in with a 48ID matricule and password. Only accounts with the 48ID
+`STUDENT` role get a profile.
+
+| Path     | What it shows                                   |
+| -------- | ----------------------------------------------- |
+| `/`      | Landing page                                    |
+| `/login` | Sign-in with a 48ID matricule and password      |
+| `/me`    | The signed-in alumni's space (sign-in required) |
+
+French pages live under `/fr`.
+
+## Environment variables
+
+`.env.template` lists every variable with comments.
+
+| Variable                      | Needed for                                                                   |
+| ----------------------------- | ---------------------------------------------------------------------------- |
+| `DATABASE_URL`                | Everything: the Neon connection string                                       |
+| `NEXT_PUBLIC_SITE_URL`        | Metadata, sitemap and robots                                                 |
+| `FORTYEIGHT_ID_URL`           | Sign-in: base URL of 48ID, without `/api/v1`                                 |
+| `FORTYEIGHT_ID_ISSUER`        | Optional: token issuer, defaults to `FORTYEIGHT_ID_URL`                      |
+| `FORTYEIGHT_ID_PORTAL_URL`    | Links to the 48ID portal, where alumni change or reset their password        |
+| `FORTYEIGHT_ID_API_KEY`       | The nightly identity sync (create the key in 48ID)                           |
+| `CRON_SECRET`                 | The `/api/cron/*` jobs, at least 16 characters                               |
+| `GITHUB_TOKEN`                | Optional: raises GitHub's rate limit for the showcase sync                   |
+| `RESEND_API_KEY`, `MAIL_FROM` | Optional: email notifications of contact requests; without them, logged only |
+| `ABUSE_HASH_SECRET`           | Optional: keyed hashes against abuse; falls back to `CRON_SECRET`            |
+
+## Commands
+
+| Command            | What it does                                           |
+| ------------------ | ------------------------------------------------------ |
+| `pnpm dev`         | Start the dev server                                   |
+| `pnpm build`       | Production build                                       |
+| `pnpm lint`        | ESLint with fixes (`lint:check` without)               |
+| `pnpm format`      | Prettier on every file (`format:check` without)        |
+| `pnpm type-check`  | TypeScript, no emit                                    |
+| `pnpm test`        | Unit tests with Vitest (`test:watch`, `test:coverage`) |
+| `pnpm db:generate` | Generate a Drizzle migration from the schemas          |
+| `pnpm db:migrate`  | Apply Drizzle migrations to `DATABASE_URL`             |
+| `pnpm db:studio`   | Open Drizzle Studio                                    |
+
+## Before you push
+
+```bash
+pnpm lint:check && pnpm format:check && pnpm type-check && pnpm test
+```
+
+The pre-commit hook runs the same checks. CI runs them too, plus the build
+and a dependency audit, on every pull request.

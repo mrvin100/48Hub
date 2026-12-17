@@ -1,0 +1,46 @@
+---
+title: Pages, SEO and accessibility
+description: Static pages, sitemap and robots, themes, motifs and accessibility rules.
+---
+
+## Rendering
+
+- The home page is rendered statically and refreshed every five minutes
+  (`revalidate`); its counts and featured alumni come from the discovery
+  index, and it still renders when the index cannot be read.
+- The layout calls `setRequestLocale` so pages that read nothing per
+  request can be static.
+- Unknown addresses render the localized 404 through `[locale]/[...rest]`.
+
+## SEO
+
+- `src/app/sitemap.ts` lists the public pages and every public profile,
+  each with its French alternate; `src/app/robots.ts` keeps private pages
+  and the contact and report forms out. Both are built by
+  `src/app/_seo/site.ts`.
+- Do not add `public/robots.txt` or `public/sitemap.xml`: they would hide
+  these routes.
+- `[locale]/opengraph-image.tsx` is the share image of every page that has
+  none of its own.
+
+## Accessibility
+
+- Every page has one `<main id="main">`, reached by the skip link in the
+  layout.
+- The lime accent is `bg-hub` for surfaces; text uses `text-hub-ink`, which
+  is darker in light mode to keep a 4.5:1 contrast.
+- Animations stop when the visitor asks for reduced motion.
+
+## Themes and motifs
+
+- The theme follows the device setting by default; the header toggle
+  cycles device, light and dark. Canvas dot grids take their colors from
+  `useDotColors`, since a canvas cannot read CSS variables.
+- `NdopBand` draws a strip of dots after the motifs of Ndop cloth from the
+  Cameroon Grassfields. It is decorative, hidden from assistive technology
+  and still under reduced motion. Keep to geometric textile motifs; do not
+  draw sacred masks.
+
+## Privacy
+
+`/privacy` describes what 48hub stores. Update it with any new data.
