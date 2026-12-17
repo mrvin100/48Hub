@@ -1,0 +1,22 @@
+# Local Postgres for 48hub development. 48ID's own compose file already uses
+# port 5433, so this one listens on 5434.
+services:
+  db:
+    image: postgres:17
+    container_name: 48hub-db
+    environment:
+      POSTGRES_DB: hub48
+      POSTGRES_USER: hub48
+      POSTGRES_PASSWORD: hub48
+    ports:
+      - '5434:5432'
+    volumes:
+      - hub48_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U hub48 -d hub48']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  hub48_pgdata:

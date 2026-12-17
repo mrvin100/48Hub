@@ -1,1 +1,1 @@
-export { db } from './client'
+export { db, type Database } from './client'

@@ -1,9 +1,12 @@
 ---
 title: Data
-description: Drizzle on Neon Postgres, one schema per module.
+description: Drizzle on Postgres, one schema per module.
 ---
 
-- Drizzle on Neon Postgres. Each module declares its tables in
+- Drizzle on Postgres: Neon in production through Neon's serverless driver,
+  and the Postgres of `docker-compose.yml` locally through node-postgres.
+  `db()` picks the driver from the host of `DATABASE_URL`. Each module
+  declares its tables in
   `internal/data/schema.ts`; migrations go to `drizzle/`.
 - `db()` from `@/platform/db` gives the client. It is created on first use,
   so the build does not need `DATABASE_URL`.
@@ -13,5 +16,5 @@ description: Drizzle on Neon Postgres, one schema per module.
 
 1. Edit the module's `internal/data/schema.ts`.
 2. Run `pnpm db:generate` and read the generated SQL in `drizzle/`.
-3. Run `pnpm db:migrate` against your Neon branch.
+3. Run `pnpm db:migrate` against your local database or Neon branch.
 4. Commit the schema and the migration together.

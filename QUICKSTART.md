@@ -12,7 +12,9 @@ pnpm install
 cp .env.template .env.local
 ```
 
-- `DATABASE_URL`: your Neon (or any Postgres) connection string.
+- `DATABASE_URL`: the template points at the local Postgres of
+  `docker-compose.yml`; start it with `docker compose up -d`. A Neon
+  connection string works too.
 - `FORTYEIGHT_ID_URL`: base URL of 48ID, such as `http://localhost:8080`.
 - `FORTYEIGHT_ID_PORTAL_URL`: URL of the 48ID portal (48id-web), where
   alumni change or reset their password.

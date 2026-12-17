@@ -1,11 +1,10 @@
 import 'server-only'
 import { and, asc, eq, isNull, lt, notInArray, sql } from 'drizzle-orm'
-import type { NeonDatabase } from 'drizzle-orm/neon-serverless'
-import { db } from '../db'
+import { db, type Database } from '../db'
 import { outboxEvents } from '../db/schema'
 import type { DomainEvent, EventHandlers } from './types'
 
-type Executor = Pick<NeonDatabase, 'insert'>
+type Executor = Pick<Database, 'insert'>
 
 /**
  * Adds an event to the outbox. Pass the transaction of the change that

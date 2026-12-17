@@ -13,7 +13,7 @@ K48's projects; 48hub is about the people.
 
 - Next.js 16 (App Router, Server Actions), React 19, TypeScript
 - Tailwind CSS 4, shadcn/ui, next-intl (English and French)
-- Drizzle ORM on Neon Postgres
+- Drizzle ORM on Postgres (Neon in production, Docker locally)
 - 48ID for sign-in: tokens verified locally with its public keys
 - Vitest, ESLint (with module boundaries), Prettier, GitHub Actions
 
