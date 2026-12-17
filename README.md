@@ -38,8 +38,10 @@ sign in with a 48ID matricule and password.
 | `pnpm test`       | Unit tests                                 |
 | `pnpm db:migrate` | Apply Drizzle migrations to `DATABASE_URL` |
 
-[DEVELOPMENT.md](DEVELOPMENT.md) has every command, the architecture and the
-conventions. [QUICKSTART.md](QUICKSTART.md) is the short version.
+The developer documentation (setup, architecture, modules, deployment and
+conventions) is a Fumadocs site in [`docs/`](docs/): run `pnpm install` and
+`pnpm dev` there, then open http://localhost:3002.
+[QUICKSTART.md](QUICKSTART.md) is the short version.
 
 ## License
 

@@ -1,0 +1,21 @@
+---
+title: Showcase
+description: Public GitHub repositories linked by each alumni.
+---
+
+Alumni link up to 8 public GitHub repositories on `/me/showcase`
+(`showcase_items`). LP48 import comes later; the page keeps a place for it.
+
+- Only `https://github.com/<owner>/<repo>` addresses are accepted. The
+  repository is read from GitHub's REST API when it is linked and must be
+  public; the same repository cannot be linked twice.
+- 48hub keeps a snapshot (name, description, language, stars, topics, an
+  https homepage, last push). `/api/cron/showcase-sync` refreshes snapshots
+  older than a day every night. A repository GitHub no longer has is hidden
+  from visitors and flagged on `/me/showcase`.
+- `GITHUB_TOKEN` is optional; it only raises GitHub's rate limit. When
+  GitHub stops answering, the sync stops and the rest waits for the next
+  night.
+- The alumni shows or hides each piece and sets the order. Visible pieces
+  appear on the public page, in the universe panel and in search (titles
+  and languages), through `showcase.changed`.

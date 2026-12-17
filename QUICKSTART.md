@@ -45,5 +45,5 @@ French pages live under `/fr`.
 pnpm lint:check && pnpm format:check && pnpm type-check && pnpm test
 ```
 
-The pre-commit hook runs the same checks. See
-[DEVELOPMENT.md](DEVELOPMENT.md) for the architecture and conventions.
+The pre-commit hook runs the same checks. The documentation site in
+[`docs/`](docs/) covers the architecture, modules and conventions.

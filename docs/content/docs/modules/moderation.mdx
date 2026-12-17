@@ -1,0 +1,19 @@
+---
+title: Moderation
+description: Reports, hidden profiles and the moderation team, after the fact.
+---
+
+Moderation happens after the fact: nothing is reviewed before it is public.
+
+- Anyone can report a profile on `/alumni/<handle>/report`
+  (`moderation_reports`). One report per person and alumni per day is
+  stored; a repeat is accepted silently.
+- `/moderation` is for 48ID `ADMIN`s and 48hub `MODERATOR`s. They hide a
+  profile (with an internal note), dismiss a report, or restore a hidden
+  profile. Every decision is logged in `moderation_actions`.
+- 48ID `ADMIN`s name or remove 48hub moderators from the moderation team
+  section of `/moderation` (`identity_hub_roles`). The member must have
+  signed in to 48hub once. The role applies from their next request.
+- A hidden profile (`moderation_hidden_profiles`) disappears from its
+  public page, the directory and the universe through `profile.hidden`,
+  and comes back with `profile.restored`.

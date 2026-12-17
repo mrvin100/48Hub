@@ -1,0 +1,36 @@
+---
+title: Deployment
+description: Deploy 48hub on Vercel with a Neon database, and this site next to it.
+---
+
+## The application
+
+1. Create a Neon project and copy its connection string.
+2. Import the repository in Vercel, with the repository root as the root
+   directory.
+3. Set the environment variables from
+   [Getting started](/docs/getting-started#environment-variables), with the
+   production URLs of 48ID and its portal.
+4. Apply the migrations from your machine:
+   `DATABASE_URL=<production URL> pnpm db:migrate`.
+5. Deploy, then fill the discovery index once:
+
+   ```bash
+   curl -H "Authorization: Bearer $CRON_SECRET" \
+     https://<your-domain>/api/cron/discovery
+   ```
+
+6. In 48ID, create an API key for 48hub and set it as
+   `FORTYEIGHT_ID_API_KEY`, so the nightly identity sync can run.
+
+## This documentation site
+
+The site lives in `docs/`, with its own `package.json`. Deploy it as a
+second Vercel project from the same repository:
+
+- Root directory: `docs`
+- Build command and output: the Next.js defaults
+- No environment variables
+
+It builds into static pages and changes only when a pull request changes
+`docs/`.

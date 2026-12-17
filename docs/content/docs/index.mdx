@@ -1,0 +1,46 @@
+---
+title: Overview
+description: What 48hub is, what it is built with, and where to start.
+---
+
+48hub is the showcase of K48 alumni. Every profile belongs to an alumni
+verified by [48ID](https://github.com/mrvin100/48id), the K48 identity
+service. Investors, companies, NGOs and open-source communities browse the
+alumni, filter them by field, cohort or skill, and get in touch through
+48hub.
+
+Alumni link their work from GitHub or LP48. LP48 remains the showcase of
+K48's projects; 48hub is about the people.
+
+## Stack
+
+- Next.js 16 (App Router, Server Actions), React 19, TypeScript
+- Tailwind CSS 4, shadcn/ui, next-intl (English and French)
+- Drizzle ORM on Neon Postgres
+- 48ID for sign-in: tokens verified locally with its public keys
+- Vitest, ESLint (with module boundaries), Prettier, GitHub Actions
+
+## Where to start
+
+<Cards>
+  <Card title="Getting started" href="/docs/getting-started">
+    Install 48hub, connect it to 48ID and run it locally.
+  </Card>
+  <Card title="Architecture" href="/docs/architecture">
+    How the app is split into modules and how they talk.
+  </Card>
+  <Card title="Conventions" href="/docs/conventions">
+    Routes, branches, commits and pull requests.
+  </Card>
+  <Card title="Deployment" href="/docs/operations/deployment">
+    Vercel, Neon and the scheduled jobs.
+  </Card>
+</Cards>
+
+## Related services
+
+| Service  | Role                                                  |
+| -------- | ----------------------------------------------------- |
+| 48ID     | Identity and sign-in for every K48 application        |
+| 48id-web | 48ID portal: admins, operators, password changes      |
+| LP48     | Showcase of K48 projects; 48hub links to it, later on |

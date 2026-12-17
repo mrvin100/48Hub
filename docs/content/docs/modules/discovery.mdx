@@ -1,0 +1,20 @@
+---
+title: Discovery
+description: The read model behind search, the directory and the talent universe.
+---
+
+`discovery_entries` is a read model: one row per alumni with a public
+profile, built from the public view of the profile only.
+
+- It is updated from `profile.changed` and `member.changed`, and rebuilt in
+  full every night by `/api/cron/discovery` (`CRON_SECRET`). Run that route
+  once after the first migration to fill it.
+- Search matches each word against a folded text (no case, no accents) of
+  the name, matricule, headline, city, country, specialization, cohort and
+  skills, and forgives typos with `pg_trgm` word similarity.
+- `/alumni` is the directory and `/universe` the talent universe. Filters
+  live in the address: `q`, `field` (specialization), `batch`, `available`,
+  `open`, `skill`, `page`, and `profile` for the panel open in the universe.
+- The universe layout (one region per specialization, stars on a spiral,
+  dashed lines per cohort) is computed on the server and is the same on
+  every visit.

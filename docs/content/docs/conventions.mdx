@@ -1,0 +1,29 @@
+---
+title: Conventions
+description: Routes, branches, commits and pull requests.
+---
+
+## Routes
+
+Next.js routes are in English only, for pages and route handlers alike
+(`/me/profile`, `/alumni/<handle>`, `/api/cron/identity-sync`). Text on the
+page is translated; addresses are not.
+
+## Branches
+
+`feature/48HUB-<sprint>-<topic>`, `fix/...`, `docs/...`, `refactor/...`.
+
+## Commits
+
+Conventional Commits, with a body that says what changed and why, and a
+`Refs: 48HUB-...` trailer on every commit.
+
+## Pull requests
+
+Open them as drafts against `main`. Describe what a visitor or an alumni
+sees before and after, the configuration it needs, and how it was checked.
+
+## Documentation
+
+A change that alters how 48hub works updates these pages in the same pull
+request. See [Writing these docs](/docs/writing-docs).

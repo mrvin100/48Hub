@@ -1,0 +1,23 @@
+---
+title: Contact
+description: Contact requests relayed by 48hub, without showing the alumni's email.
+---
+
+Visitors write to an alumni on `/alumni/<handle>/contact` without an
+account. 48hub relays the request; the alumni's email is never shown.
+
+- Requests are stored in `contact_requests` and read by the alumni on
+  `/me/requests`, where they reply by email (`mailto:`), archive, or report
+  spam. The visitor agrees that the alumni receives their email.
+- `contact.requested` sends the alumni a short notification through Resend
+  (`RESEND_API_KEY`, `MAIL_FROM`), without the message or the sender's
+  email. Without configuration the email is only logged.
+- Against abuse: a hidden field and a minimum fill time catch bots; one
+  sender can write 3 requests a day, one connection 10, and the same alumni
+  once a week. Senders and connections are stored as keyed hashes
+  (`ABUSE_HASH_SECRET`), never as raw IPs. A request marked as spam blocks
+  its sender for every alumni and files a report. Bots and blocked senders
+  get the same answer as everyone, and nothing is stored.
+- Only alumni with a public page can be contacted.
+- Requests are deleted 12 months after they are sent, by
+  `/api/cron/contact-retention` (`CRON_SECRET`).

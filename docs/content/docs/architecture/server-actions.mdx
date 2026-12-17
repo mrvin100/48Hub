@@ -1,0 +1,29 @@
+---
+title: Server Actions
+description: Every Server Action is a public endpoint, built with the action client.
+---
+
+Every Server Action is a public endpoint, so none is written by hand. Build
+them with `createActionClient` from `@/platform/actions`:
+
+```ts
+import { z } from 'zod'
+import { publicAction } from '@/platform/actions'
+
+export const sendContactRequest = publicAction({
+  name: 'contact.send',
+  input: z.object({ alumniId: z.uuid(), message: z.string().min(20) }),
+  rateLimit: { limit: 5, windowMs: 60_000 },
+  handler: async ({ input }) => {
+    // call the module, return data
+  },
+})
+```
+
+The client resolves the caller, applies the rate limit, validates the input
+and returns `{ ok: true, data }` or `{ ok: false, error: { code, message } }`.
+Throw `AppError` (or `notFound`, `forbidden`, `conflict`) for expected
+failures. Any other error is logged and returned as `INTERNAL_ERROR`.
+
+`userAction` builds actions for signed-in alumni; see
+[Identity](/docs/modules/identity).

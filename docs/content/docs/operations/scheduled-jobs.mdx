@@ -1,0 +1,22 @@
+---
+title: Scheduled jobs
+description: The nightly jobs declared in vercel.json and how to run them by hand.
+---
+
+Vercel calls each job at the time set in `vercel.json` (UTC). Every job
+checks `Authorization: Bearer <CRON_SECRET>`; without a `CRON_SECRET` of at
+least 16 characters, it refuses to run.
+
+| Route                         | When  | What it does                                         |
+| ----------------------------- | ----- | ---------------------------------------------------- |
+| `/api/cron/identity-sync`     | 03:30 | Refreshes each member's identity from 48ID           |
+| `/api/cron/showcase-sync`     | 03:45 | Refreshes GitHub snapshots older than a day          |
+| `/api/cron/discovery`         | 04:00 | Retries pending events and rebuilds the search index |
+| `/api/cron/contact-retention` | 04:15 | Deletes contact requests older than 12 months        |
+
+Run one by hand with the same header:
+
+```bash
+curl -H "Authorization: Bearer $CRON_SECRET" \
+  http://localhost:3000/api/cron/identity-sync
+```

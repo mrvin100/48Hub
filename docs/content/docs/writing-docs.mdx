@@ -1,0 +1,29 @@
+---
+title: Writing these docs
+description: Where the pages live, how to preview them and when to update them.
+---
+
+The pages are MDX files in `docs/content/docs/`. Each folder has a
+`meta.json` that sets the order of its pages in the sidebar.
+
+## Preview
+
+```bash
+cd docs
+pnpm install
+pnpm dev     # http://localhost:3002
+```
+
+## Add a page
+
+1. Create `docs/content/docs/<folder>/<name>.mdx` with a `title` and a
+   `description` in its front matter.
+2. Add its name to the folder's `meta.json`.
+3. Link other pages with their path, such as `/docs/modules/identity`.
+
+## When to update
+
+Update the pages in the same pull request as the change they describe: a
+new module, table, event, route, environment variable or scheduled job.
+Write for someone who joins the team later and never saw the discussion:
+say what the code does and why, and keep each page short.
