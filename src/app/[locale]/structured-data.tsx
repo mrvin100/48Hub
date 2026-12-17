@@ -1,4 +1,5 @@
 import { siteUrl } from '@/app/_seo/site'
+import { contactEmail } from '@/lib/contact-email'
 
 /** JSON for a script tag, with < escaped so no value can close it. */
 const jsonLd = (value: unknown) =>
@@ -34,7 +35,7 @@ export function StructuredData() {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Support',
-      email: 'mailtoteam48@gmail.com',
+      email: contactEmail(),
       areaServed: 'CM',
       availableLanguage: ['English', 'French'],
     },

@@ -387,7 +387,7 @@
     "back": "Back to {name}’s profile",
     "backShort": "Back to the profile",
     "heading": "Write to {name}",
-    "intro": "Your message goes through 48hub. The alumni’s email is never shown: they decide whether to answer you.",
+    "intro": "Your message goes through 48hub. It lands in the alumni’s 48hub space, and they get an email about it. Their email address is never shown: they decide whether to answer you.",
     "name": "Your name",
     "email": "Your email",
     "organization": "Organization",
@@ -408,7 +408,7 @@
     "send": "Send",
     "sending": "Sending…",
     "sentTitle": "Message sent",
-    "sentBody": "{name} has been notified and will answer you by email if they wish.",
+    "sentBody": "Your message is waiting for {name} in their 48hub space, and an email tells them about it. You do not get a copy: if {name} answers, the reply will reach the email address you gave.",
     "errors": {
       "already_sent": "You already wrote to this alumni this week. Please wait for their answer.",
       "RATE_LIMITED": "Too many messages sent today. Try again tomorrow.",

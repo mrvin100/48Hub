@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { RETENTION_MONTHS } from '@/modules/contact'
 import { localized } from '@/app/_seo/site'
+import { contactEmail } from '@/lib/contact-email'
 
 const SECTIONS = [
   'alumni',
@@ -62,10 +63,10 @@ export default async function PrivacyPage({
         <p className="border-border mt-10 border-t border-dashed pt-6 text-sm">
           {t('contact')}{' '}
           <a
-            href="mailto:mailtoteam48@gmail.com"
+            href={`mailto:${contactEmail()}`}
             className="underline underline-offset-4"
           >
-            mailtoteam48@gmail.com
+            {contactEmail()}
           </a>
         </p>
       </article>

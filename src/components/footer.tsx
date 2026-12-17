@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl'
 import { ArrowUpRight, Mail, MapPin } from 'lucide-react'
 import { Link } from '@/i18n/routing'
 import { NdopBand } from './ndop-band'
+import { contactEmail } from '@/lib/contact-email'
 
 const EXTERNAL = [
   { key: 'kfokam48', href: 'https://kfokam48.org' },
@@ -81,11 +82,11 @@ export function Footer() {
         </p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <a
-            href="mailto:mailtoteam48@gmail.com"
+            href={`mailto:${contactEmail()}`}
             className="hover:text-foreground inline-flex items-center gap-1.5"
           >
             <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-            mailtoteam48@gmail.com
+            {contactEmail()}
           </a>
           <span className="inline-flex items-center gap-1.5">
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
