@@ -70,7 +70,15 @@ export function Footer() {
       </div>
 
       <div className="border-border text-muted-foreground mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-dashed pt-6 font-mono text-[11px]">
-        <p>{t('copyright', { year })}</p>
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span>{t('copyright', { year })}</span>
+          <Link
+            href="/privacy"
+            className="hover:text-foreground underline-offset-4 hover:underline"
+          >
+            {t('privacy')}
+          </Link>
+        </p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <a
             href="mailto:mailtoteam48@gmail.com"

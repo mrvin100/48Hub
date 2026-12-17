@@ -92,7 +92,8 @@
     "pkfokam": "PKFokam Institute",
     "github": "Code source",
     "copyright": "© {year} KFOKAM48",
-    "location": "Tradex Emana, Yaoundé, Cameroun"
+    "location": "Tradex Emana, Yaoundé, Cameroun",
+    "privacy": "Confidentialité"
   },
   "Login": {
     "title": "Connexion",
@@ -381,7 +382,8 @@
       "NOT_FOUND": "Ce profil ne peut pas être contacté.",
       "VALIDATION_ERROR": "Vérifiez les champs : un nom, un email valide et un message d’au moins 20 caractères.",
       "INTERNAL_ERROR": "Le message n’est pas parti. Réessayez dans un instant."
-    }
+    },
+    "privacyLink": "Confidentialité"
   },
   "Report": {
     "title": "Signaler un profil",
@@ -487,5 +489,60 @@
     "light": "thème clair",
     "dark": "thème sombre",
     "switch": "Actuellement {current}. Passer au {next}"
+  },
+  "Privacy": {
+    "eyebrow": "Données personnelles",
+    "title": "Confidentialité",
+    "intro": "Ce que 48hub enregistre, pourquoi, combien de temps, et comment le modifier ou le supprimer.",
+    "updated": "Mise à jour le 17 décembre 2026",
+    "alumni": {
+      "title": "Si vous êtes alumni",
+      "items": [
+        "Votre identité vient de 48ID : nom, matricule, promotion, spécialité et rôles. 48hub ne stocke aucun mot de passe.",
+        "Votre adresse email 48ID est gardée en privé, uniquement pour vous prévenir d’une nouvelle demande de contact. Elle n’est jamais affichée ni transmise à un visiteur.",
+        "Votre profil (titre, présentation, ville, compétences, liens, disponibilité) et vos dépôts GitHub liés sont publics seulement pour les blocs que vous rendez publics.",
+        "Les demandes de contact que vous recevez sont visibles par vous seul."
+      ]
+    },
+    "visitors": {
+      "title": "Si vous écrivez à un alumni",
+      "items": [
+        "Votre nom, votre email, votre organisation et votre message sont transmis à l’alumni, avec votre accord, pour qu’il puisse vous répondre.",
+        "Ils sont supprimés automatiquement {months} mois après l’envoi.",
+        "Pour limiter les abus, votre email et votre adresse IP sont enregistrés sous forme d’empreintes chiffrées, jamais en clair. Si une demande est signalée comme spam, l’empreinte de l’expéditeur est bloquée."
+      ]
+    },
+    "reports": {
+      "title": "Signalements et modération",
+      "items": [
+        "Un signalement garde le motif, les précisions éventuelles et une empreinte chiffrée de son auteur, pas son identité en clair.",
+        "Chaque décision de l’équipe K48 (masquer, rétablir, classer) est enregistrée avec son auteur et sa date."
+      ]
+    },
+    "browser": {
+      "title": "Dans votre navigateur",
+      "items": [
+        "Si vous vous connectez, deux cookies de session sécurisés gardent votre connexion. Ils ne servent à rien d’autre.",
+        "Votre choix de thème clair ou sombre est gardé dans votre navigateur.",
+        "La mesure d’audience de Vercel compte les visites de façon agrégée, sans cookie publicitaire."
+      ]
+    },
+    "providers": {
+      "title": "Prestataires",
+      "items": [
+        "Le site est hébergé par Vercel et la base de données par Neon.",
+        "Les emails de notification sont envoyés par Resend.",
+        "Les dépôts liés sont lus depuis l’API publique de GitHub."
+      ]
+    },
+    "rights": {
+      "title": "Vos droits",
+      "items": [
+        "Vous modifiez ou masquez votre profil à tout moment dans « Mon espace ».",
+        "Une erreur sur votre nom, votre promotion ou votre spécialité se corrige dans 48ID.",
+        "Pour obtenir une copie de vos données ou les faire supprimer, écrivez à l’équipe K48."
+      ]
+    },
+    "contact": "Une question sur vos données ? Écrivez à"
   }
 }

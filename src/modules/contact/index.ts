@@ -25,3 +25,5 @@ export {
   reportRequestAsSpam,
   sendContact,
 } from './internal/actions/contact'
+export { RETENTION_MONTHS } from './internal/domain/retention'
+export { runContactRetention } from './internal/cron-route'

@@ -226,7 +226,12 @@ export function ContactForm({
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-muted-foreground text-xs">{t('privacy')}</p>
+        <p className="text-muted-foreground text-xs">
+          {t('privacy')}{' '}
+          <Link href="/privacy" className="underline underline-offset-4">
+            {t('privacyLink')}
+          </Link>
+        </p>
         <Button
           type="submit"
           disabled={pending || !form.consent}

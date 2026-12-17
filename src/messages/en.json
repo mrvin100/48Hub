@@ -92,7 +92,8 @@
     "pkfokam": "PKFokam Institute",
     "github": "Source code",
     "copyright": "© {year} KFOKAM48",
-    "location": "Tradex Emana, Yaounde, Cameroon"
+    "location": "Tradex Emana, Yaounde, Cameroon",
+    "privacy": "Privacy"
   },
   "Login": {
     "title": "Sign in",
@@ -381,7 +382,8 @@
       "NOT_FOUND": "This profile cannot be contacted.",
       "VALIDATION_ERROR": "Check the fields: a name, a valid email and a message of at least 20 characters.",
       "INTERNAL_ERROR": "The message was not sent. Try again in a moment."
-    }
+    },
+    "privacyLink": "Privacy"
   },
   "Report": {
     "title": "Report a profile",
@@ -487,5 +489,60 @@
     "light": "light theme",
     "dark": "dark theme",
     "switch": "Currently {current}. Switch to {next}"
+  },
+  "Privacy": {
+    "eyebrow": "Personal data",
+    "title": "Privacy",
+    "intro": "What 48hub stores, why, for how long, and how to change or delete it.",
+    "updated": "Updated on December 17, 2026",
+    "alumni": {
+      "title": "If you are an alumni",
+      "items": [
+        "Your identity comes from 48ID: name, matricule, cohort, specialization and roles. 48hub stores no password.",
+        "Your 48ID email is kept private, only to tell you about a new contact request. It is never shown or given to a visitor.",
+        "Your profile (headline, bio, city, skills, links, availability) and linked GitHub repositories are public only for the blocks you make public.",
+        "The contact requests you receive are visible to you alone."
+      ]
+    },
+    "visitors": {
+      "title": "If you write to an alumni",
+      "items": [
+        "Your name, email, organization and message are passed to the alumni, with your consent, so they can answer you.",
+        "They are deleted automatically {months} months after they are sent.",
+        "To limit abuse, your email and IP address are stored as keyed hashes, never as such. If a request is reported as spam, the sender's hash is blocked."
+      ]
+    },
+    "reports": {
+      "title": "Reports and moderation",
+      "items": [
+        "A report keeps its reason, any details and a keyed hash of its author, not their identity as such.",
+        "Each decision of the K48 team (hide, restore, dismiss) is logged with its author and date."
+      ]
+    },
+    "browser": {
+      "title": "In your browser",
+      "items": [
+        "If you sign in, two secure session cookies keep you signed in. They are used for nothing else.",
+        "Your light or dark theme choice is kept in your browser.",
+        "Vercel's audience measurement counts visits in aggregate, without advertising cookies."
+      ]
+    },
+    "providers": {
+      "title": "Providers",
+      "items": [
+        "The site is hosted by Vercel and the database by Neon.",
+        "Notification emails are sent by Resend.",
+        "Linked repositories are read from GitHub's public API."
+      ]
+    },
+    "rights": {
+      "title": "Your rights",
+      "items": [
+        "You change or hide your profile at any time in \"My space\".",
+        "A mistake in your name, cohort or specialization is corrected in 48ID.",
+        "To get a copy of your data or have it deleted, write to the K48 team."
+      ]
+    },
+    "contact": "A question about your data? Write to"
   }
 }
