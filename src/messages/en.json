@@ -480,5 +480,11 @@
     "reference": "Reference: {digest}",
     "retry": "Try again",
     "home": "Home"
+  },
+  "Theme": {
+    "system": "device theme",
+    "light": "light theme",
+    "dark": "dark theme",
+    "switch": "Currently {current}. Switch to {next}"
   }
 }

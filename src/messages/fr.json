@@ -480,5 +480,11 @@
     "reference": "Référence : {digest}",
     "retry": "Réessayer",
     "home": "Accueil"
+  },
+  "Theme": {
+    "system": "thème de l’appareil",
+    "light": "thème clair",
+    "dark": "thème sombre",
+    "switch": "Actuellement {current}. Passer au {next}"
   }
 }
