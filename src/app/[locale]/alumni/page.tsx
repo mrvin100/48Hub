@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { sharePreview } from '@/app/_seo/site'
 import { MapPin } from 'lucide-react'
 import {
   PAGE_SIZE,
@@ -22,6 +23,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t('metaTitle'),
     description: t('metaDescription'),
+    ...sharePreview(
+      await getLocale(),
+      '/alumni',
+      t('metaTitle'),
+      t('metaDescription')
+    ),
     alternates: {
       canonical: '/alumni',
       languages: { en: '/alumni', fr: '/fr/alumni' },

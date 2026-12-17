@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { sharePreview } from '@/app/_seo/site'
 import {
   OTHER_REGION,
   getDiscoveryStats,
@@ -20,6 +21,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t('universeMetaTitle'),
     description: t('metaDescription'),
+    ...sharePreview(
+      await getLocale(),
+      '/universe',
+      t('universeMetaTitle'),
+      t('metaDescription')
+    ),
     alternates: {
       canonical: '/universe',
       languages: { en: '/universe', fr: '/fr/universe' },

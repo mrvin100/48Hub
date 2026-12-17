@@ -13,6 +13,37 @@ export const localized = (path: string) => ({
   fr: path === '/' ? '/fr' : `/fr${path}`,
 })
 
+/**
+ * Link preview of a public page (Open Graph and X cards): its own title,
+ * description and localized address, with the site image. A page that sets
+ * openGraph replaces the layout's, so the site name and image are repeated.
+ */
+export function sharePreview(
+  locale: string,
+  path: string,
+  title: string,
+  description: string
+) {
+  const image = `/${locale}/opengraph-image`
+  return {
+    openGraph: {
+      type: 'website' as const,
+      siteName: '48hub',
+      locale: locale === 'fr' ? 'fr_FR' : 'en_US',
+      title,
+      description,
+      url: locale === 'fr' ? localized(path).fr : path,
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image' as const,
+      title,
+      description,
+      images: [image],
+    },
+  }
+}
+
 const PUBLIC_PAGES = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },
   { path: '/alumni', priority: 0.9, changeFrequency: 'daily' },
