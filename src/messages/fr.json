@@ -387,7 +387,7 @@
     "back": "Retour au profil de {name}",
     "backShort": "Retour au profil",
     "heading": "Écrire à {name}",
-    "intro": "Votre message passe par 48hub. L’adresse email de l’alumni n’est jamais affichée : c’est lui ou elle qui décide de vous répondre.",
+    "intro": "Votre message passe par 48hub. Il arrive dans l’espace 48hub de l’alumni, qui en est prévenu·e par email. Son adresse email n’est jamais affichée : c’est lui ou elle qui décide de vous répondre.",
     "name": "Votre nom",
     "email": "Votre email",
     "organization": "Organisation",
@@ -408,7 +408,7 @@
     "send": "Envoyer",
     "sending": "Envoi…",
     "sentTitle": "Message envoyé",
-    "sentBody": "{name} est prévenu·e et vous répondra directement par email s’il ou elle le souhaite.",
+    "sentBody": "Votre message attend {name} dans son espace 48hub, et un email l’en prévient. Vous ne recevez pas de copie : si {name} vous répond, la réponse arrivera à l’adresse email que vous avez indiquée.",
     "errors": {
       "already_sent": "Vous avez déjà écrit à cet alumni cette semaine. Merci d’attendre sa réponse.",
       "RATE_LIMITED": "Trop de messages envoyés aujourd’hui. Réessayez demain.",
