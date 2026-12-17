@@ -1,16 +1,16 @@
 # Local Postgres for 48hub development. 48ID's own compose file already uses
-# port 5433, so this one listens on 5434. The credentials are for local use
-# only; override them with HUB48_DB_* variables if you like.
+# port 5433, so this one listens on 5434. The database has no password: it
+# only listens on this machine and only holds local test data.
 services:
   db:
     image: postgres:17
     container_name: 48hub-db
     environment:
-      POSTGRES_DB: ${HUB48_DB_NAME:-hub48}
-      POSTGRES_USER: ${HUB48_DB_USER:-hub48}
-      POSTGRES_PASSWORD: ${HUB48_DB_PASSWORD:-hub48}
+      POSTGRES_DB: hub48
+      POSTGRES_USER: hub48
+      POSTGRES_HOST_AUTH_METHOD: trust
     ports:
-      - '5434:5432'
+      - '127.0.0.1:5434:5432'
     volumes:
       - hub48_pgdata:/var/lib/postgresql/data
     healthcheck:
