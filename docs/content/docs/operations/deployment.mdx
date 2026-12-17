@@ -22,6 +22,13 @@ description: Deploy 48hub on Vercel with a Neon database, and this site next to 
 
 6. In 48ID, create an API key for 48hub and set it as
    `FORTYEIGHT_ID_API_KEY`, so the nightly identity sync can run.
+7. Register 48hub as an OpenID Connect client of 48ID: generate a secret
+   (`openssl rand -base64 32`), set it on both sides
+   (`OIDC_HUB_CLIENT_SECRET` in 48ID, `FORTYEIGHT_ID_CLIENT_SECRET` here),
+   use the same client id (`OIDC_HUB_CLIENT_ID`, `FORTYEIGHT_ID_CLIENT_ID`),
+   and set `OIDC_HUB_REDIRECT_URIS=https://<your-domain>/api/auth/callback`
+   and `OIDC_HUB_POST_LOGOUT_REDIRECT_URIS=https://<your-domain>/` in
+   48ID.
 
 ## This documentation site
 

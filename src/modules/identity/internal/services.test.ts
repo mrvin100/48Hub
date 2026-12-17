@@ -1,12 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { FortyEightIdClient, LoginResult } from './fortyeight-id/client'
+import type { FortyEightIdClient, TokenPair } from './fortyeight-id/client'
 import type { TokenCheck } from './tokens'
 import * as members from './data/members'
-import {
-  actorFromToken,
-  signInWithPassword,
-  syncStaleMembers,
-} from './services'
+import { actorFromToken, completeSignIn, syncStaleMembers } from './services'
 
 vi.mock('./data/members', () => ({
   upsertMemberOnSignIn: vi.fn(),
@@ -15,21 +11,20 @@ vi.mock('./data/members', () => ({
   updateMemberFromSync: vi.fn(),
 }))
 
-const login: LoginResult = {
+const tokens: TokenPair = {
   accessToken: 'access',
   refreshToken: 'refresh',
   expiresIn: 900,
-  requiresPasswordChange: false,
-  user: {
-    id: 'u-1',
-    matricule: 'K48-B1-12',
-    name: 'Ada Ndiaye',
-    email: null,
-    roles: ['STUDENT'],
-    batch: 'B1',
-    specialization: null,
-    status: 'ACTIVE',
-  },
+  idToken: 'id',
+}
+
+const idClaims = {
+  userId: 'u-1',
+  matricule: 'K48-B1-12',
+  name: 'Ada Ndiaye',
+  email: 'ada@k48.io',
+  batch: 'B1',
+  specialization: 'Web',
 }
 
 const validCheck: TokenCheck = {
@@ -46,9 +41,9 @@ const validCheck: TokenCheck = {
 
 function client(overrides: Partial<FortyEightIdClient> = {}) {
   return {
-    login: vi.fn(async () => login),
+    exchangeCode: vi.fn(async () => tokens),
     refresh: vi.fn(),
-    logout: vi.fn(async () => undefined),
+    revoke: vi.fn(async () => undefined),
     identity: vi.fn(),
     status: vi.fn(),
     ...overrides,
@@ -57,48 +52,85 @@ function client(overrides: Partial<FortyEightIdClient> = {}) {
 
 beforeEach(() => vi.clearAllMocks())
 
-describe('signInWithPassword', () => {
-  it('verifies the token, saves the member and returns the tokens', async () => {
+const callback = {
+  code: 'code',
+  codeVerifier: 'verifier',
+  redirectUri: 'https://hub.k48.test/api/auth/callback',
+  nonce: 'nonce',
+}
+
+describe('completeSignIn', () => {
+  it('checks both tokens, saves the member and returns the tokens', async () => {
     const saveMember = vi.fn(async () => undefined)
-    const outcome = await signInWithPassword(
-      { client: client(), verify: async () => validCheck, saveMember },
-      { matricule: 'K48-B1-12', password: 'pw' }
+    const verifyIdToken = vi.fn(async () => idClaims)
+
+    const outcome = await completeSignIn(
+      {
+        client: client(),
+        verify: async () => validCheck,
+        verifyIdToken,
+        saveMember,
+      },
+      callback
     )
 
-    expect(outcome).toMatchObject({
-      kind: 'signed-in',
-      member: { userId: 'u-1' },
+    expect(verifyIdToken).toHaveBeenCalledWith('id', 'nonce')
+    expect(outcome).toMatchObject({ tokens, member: { userId: 'u-1' } })
+    expect(saveMember).toHaveBeenCalledWith({
+      userId: 'u-1',
+      matricule: 'K48-B1-12',
+      name: 'Ada Ndiaye',
+      email: 'ada@k48.io',
+      batch: 'B1',
+      specialization: 'Web',
+      status: 'ACTIVE',
+      roles: ['STUDENT'],
     })
-    expect(saveMember).toHaveBeenCalledWith(
-      expect.objectContaining({ userId: 'u-1', roles: ['STUDENT'] })
-    )
   })
 
-  it('opens no session when 48ID asks for a password change', async () => {
-    const fortyEightId = client({
-      login: vi.fn(async () => ({ ...login, requiresPasswordChange: true })),
-    })
+  it('refuses an ID token that does not answer this sign-in', async () => {
+    const fortyEightId = client()
     const saveMember = vi.fn()
 
-    const outcome = await signInWithPassword(
-      { client: fortyEightId, verify: async () => validCheck, saveMember },
-      { matricule: 'K48-B1-12', password: 'pw' }
-    )
-
-    expect(outcome).toEqual({ kind: 'password-change-required' })
-    expect(fortyEightId.logout).toHaveBeenCalledWith('refresh')
+    await expect(
+      completeSignIn(
+        {
+          client: fortyEightId,
+          verify: async () => validCheck,
+          verifyIdToken: async () => null,
+          saveMember,
+        },
+        callback
+      )
+    ).rejects.toMatchObject({ code: 'IDENTITY_UNAVAILABLE' })
+    expect(fortyEightId.revoke).toHaveBeenCalledWith('refresh')
     expect(saveMember).not.toHaveBeenCalled()
   })
 
-  it('refuses a token that does not verify', async () => {
+  it('refuses tokens issued for two different people', async () => {
     await expect(
-      signInWithPassword(
+      completeSignIn(
+        {
+          client: client(),
+          verify: async () => validCheck,
+          verifyIdToken: async () => ({ ...idClaims, userId: 'u-2' }),
+          saveMember: vi.fn(),
+        },
+        callback
+      )
+    ).rejects.toMatchObject({ code: 'IDENTITY_UNAVAILABLE' })
+  })
+
+  it('refuses an access token that does not verify', async () => {
+    await expect(
+      completeSignIn(
         {
           client: client(),
           verify: async () => ({ valid: false, reason: 'invalid' }),
+          verifyIdToken: async () => idClaims,
           saveMember: vi.fn(),
         },
-        { matricule: 'K48-B1-12', password: 'pw' }
+        callback
       )
     ).rejects.toMatchObject({ code: 'IDENTITY_UNAVAILABLE' })
   })

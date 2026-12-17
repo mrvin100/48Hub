@@ -11,9 +11,11 @@ import {
 
 /**
  * Runs in the proxy, before any page renders. When the access token is
- * missing or expired and a refresh token is present, it asks 48ID for a new
- * pair, sends the new cookies to the browser, and passes them to the page
- * being rendered so it sees the alumni as signed in.
+ * missing or expired and a refresh token is present, it asks 48ID's token
+ * endpoint for new tokens, sends the new cookies to the browser, and passes
+ * them to the page being rendered so it sees the alumni as signed in. A
+ * refresh token from before the OpenID Connect sign-in is refused by 48ID,
+ * which simply signs that browser out.
  */
 export async function refreshSessionInProxy(
   request: NextRequest,
@@ -39,6 +41,7 @@ export async function refreshSessionInProxy(
     forwardRequestCookies(request, response, {
       [names.access]: tokens.accessToken,
       [names.refresh]: tokens.refreshToken,
+      ...(tokens.idToken && { [names.idToken]: tokens.idToken }),
     })
   } catch {
     clearSessionCookies(response.cookies, config.secureCookies)

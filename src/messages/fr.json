@@ -97,28 +97,15 @@
   },
   "Login": {
     "title": "Connexion",
-    "subtitle": "Connectez-vous avec votre compte 48ID.",
-    "matricule": "Matricule",
-    "matriculePlaceholder": "K48-B1-12",
-    "matriculeHint": "Le matricule de votre compte 48ID.",
-    "password": "Mot de passe",
-    "passwordPlaceholder": "Votre mot de passe 48ID",
-    "submit": "Se connecter",
-    "submitting": "Connexion…",
-    "forgotPassword": "Mot de passe oublié ?",
-    "reset": "Le réinitialiser sur 48ID",
-    "backToHome": "← Retour à l'accueil",
+    "subtitle": "Utilisez votre compte 48ID, le compte unique K48 des apprenants et alumni.",
+    "continue": "Continuer avec 48ID",
+    "howItWorks": "Vous saisissez votre matricule et votre mot de passe sur la page de 48ID, puis vous revenez ici. 48hub ne voit jamais votre mot de passe.",
     "platformNote": "Identité vérifiée par 48ID",
-    "passwordChange": "48ID vous demande de changer votre mot de passe avant votre première connexion. Changez-le sur 48ID, puis revenez vous connecter ici.",
-    "openPortal": "Ouvrir 48ID",
     "errors": {
-      "INVALID_CREDENTIALS": "Matricule ou mot de passe incorrect.",
-      "ACCOUNT_SUSPENDED": "Ce compte 48ID est suspendu. Contactez l'équipe K48.",
-      "ACCOUNT_LOCKED": "Trop d'essais : ce compte est bloqué quelques minutes. Réessayez plus tard.",
-      "RATE_LIMITED": "Trop d'essais. Attendez une minute avant de réessayer.",
-      "IDENTITY_UNAVAILABLE": "48ID ne répond pas pour le moment. Réessayez dans quelques minutes.",
-      "VALIDATION_ERROR": "Renseignez votre matricule et votre mot de passe.",
-      "INTERNAL_ERROR": "Une erreur est survenue. Réessayez."
+      "cancelled": "La connexion a été annulée sur 48ID. Vous pouvez réessayer.",
+      "expired": "Cette connexion a pris trop de temps ou a été ouverte dans un autre onglet. Recommencez.",
+      "unavailable": "48ID ne répond pas pour le moment. Réessayez dans quelques minutes.",
+      "not-configured": "La connexion n'est pas encore disponible sur ce site. Contactez l'équipe K48."
     }
   },
   "LanguageSwitcher": {
@@ -569,7 +556,7 @@
     "browser": {
       "title": "Dans votre navigateur",
       "items": [
-        "Si vous vous connectez, deux cookies de session sécurisés gardent votre connexion. Ils ne servent à rien d’autre.",
+        "Si vous vous connectez, des cookies de session sécurisés gardent votre connexion avec 48ID, plus un cookie de quelques minutes pendant la connexion. Ils ne servent à rien d’autre.",
         "Votre choix de thème clair ou sombre est gardé dans votre navigateur.",
         "La mesure d’audience de Vercel compte les visites de façon agrégée, sans cookie publicitaire."
       ]

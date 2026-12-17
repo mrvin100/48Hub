@@ -12,7 +12,6 @@ export interface CookieWriter {
       maxAge: number
     }
   ): unknown
-  delete(name: string): unknown
 }
 
 export interface CookieReader {
@@ -28,11 +27,28 @@ export function cookieNames(secure: boolean) {
   return {
     access: `${prefix}48hub-access`,
     refresh: `${prefix}48hub-refresh`,
+    idToken: `${prefix}48hub-id`,
+    pendingSignIn: `${prefix}48hub-sign-in`,
   }
 }
 
 /** 48ID keeps refresh tokens for 7 days. */
 const REFRESH_MAX_AGE = 7 * 24 * 60 * 60
+
+/**
+ * Removes a cookie by setting it again, empty and already expired, with the
+ * same attributes. A plain delete leaves out Secure, and browsers then
+ * ignore it for a __Host- cookie, which would keep the session alive.
+ */
+function expire(store: CookieWriter, name: string, secure: boolean) {
+  store.set(name, '', {
+    httpOnly: true,
+    secure,
+    sameSite: 'lax',
+    path: '/',
+    maxAge: 0,
+  })
+}
 
 export function writeSessionCookies(
   store: CookieWriter,
@@ -54,12 +70,47 @@ export function writeSessionCookies(
     ...base,
     maxAge: REFRESH_MAX_AGE,
   })
+  // 48ID returns a new ID token with each refresh; sign-out needs the latest.
+  if (tokens.idToken) {
+    store.set(names.idToken, tokens.idToken, {
+      ...base,
+      maxAge: REFRESH_MAX_AGE,
+    })
+  }
+}
+
+/** A sign-in started on 48hub has ten minutes to come back to the callback. */
+const PENDING_SIGN_IN_MAX_AGE = 10 * 60
+
+export function writePendingSignIn(
+  store: CookieWriter,
+  value: string,
+  secure: boolean
+) {
+  store.set(cookieNames(secure).pendingSignIn, value, {
+    httpOnly: true,
+    secure,
+    sameSite: 'lax',
+    path: '/',
+    maxAge: PENDING_SIGN_IN_MAX_AGE,
+  })
+}
+
+export function takePendingSignIn(
+  store: CookieReader & CookieWriter,
+  secure: boolean
+): string | undefined {
+  const name = cookieNames(secure).pendingSignIn
+  const value = store.get(name)?.value
+  if (value !== undefined) expire(store, name, secure)
+  return value
 }
 
 export function clearSessionCookies(store: CookieWriter, secure: boolean) {
   const names = cookieNames(secure)
-  store.delete(names.access)
-  store.delete(names.refresh)
+  expire(store, names.access, secure)
+  expire(store, names.refresh, secure)
+  expire(store, names.idToken, secure)
 }
 
 export function readSessionCookies(store: CookieReader, secure: boolean) {
@@ -67,5 +118,6 @@ export function readSessionCookies(store: CookieReader, secure: boolean) {
   return {
     accessToken: store.get(names.access)?.value,
     refreshToken: store.get(names.refresh)?.value,
+    idToken: store.get(names.idToken)?.value,
   }
 }

@@ -76,3 +76,56 @@ export async function verifyAccessToken(
     return { valid: false, reason: 'invalid' }
   }
 }
+
+export interface IdTokenClaims {
+  userId: string
+  matricule: string
+  name: string
+  email: string | null
+  batch: string | null
+  specialization: string | null
+}
+
+const text = (value: unknown) =>
+  typeof value === 'string' && value ? value : null
+
+/**
+ * Verifies the ID token 48ID returns at sign-in: signature, issuer, that it
+ * was issued to 48hub, and that it answers this sign-in (nonce). Returns
+ * null when any of these fails.
+ */
+export async function verifyIdToken(
+  token: string,
+  options: {
+    keys: JWTVerifyGetKey
+    issuer: string
+    audience: string
+    nonce: string
+  }
+): Promise<IdTokenClaims | null> {
+  try {
+    const { payload } = await jwtVerify(token, options.keys, {
+      issuer: options.issuer,
+      audience: options.audience,
+      algorithms: ['RS256'],
+      clockTolerance: 5,
+    })
+    if (
+      payload.nonce !== options.nonce ||
+      typeof payload.sub !== 'string' ||
+      typeof payload.matricule !== 'string'
+    ) {
+      return null
+    }
+    return {
+      userId: payload.sub,
+      matricule: payload.matricule,
+      name: text(payload.name) ?? '',
+      email: text(payload.email),
+      batch: text(payload.batch),
+      specialization: text(payload.specialization),
+    }
+  } catch {
+    return null
+  }
+}

@@ -22,13 +22,15 @@ pnpm db:migrate               # create the tables
 pnpm dev                      # http://localhost:3000
 ```
 
-Sign in with a 48ID matricule and password. Only accounts with the 48ID
-`STUDENT` role get a profile.
+Sign in with 48ID: the 48ID server must run with 48hub registered as an
+OpenID Connect client (`OIDC_HUB_*` in 48ID, with the same client id and
+secret as here, and this site's `/api/auth/callback` as redirect URI). Only
+accounts with the 48ID `STUDENT` role get a profile.
 
 | Path     | What it shows                                   |
 | -------- | ----------------------------------------------- |
 | `/`      | Landing page                                    |
-| `/login` | Sign-in with a 48ID matricule and password      |
+| `/login` | Sign-in, which continues on the 48ID page       |
 | `/me`    | The signed-in alumni's space (sign-in required) |
 
 French pages live under `/fr`.
@@ -37,19 +39,22 @@ French pages live under `/fr`.
 
 `.env.template` lists every variable with comments.
 
-| Variable                      | Needed for                                                                   |
-| ----------------------------- | ---------------------------------------------------------------------------- |
-| `DATABASE_URL`                | Everything: the local Postgres by default, or a Neon connection string       |
-| `NEXT_PUBLIC_SITE_URL`        | Metadata, sitemap and robots                                                 |
-| `NEXT_PUBLIC_CONTACT_EMAIL`   | Contact address in the footer, privacy page and structured data              |
-| `FORTYEIGHT_ID_URL`           | Sign-in: base URL of 48ID, without `/api/v1`                                 |
-| `FORTYEIGHT_ID_ISSUER`        | Optional: token issuer, defaults to `FORTYEIGHT_ID_URL`                      |
-| `FORTYEIGHT_ID_PORTAL_URL`    | Links to the 48ID portal, where alumni change or reset their password        |
-| `FORTYEIGHT_ID_API_KEY`       | The nightly identity sync (create the key in 48ID)                           |
-| `CRON_SECRET`                 | The `/api/cron/*` jobs, at least 16 characters                               |
-| `GITHUB_TOKEN`                | Optional: raises GitHub's rate limit for the showcase sync                   |
-| `RESEND_API_KEY`, `MAIL_FROM` | Optional: email notifications of contact requests; without them, logged only |
-| `ABUSE_HASH_SECRET`           | Optional: keyed hashes against abuse; falls back to `CRON_SECRET`            |
+| Variable                      | Needed for                                                                          |
+| ----------------------------- | ----------------------------------------------------------------------------------- |
+| `DATABASE_URL`                | Everything: the local Postgres by default, or a Neon connection string              |
+| `NEXT_PUBLIC_SITE_URL`        | Metadata, sitemap and robots                                                        |
+| `NEXT_PUBLIC_CONTACT_EMAIL`   | Contact address in the footer, privacy page and structured data                     |
+| `FORTYEIGHT_ID_URL`           | Sign-in: base URL of 48ID, without `/api/v1`                                        |
+| `FORTYEIGHT_ID_ISSUER`        | Optional: token issuer, defaults to `FORTYEIGHT_ID_URL`                             |
+| `FORTYEIGHT_ID_CLIENT_ID`     | Sign-in: 48hub's OpenID Connect client id in 48ID                                   |
+| `FORTYEIGHT_ID_CLIENT_SECRET` | Sign-in: its client secret (server-side only)                                       |
+| `FORTYEIGHT_ID_REDIRECT_URI`  | Optional: callback registered in 48ID, defaults to this site's `/api/auth/callback` |
+| `FORTYEIGHT_ID_PORTAL_URL`    | Links to the 48ID portal, where alumni change or reset their password               |
+| `FORTYEIGHT_ID_API_KEY`       | The nightly identity sync (create the key in 48ID)                                  |
+| `CRON_SECRET`                 | The `/api/cron/*` jobs, at least 16 characters                                      |
+| `GITHUB_TOKEN`                | Optional: raises GitHub's rate limit for the showcase sync                          |
+| `RESEND_API_KEY`, `MAIL_FROM` | Optional: email notifications of contact requests; without them, logged only        |
+| `ABUSE_HASH_SECRET`           | Optional: keyed hashes against abuse; falls back to `CRON_SECRET`                   |
 
 ## Commands
 

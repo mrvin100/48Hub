@@ -1,8 +1,8 @@
 import { getTranslations } from 'next-intl/server'
-import { getCurrentActor, identityPortalUrl } from '@/modules/identity'
+import { AlertCircle, ArrowRight, ShieldCheck } from 'lucide-react'
+import { getCurrentActor } from '@/modules/identity'
+import { buttonVariants } from '@/components/ui/button'
 import { redirect } from '@/i18n/routing'
-import { signInToHub } from './actions'
-import { SignInForm } from './sign-in-form'
 
 /** Only local paths are accepted after sign-in, never another site. */
 function safeNext(value: string | string[] | undefined): string {
@@ -10,12 +10,30 @@ function safeNext(value: string | string[] | undefined): string {
   return next && next.startsWith('/') && !next.startsWith('//') ? next : '/me'
 }
 
+const FAILURES = [
+  'cancelled',
+  'expired',
+  'unavailable',
+  'not-configured',
+] as const
+type Failure = (typeof FAILURES)[number]
+
+function failureOf(value: string | string[] | undefined): Failure | null {
+  const error = Array.isArray(value) ? value[0] : value
+  return (FAILURES as readonly string[]).includes(error ?? '')
+    ? (error as Failure)
+    : null
+}
+
 export default async function LoginPage({
   params,
   searchParams,
 }: {
   params: Promise<{ locale: string }>
-  searchParams: Promise<{ next?: string | string[] }>
+  searchParams: Promise<{
+    next?: string | string[]
+    error?: string | string[]
+  }>
 }) {
   const [{ locale }, query] = await Promise.all([params, searchParams])
   const next = safeNext(query.next)
@@ -23,7 +41,8 @@ export default async function LoginPage({
     redirect({ href: next, locale })
   }
   const t = await getTranslations('Login')
-  const portalUrl = identityPortalUrl()
+  const failure = failureOf(query.error)
+  const signInHref = `/api/auth/sign-in?${new URLSearchParams({ next, locale })}`
 
   return (
     <main
@@ -36,7 +55,36 @@ export default async function LoginPage({
             <h1 className="text-3xl font-bold">{t('title')}</h1>
             <p className="text-muted-foreground">{t('subtitle')}</p>
           </div>
-          <SignInForm next={next} portalUrl={portalUrl} signIn={signInToHub} />
+
+          {failure && (
+            <div
+              role="alert"
+              className="border-destructive/50 bg-destructive/10 flex items-center gap-3 rounded-lg border p-4"
+            >
+              <AlertCircle className="text-destructive h-5 w-5 flex-shrink-0" />
+              <p className="text-destructive text-sm">
+                {t(`errors.${failure}`)}
+              </p>
+            </div>
+          )}
+
+          <div className="space-y-4">
+            {/* A plain link: the browser leaves 48hub for the 48ID page. */}
+            <a
+              href={signInHref}
+              className={buttonVariants({ size: 'lg', className: 'w-full' })}
+            >
+              {t('continue')}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <p className="text-muted-foreground flex items-start gap-2 text-sm">
+              <ShieldCheck
+                className="mt-0.5 h-4 w-4 flex-shrink-0"
+                aria-hidden="true"
+              />
+              {t('howItWorks')}
+            </p>
+          </div>
         </div>
         <div className="border-border/50 mt-12 border-t pt-6">
           <p className="text-muted-foreground text-center text-xs">

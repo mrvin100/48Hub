@@ -1,9 +1,9 @@
 /**
  * identity module.
  *
- * Sign-in through 48ID (BFF session in httpOnly cookies), verification of
- * 48ID tokens with its public keys, a local copy of each member's identity,
- * and roles that only exist in 48hub.
+ * Sign-in with 48ID over OpenID Connect (BFF session in httpOnly cookies),
+ * verification of 48ID tokens with its public keys, a local copy of each
+ * member's identity, and roles that only exist in 48hub.
  *
  * This file is the only entry point of the module: code outside
  * src/modules/identity imports from here, never from its internal folder.
@@ -26,7 +26,11 @@ export {
 export { refreshSessionInProxy } from './internal/session/proxy'
 export { requireActor, requireModerator } from './internal/guards'
 export { userAction } from './internal/user-action'
-export { signIn, type SignInResult } from './internal/actions/sign-in'
+export {
+  beginSignIn,
+  finishSignIn,
+  type SignInFailure,
+} from './internal/sign-in-flow'
 export { signOut } from './internal/actions/sign-out'
 export { runIdentitySync } from './internal/sync-route'
 export { identityPortalUrl } from './internal/portal'
