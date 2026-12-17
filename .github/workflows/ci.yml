@@ -92,7 +92,9 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20.x
+          # fumadocs-mdx loads source.config.ts with module.registerHooks,
+          # which Node adds in 22.15.
+          node-version: 22.x
           cache: 'pnpm'
           cache-dependency-path: docs/pnpm-lock.yaml
 
