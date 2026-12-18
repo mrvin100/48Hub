@@ -208,3 +208,39 @@
 .ndop-drift {
   animation: ndop-drift 18s linear infinite;
 }
+
+/* "Sign in with 48ID" button: a lime sheen that crosses it, and a pulse on
+   the 48ID mark while the sign-in window is open. */
+.sign-in-48id-sheen {
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(198, 244, 50, 0.28) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  animation: sign-in-48id-sheen 3.2s ease-in-out infinite;
+}
+.sign-in-48id-pulse {
+  animation: sign-in-48id-pulse 1.2s ease-in-out infinite;
+}
+@keyframes sign-in-48id-sheen {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@keyframes sign-in-48id-pulse {
+  50% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sign-in-48id-sheen,
+  .sign-in-48id-pulse {
+    animation: none;
+  }
+}

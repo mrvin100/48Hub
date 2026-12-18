@@ -29,8 +29,15 @@ export type SignInFinish =
       member: SignedIn['member']
       next: string
       locale: string
+      popup: boolean
     }
-  | { ok: false; reason: SignInFailure; locale: string | null }
+  | {
+      ok: false
+      reason: SignInFailure
+      locale: string | null
+      /** Null when the sign-in can no longer be matched to how it started. */
+      popup: boolean | null
+    }
 
 /** The callback 48ID sends people back to, as registered in 48ID. */
 export function redirectUriFor(oidc: OidcSettings, origin: string): string {
@@ -45,6 +52,7 @@ export async function beginSignIn(input: {
   origin: string
   next: string | null
   locale: string
+  popup?: boolean
 }): Promise<SignInStart> {
   const config = identityConfig()
   if (!config.oidc) {
@@ -53,7 +61,11 @@ export async function beginSignIn(input: {
     )
     return { ok: false, reason: 'not-configured' }
   }
-  const pending = newPendingSignIn(input.next ?? '/me', input.locale)
+  const pending = newPendingSignIn(
+    input.next ?? '/me',
+    input.locale,
+    input.popup === true
+  )
   writePendingSignIn(
     await cookies(),
     encodePendingSignIn(pending),
@@ -86,11 +98,12 @@ export async function finishSignIn(input: {
       ok: false,
       reason: 'not-configured',
       locale: pending?.locale ?? null,
+      popup: pending ? pending.popup === true : null,
     }
   }
   if (!pending) {
     // Started more than ten minutes ago, or in another browser.
-    return { ok: false, reason: 'expired', locale: null }
+    return { ok: false, reason: 'expired', locale: null, popup: null }
   }
 
   const error = input.params.get('error')
@@ -99,11 +112,17 @@ export async function finishSignIn(input: {
       ok: false,
       reason: error === 'access_denied' ? 'cancelled' : 'unavailable',
       locale: pending.locale,
+      popup: pending.popup === true,
     }
   }
   const code = input.params.get('code')
   if (!code || input.params.get('state') !== pending.state) {
-    return { ok: false, reason: 'expired', locale: pending.locale }
+    return {
+      ok: false,
+      reason: 'expired',
+      locale: pending.locale,
+      popup: pending.popup === true,
+    }
   }
 
   try {
@@ -119,15 +138,26 @@ export async function finishSignIn(input: {
       member: signedIn.member,
       next: pending.next,
       locale: pending.locale,
+      popup: pending.popup === true,
     }
   } catch (cause) {
     if (
       cause instanceof AppError &&
       cause.code === IDENTITY_ERRORS.SIGN_IN_EXPIRED
     ) {
-      return { ok: false, reason: 'expired', locale: pending.locale }
+      return {
+        ok: false,
+        reason: 'expired',
+        locale: pending.locale,
+        popup: pending.popup === true,
+      }
     }
     console.error('[identity] sign-in could not be finished', cause)
-    return { ok: false, reason: 'unavailable', locale: pending.locale }
+    return {
+      ok: false,
+      reason: 'unavailable',
+      locale: pending.locale,
+      popup: pending.popup === true,
+    }
   }
 }

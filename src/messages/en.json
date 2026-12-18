@@ -98,15 +98,17 @@
   "Login": {
     "title": "Sign in",
     "subtitle": "Use your 48ID account, the single K48 account for learners and alumni.",
-    "continue": "Continue with 48ID",
-    "howItWorks": "You type your matricule and password on the 48ID page, then come back here. 48hub never sees your password.",
+    "continue": "Sign in with 48ID",
+    "howItWorks": "A 48ID window opens: you type your matricule and password there, it closes and you carry on here. 48hub never sees your password.",
     "platformNote": "Identity verified by 48ID",
     "errors": {
       "cancelled": "The sign-in was cancelled on 48ID. You can try again.",
       "expired": "This sign-in took too long or was opened in another tab. Start again.",
       "unavailable": "48ID is not answering right now. Try again in a few minutes.",
       "not-configured": "Sign-in is not available yet on this site. Contact the K48 team."
-    }
+    },
+    "waiting": "Signing in in the 48ID window…",
+    "windowFallback": "No window? Continue in this tab"
   },
   "LanguageSwitcher": {
     "label": "Language",

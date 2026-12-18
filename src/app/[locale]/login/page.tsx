@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
-import { AlertCircle, ArrowRight, ShieldCheck } from 'lucide-react'
+import { AlertCircle, ShieldCheck } from 'lucide-react'
 import { getCurrentActor } from '@/modules/identity'
-import { buttonVariants } from '@/components/ui/button'
+import { SignInWith48Id } from '@/components/brand/sign-in-with-48id'
 import { redirect } from '@/i18n/routing'
 
 /** Only local paths are accepted after sign-in, never another site. */
@@ -69,14 +69,13 @@ export default async function LoginPage({
           )}
 
           <div className="space-y-4">
-            {/* A plain link: the browser leaves 48hub for the 48ID page. */}
-            <a
+            {/* Opens the 48ID page in its own window; a plain link without it. */}
+            <SignInWith48Id
               href={signInHref}
-              className={buttonVariants({ size: 'lg', className: 'w-full' })}
-            >
-              {t('continue')}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+              label={t('continue')}
+              waitingLabel={t('waiting')}
+              fallbackLabel={t('windowFallback')}
+            />
             <p className="text-muted-foreground flex items-start gap-2 text-sm">
               <ShieldCheck
                 className="mt-0.5 h-4 w-4 flex-shrink-0"

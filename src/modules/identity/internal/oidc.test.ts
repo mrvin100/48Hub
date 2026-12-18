@@ -85,4 +85,15 @@ describe('OpenID Connect sign-in helpers', () => {
     ).toString('base64url')
     expect(decodePendingSignIn(tampered)?.next).toBe('/me')
   })
+
+  it('remembers a sign-in started in the 48ID window', () => {
+    const popup = newPendingSignIn('/me', 'fr', true)
+    expect(decodePendingSignIn(encodePendingSignIn(popup))?.popup).toBe(true)
+    const tab = newPendingSignIn('/me', 'fr')
+    expect(decodePendingSignIn(encodePendingSignIn(tab))?.popup).toBeUndefined()
+    const forged = Buffer.from(
+      JSON.stringify({ ...tab, popup: 'yes' })
+    ).toString('base64url')
+    expect(decodePendingSignIn(forged)?.popup).toBeUndefined()
+  })
 })
