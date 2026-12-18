@@ -98,15 +98,17 @@
   "Login": {
     "title": "Connexion",
     "subtitle": "Utilisez votre compte 48ID, le compte unique K48 des apprenants et alumni.",
-    "continue": "Continuer avec 48ID",
-    "howItWorks": "Vous saisissez votre matricule et votre mot de passe sur la page de 48ID, puis vous revenez ici. 48hub ne voit jamais votre mot de passe.",
+    "continue": "Se connecter avec 48ID",
+    "howItWorks": "Une fenêtre 48ID s'ouvre : vous y saisissez votre matricule et votre mot de passe, elle se ferme et vous continuez ici. 48hub ne voit jamais votre mot de passe.",
     "platformNote": "Identité vérifiée par 48ID",
     "errors": {
       "cancelled": "La connexion a été annulée sur 48ID. Vous pouvez réessayer.",
       "expired": "Cette connexion a pris trop de temps ou a été ouverte dans un autre onglet. Recommencez.",
       "unavailable": "48ID ne répond pas pour le moment. Réessayez dans quelques minutes.",
       "not-configured": "La connexion n'est pas encore disponible sur ce site. Contactez l'équipe K48."
-    }
+    },
+    "waiting": "Connexion dans la fenêtre 48ID…",
+    "windowFallback": "La fenêtre ne s'affiche pas ? Continuer dans cet onglet"
   },
   "LanguageSwitcher": {
     "label": "Langue",

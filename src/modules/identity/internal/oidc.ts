@@ -8,17 +8,24 @@ export interface PendingSignIn {
   /** Where to go once signed in: a local path only. */
   next: string
   locale: string
+  /** Started from the sign-in window: the callback closes it instead of redirecting. */
+  popup?: boolean
 }
 
 const random = () => randomBytes(32).toString('base64url')
 
-export function newPendingSignIn(next: string, locale: string): PendingSignIn {
+export function newPendingSignIn(
+  next: string,
+  locale: string,
+  popup = false
+): PendingSignIn {
   return {
     state: random(),
     nonce: random(),
     codeVerifier: random(),
     next: safeNext(next),
     locale,
+    ...(popup ? { popup: true } : {}),
   }
 }
 
@@ -83,7 +90,14 @@ export function decodePendingSignIn(
     const parsed = JSON.parse(Buffer.from(value, 'base64url').toString('utf8'))
     const fields = ['state', 'nonce', 'codeVerifier', 'next', 'locale'] as const
     if (fields.some(field => typeof parsed?.[field] !== 'string')) return null
-    return { ...parsed, next: safeNext(parsed.next) } as PendingSignIn
+    return {
+      state: parsed.state,
+      nonce: parsed.nonce,
+      codeVerifier: parsed.codeVerifier,
+      next: safeNext(parsed.next),
+      locale: parsed.locale,
+      ...(parsed.popup === true ? { popup: true } : {}),
+    }
   } catch {
     return null
   }
