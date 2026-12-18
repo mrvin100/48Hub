@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { getLocale, getTranslations, setRequestLocale } from 'next-intl/server'
 import { RETENTION_MONTHS } from '@/modules/contact'
-import { localized } from '@/app/_seo/site'
+import { localized, sharePreview } from '@/app/_seo/site'
 import { contactEmail } from '@/lib/contact-email'
 
 const SECTIONS = [
@@ -18,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t('title'),
     description: t('intro'),
+    ...sharePreview(await getLocale(), '/privacy', t('title'), t('intro')),
     alternates: { canonical: '/privacy', languages: localized('/privacy') },
   }
 }

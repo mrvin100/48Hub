@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildRobots, buildSitemap, localized } from './site'
+import { buildRobots, buildSitemap, localized, sharePreview } from './site'
 
 const BASE = 'https://48hub.test'
 
@@ -43,5 +43,24 @@ describe('buildRobots', () => {
       expect.arrayContaining(['/me', '/fr/moderation', '/alumni/*/contact'])
     )
     expect(buildRobots(BASE).sitemap).toBe(`${BASE}/sitemap.xml`)
+  })
+})
+
+describe('sharePreview', () => {
+  it('points a French page at its French address and image', () => {
+    const preview = sharePreview('fr', '/alumni', 'Annuaire', 'Les alumni')
+    expect(preview.openGraph).toMatchObject({
+      siteName: '48hub',
+      url: '/fr/alumni',
+      locale: 'fr_FR',
+      images: ['/fr/opengraph-image'],
+    })
+    expect(preview.twitter.images).toEqual(['/fr/opengraph-image'])
+  })
+
+  it('keeps English pages at the root', () => {
+    expect(
+      sharePreview('en', '/alumni', 'Alumni', 'Alumni').openGraph.url
+    ).toBe('/alumni')
   })
 })

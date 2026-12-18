@@ -12,6 +12,7 @@ export default async function proxy(request: NextRequest) {
 
 export const config = {
   // Match only internationalized pathnames
-  // Exclude API routes, static files, and Next.js internals
-  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)'],
+  // Exclude API routes, static files, Next.js internals and the generated
+  // link-preview images, which crawlers must reach without a redirect
+  matcher: ['/((?!api|_next|_vercel|.*opengraph-image|.*\\..*).*)'],
 }
