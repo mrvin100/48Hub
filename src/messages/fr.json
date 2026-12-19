@@ -104,7 +104,7 @@
     "errors": {
       "cancelled": "La connexion a été annulée sur 48ID. Vous pouvez réessayer.",
       "expired": "Cette connexion a pris trop de temps ou a été ouverte dans un autre onglet. Recommencez.",
-      "unavailable": "48ID ne répond pas pour le moment. Réessayez dans quelques minutes.",
+      "unavailable": "48ID ne répond pas pour le moment, sans doute parce qu'il redémarre. Cela prend en général quelques minutes : réessayez dans 3 à 5 minutes.",
       "not-configured": "La connexion n'est pas encore disponible sur ce site. Contactez l'équipe K48."
     },
     "waiting": "Connexion dans la fenêtre 48ID…",
